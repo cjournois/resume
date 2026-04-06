@@ -1,0 +1,59 @@
+{
+  "page": {
+    "loadError": "Impossible de charger le CV :",
+    "loading": "Chargement du CV…"
+  },
+  "aria": {
+    "resumeContent": "Contenu du CV",
+    "quickNav": "Navigation rapide",
+    "contactLinks": "Liens de contact",
+    "closeDialog": "Fermer",
+    "projectTags": "Mots-clés du projet",
+    "projectDescription": "Description du projet",
+    "skillsBySection": "Compétences par rubrique",
+    "workTechnologies": "Technologies utilisées"
+  },
+  "header": {
+    "personalWebsite": "Site personnel",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "avatarAlt": "Photo de profil de {name}"
+  },
+  "command": {
+    "kbdPress": "Appuyez sur",
+    "kbdToOpen": "pour ouvrir le menu de commandes",
+    "openMenuAria": "Ouvrir le menu de commandes",
+    "searchPlaceholder": "Rechercher des commandes…",
+    "empty": "Aucune commande correspondante.",
+    "groupActions": "Actions",
+    "groupLinks": "Liens",
+    "groupSettings": "Paramètres",
+    "print": "Imprimer",
+    "themeLight": "Thème : clair",
+    "themeDark": "Thème : sombre",
+    "currentSuffix": " (actuel)",
+    "languagePrefix": "Langue : ",
+    "personalWebsite": "Site personnel",
+    "skillsShowDetails": "Compétences : afficher les détails",
+    "skillsHideDetails": "Compétences : masquer les détails"
+  },
+  "skills": {
+    "sectionTitle": "Compétences"
+  },
+  "education": {
+    "sectionTitle": "Formation"
+  },
+  "work": {
+    "sectionTitle": "Expérience professionnelle",
+    "companyWebsiteAria": "Site web de l’entreprise {company}"
+  },
+  "projects": {
+    "sectionTitle": "Projets personnels",
+    "linkOpensNewTab": "Projet « {title} » (ouvre un nouvel onglet)"
+  },
+  "commandKeywords": {
+    "print": ["print", "pdf", "export", "imprimer", "exporter"],
+    "themeLight": ["theme", "mode", "appearance", "light", "browser", "auto", "thème", "clair", "luminosité"],
+    "themeDark": ["theme", "mode", "appearance", "dark", "browser", "auto", "thème", "sombre"]
+  }
+}

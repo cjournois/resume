@@ -1,0 +1,146 @@
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import react from '@vitejs/plugin-react';
+
+const VIRTUAL_ID = 'virtual:resume-locales';
+const RESOLVED_VIRTUAL_ID = `\0${VIRTUAL_ID}`;
+
+const projectRoot = path.dirname(fileURLToPath(import.meta.url));
+
+function collectResumeLocales() {
+	const dataDir = path.join(projectRoot, 'public/data');
+	const locales = [];
+
+	if (fs.existsSync(dataDir)) {
+		for (const entry of fs.readdirSync(dataDir, { withFileTypes: true })) {
+			if (!entry.isDirectory()) {
+				continue;
+			}
+
+			const resumePath = path.join(dataDir, entry.name, 'resume.json');
+			if (fs.existsSync(resumePath)) {
+				locales.push(entry.name);
+			}
+		}
+	}
+
+	locales.sort();
+	return locales;
+}
+
+function escapeXml(text) {
+	return text
+		.replace(/&/g, '&amp;')
+		.replace(/</g, '&lt;')
+		.replace(/"/g, '&quot;');
+}
+
+function siteOrigin(siteUrl) {
+	return new URL(siteUrl.endsWith('/') ? siteUrl : `${siteUrl}/`).origin;
+}
+
+function buildSitemapXml(siteUrl, locales) {
+	const origin = siteOrigin(siteUrl);
+	const lines = locales.map((loc) => {
+		const page = `${origin}/${loc}`;
+		return `  <url><loc>${escapeXml(page)}</loc></url>`;
+	});
+
+	return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${lines.join('\n')}
+</urlset>
+`;
+}
+
+function buildRobotsTxt(siteUrl) {
+	const sitemapUrl = `${siteOrigin(siteUrl)}/sitemap.xml`;
+	return `User-agent: *
+Allow: /
+
+Sitemap: ${sitemapUrl}
+`;
+}
+
+function copyPublicStaticToDist() {
+	return {
+		name: 'copy-public-static-to-dist',
+
+		closeBundle() {
+			if (this.meta.watchMode) {
+				return;
+			}
+
+			const distDir = path.join(projectRoot, 'dist');
+			if (!fs.existsSync(distDir)) {
+				return;
+			}
+
+			const publicRoot = path.join(projectRoot, 'public');
+			const copyTree = (relativePath) => {
+				const src = path.join(publicRoot, relativePath);
+				const dest = path.join(distDir, relativePath);
+				if (fs.existsSync(src)) {
+					fs.cpSync(src, dest, { recursive: true });
+				}
+			};
+
+			copyTree('data');
+			copyTree('assets');
+
+			const robotsSrc = path.join(publicRoot, 'robots.txt');
+			const robotsDest = path.join(distDir, 'robots.txt');
+			if (fs.existsSync(robotsSrc)) {
+				fs.copyFileSync(robotsSrc, robotsDest);
+			}
+		},
+	};
+}
+
+function resumeLocalesPlugin(siteUrl) {
+	return {
+		name: 'resume-locales',
+
+		resolveId(id) {
+			if (id === VIRTUAL_ID) {
+				return RESOLVED_VIRTUAL_ID;
+			}
+			return undefined;
+		},
+
+		load(id) {
+			if (id !== RESOLVED_VIRTUAL_ID) {
+				return undefined;
+			}
+
+			const locales = collectResumeLocales();
+			return `export const RESUME_LOCALES = ${JSON.stringify(locales)};`;
+		},
+
+		closeBundle() {
+			const trimmed = siteUrl?.trim();
+			if (!trimmed || this.meta.watchMode) {
+				return;
+			}
+
+			const distDir = path.join(projectRoot, 'dist');
+			if (!fs.existsSync(distDir)) {
+				return;
+			}
+
+			const locales = collectResumeLocales();
+			if (locales.length === 0) {
+				return;
+			}
+
+			fs.writeFileSync(path.join(distDir, 'sitemap.xml'), buildSitemapXml(trimmed, locales), 'utf8');
+			fs.writeFileSync(path.join(distDir, 'robots.txt'), buildRobotsTxt(trimmed), 'utf8');
+		},
+	};
+}
+
+export function resumeVitePlugins(options = {}) {
+	const { siteUrl } = options;
+	return [react(), copyPublicStaticToDist(), resumeLocalesPlugin(siteUrl)];
+}

@@ -1,0 +1,395 @@
+{
+  "name": "Corentin Journois",
+  "initials": "CJ",
+  "location": "Rouen, France",
+  "locationLink": "https://www.google.com/maps/place/rouen",
+  "about": "Technical Architect",
+  "summary": "Technical Architect at 30 spanning industrial systems, DevOps, and full-stack TypeScript across pharma, glass manufacturing, and port industries. Supports and grows engineering teams on challenges ranging from complex algorithms to distributed infrastructure. Bridged legacy machinery with modern systems via OPC UA; more recently designed LLM memory architectures and MCP server implementations. Available full remote or near Rouen. Seeking a role architecting AI solutions that change how operational teams work.",
+  "avatarUrl": "https://avatars.githubusercontent.com/u/44445341?v=4",
+  "personalWebsiteUrl": "https://cjournois.com/en",
+  "contact": {
+    "email": "contact@cjournois.com",
+    "tel": "+33768212580",
+    "social": [
+      {
+        "name": "Forgejo",
+        "url": "https://git.journois.com/cjournois",
+        "icon": "forgejo"
+      },
+      {
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/in/cjournois",
+        "icon": "linkedin"
+      }
+    ]
+  },
+  "education": [
+    {
+      "school": "CESI",
+      "degree": "Master's Degree, IT",
+      "start": "2019",
+      "end": "2022"
+    },
+    {
+      "school": "Cegep de la Pocatiere - CEC de Montmagny",
+      "degree": "College Diploma, IT",
+      "start": "2018",
+      "end": "2019"
+    },
+    {
+      "school": "Campus La Chataigneraie",
+      "degree": "Aeronautics Initiation Certificate",
+      "start": "2017",
+      "end": "2018"
+    },
+    {
+      "school": "Campus La Chataigneraie",
+      "degree": "Higher National Diploma, IT — with Aeronautics Initiation Certificate in parallel",
+      "start": "2016",
+      "end": "2018"
+    },
+    {
+      "school": "Ensemble scolaire Sacré-Cœur",
+      "degree": "Bachelor's Degree, Science",
+      "start": "2011",
+      "end": "2015"
+    }
+  ],
+  "work": [
+    {
+      "company": "Assist Evolution",
+      "url": "https://assist-evolution.com",
+      "badges": [
+        "Contract",
+        "Hybrid"
+      ],
+      "title": "Technical Architect",
+      "logo": "/assets/assist-evolution.svg",
+      "start": "Jan 2023",
+      "end": null,
+      "description": "Primary technical reference for a 10-person team across 3–4 concurrent enterprise clients (pharma, glass manufacturing, port industry).",
+      "achievements": [
+        "Defined and conducted technical and professional interviews, including evaluation criteria.",
+        "First point of contact for complex technical problems across all seniority levels.",
+        "Defined architecture standards, reusable project templates, and CI/CD pipelines adopted team-wide.",
+        "Client-facing on ~half of engagements — translating technical decisions into business-level communication.",
+        "Industrialized an LLM platform with long/short-term memory (LangChain, Qdrant, Ollama) and a custom MCP server with OIDC authentication — reducing knowledge loss from turnover and cutting time-to-information for client teams."
+      ],
+      "skills": [
+        "TypeScript",
+        "Node.js",
+        "Python",
+        "Dotnet",
+        "React",
+        "OpenUI5",
+        "Angular",
+        "LangChain",
+        "Qdrant",
+        "Ollama",
+        "MCP",
+        "OIDC",
+        "Kubernetes",
+        "Docker",
+        "REST",
+        "OpenAPI",
+        "NoSQL",
+        "SQL",
+        "CI/CD",
+        "DevOps",
+        "Prompt Engineering",
+        "Privacy & On-device AI"
+      ]
+    },
+    {
+      "company": "Assist Evolution",
+      "url": "https://assist-evolution.com",
+      "badges": [
+        "Apprenticeship",
+        "Hybrid"
+      ],
+      "title": "Technical Referent",
+      "logo": "/assets/assist-evolution.svg",
+      "start": "Jan 2021",
+      "end": "Dec 2022",
+      "description": "Led a 5-person team on the glass manufacturing OPC UA solution, scaling from a single pilot to multi-site deployment.",
+      "achievements": [
+        "Implemented OPC UA connectivity between legacy machinery and a modern MES — achieved cross-vendor communication with a third-party implementation.",
+        "Contributed to the glass-manufacturing-model open standard initiative alongside Verallia.",
+        "On-site integration missions for direct machine access and rapid test cycles.",
+        "Introduced ESLint, Conventional Commits, automatic changelogs, and automated releases — split monorepo into modular packages adopted across the team.",
+        "Built Power BI dashboards for client billing and workload tracking."
+      ],
+      "skills": [
+        "TypeScript",
+        "Node.js",
+        "Vue.js",
+        "OPC UA",
+        "Kepware",
+        "Power BI",
+        "NoSQL",
+        "SQL",
+        "CI/CD",
+        "Docker",
+        "Portainer",
+        "MQTT",
+        "RabbitMQ"
+      ]
+    },
+    {
+      "company": "Assist Evolution",
+      "url": "https://assist-evolution.com",
+      "badges": [
+        "Apprenticeship",
+        "Hybrid"
+      ],
+      "title": "IT Consultant",
+      "logo": "/assets/assist-evolution.svg",
+      "start": "Jun 2020",
+      "end": "Dec 2021",
+      "description": "Took over an abandoned production-critical Machine Optimization System with no knowledge transfer.",
+      "achievements": [
+        "Reverse-engineered an engine executing 4,000+ formulas — resolution was coupled to the frontend rendering cycle.",
+        "Extracted and rebuilt it as a dedicated frontend engine, tripling engineer usage by stabilizing execution and enabling maintainable extension."
+      ],
+      "skills": [
+        "TypeScript",
+        "Node.js",
+        "React",
+        "NoSQL",
+        "SQL"
+      ]
+    },
+    {
+      "company": "Assist Evolution",
+      "url": "https://assist-evolution.com",
+      "badges": [
+        "Apprenticeship",
+        "Hybrid"
+      ],
+      "title": "IT Consultant Junior",
+      "logo": "/assets/assist-evolution.svg",
+      "start": "Oct 2019",
+      "end": "May 2020",
+      "description": "Developed features and fixed bugs on a mold management application within a business suite for glass bottle manufacturing.",
+      "achievements": [],
+      "skills": [
+        "TypeScript",
+        "Node.js",
+        "OpenUI5",
+        "NoSQL",
+        "SQL"
+      ]
+    },
+    {
+      "company": "Carrefour",
+      "url": "https://www.carrefour.com/en",
+      "badges": [
+        "Part-time Contract",
+        "On-site"
+      ],
+      "title": "Versatile Employee",
+      "logo": "/assets/carrefour.jpeg",
+      "start": "Jun 2017",
+      "end": "Oct 2019",
+      "description": "Various roles during school breaks — customer service, shelf stocking.",
+      "achievements": [],
+      "skills": []
+    },
+    {
+      "company": "Cegep de la Pocatiere - CEC de Montmagny",
+      "url": "https://www.cegeplapocatiere.qc.ca",
+      "badges": [
+        "Internship",
+        "On-site"
+      ],
+      "title": "Junior Software Developer",
+      "logo": "/assets/cegep-de-la-pocatiere.jpeg",
+      "start": "Mar 2019",
+      "end": "May 2019",
+      "description": "Built an interactive wall using WPF with a touch module and Microsoft Kinect V2, displaying internship offers and student awards.",
+      "achievements": [],
+      "skills": [
+        "Dotnet",
+        "JavaScript",
+        "SQL"
+      ]
+    },
+    {
+      "company": "SQLI",
+      "url": "https://www.sqli.com/int-en",
+      "badges": [
+        "Internship",
+        "On-site"
+      ],
+      "title": "Junior Software Developer",
+      "logo": "/assets/sqli.jpeg",
+      "start": "Jan 2018",
+      "end": "Feb 2018",
+      "description": "HoloLens POC displaying live IoT sensor data from a Raspberry Pi (Windows IoT) streamed via Azure, with NAO robot integration — bridging mixed reality, IoT, and robotics in a single prototype.",
+      "achievements": [],
+      "skills": [
+        "Dotnet",
+        "Python",
+        "SQL"
+      ]
+    },
+    {
+      "company": "XEFI Rouen Sud",
+      "url": "https://www.xefi.fr/fr",
+      "badges": [
+        "Internship",
+        "On-site"
+      ],
+      "title": "Junior Web Developer",
+      "logo": "/assets/xefi.jpeg",
+      "start": "May 2017",
+      "end": "Jun 2017",
+      "description": "Computer repairs, native JavaScript development, and WordPress sites.",
+      "achievements": [],
+      "skills": [
+        "JavaScript"
+      ]
+    },
+    {
+      "company": "Coveris Group",
+      "url": "https://www.coveris.com",
+      "badges": [
+        "Contract",
+        "On-site"
+      ],
+      "title": "Line Operator",
+      "logo": "/assets/coveris.jpeg",
+      "start": "Jun 2016",
+      "end": "Aug 2016",
+      "description": "Operated a production line for plastic packaging.",
+      "achievements": [],
+      "skills": []
+    }
+  ],
+  "skills": [
+    "Architecture Design",
+    "Team Leadership",
+    "Technical Mentoring",
+    "Hiring & Evaluation",
+    "Cross-functional Communication",
+    "Legacy System Migration",
+    "Reverse Engineering"
+  ],
+  "projects": [
+    {
+      "title": "Rolling Toys",
+      "badges": [
+        "Self-hosted"
+      ],
+      "skills": [
+        "React",
+        "Tailwind CSS",
+        "Node.js",
+        "SEO"
+      ],
+      "description": "Cat toy rotation manager — schedules and tracks changes to maintain stimulation. Frontend-first with an optional self-hosted backend on the Dramble cluster.",
+      "url": "https://rolling-toys.journois.com",
+      "start": "2026",
+      "end": null
+    },
+    {
+      "title": "Dramble v2",
+      "badges": [
+        "Self-hosted"
+      ],
+      "skills": [
+        "k3s",
+        "Raspberry Pi",
+        "Debian",
+        "ZFS",
+        "Kustomize",
+        "Helm",
+        "Forgejo",
+        "Forgejo Actions",
+        "Renovate",
+        "Traefik",
+        "Authelia",
+        "OIDC",
+        "LDAP",
+        "WireGuard",
+        "Longhorn",
+        "PostgreSQL",
+        "Zot",
+        "Prometheus",
+        "Grafana",
+        "Loki",
+        "Jellyfin"
+      ],
+      "description": "Second homelab iteration — a 3D-printed Raspberry Pi rack with ZFS/NFS NAS. GitOps-managed across 7 stacks — storage, network, identity, forge, monitoring, media-center, and vault — via a custom dramble-cli script.",
+      "url": null,
+      "start": "2025",
+      "end": null
+    },
+    {
+      "title": "Home Automation",
+      "badges": [
+        "Self-hosted"
+      ],
+      "skills": [
+        "Home Assistant",
+        "Zigbee2MQTT",
+        "MQTT"
+      ],
+      "description": "Fully local home automation with no cloud dependency. Converted radio-controlled garage and portal to Zigbee. End-to-end automations via Home Assistant.",
+      "url": null,
+      "start": "2024",
+      "end": null
+    },
+    {
+      "title": "Budget Tracker",
+      "badges": [
+        "Private"
+      ],
+      "skills": [
+        "Excel",
+        "Power Query"
+      ],
+      "description": "Personal finance tool — transaction tracking, categorization, and multi-dimensional analysis via Power Query and pivot tables.",
+      "url": null,
+      "start": "2024",
+      "end": "2025"
+    },
+    {
+      "title": "Dramble v1",
+      "badges": [
+        "Self-hosted"
+      ],
+      "skills": [
+        "kubeadm",
+        "Raspberry Pi",
+        "Ubuntu",
+        "Traefik",
+        "GitLab CE",
+        "Prometheus",
+        "Grafana",
+        "Vaultwarden",
+        "Lens"
+      ],
+      "description": "First homelab iteration — Kubernetes on Raspberry Pi via kubeadm. Self-hosted GitLab CE, Vaultwarden, and Traefik for local dev tooling and secret management.",
+      "url": null,
+      "start": "2019",
+      "end": "2024"
+    },
+    {
+      "title": "C. Journois",
+      "badges": [
+        "GNU AGPL-3.0",
+        "Self-hosted"
+      ],
+      "skills": [
+        "PHP",
+        "React",
+        "Tailwind CSS"
+      ],
+      "description": "Personal portfolio — hand-coded in HTML/CSS/PHP, progressively rebuilt as a React + Tailwind app over 8 years.",
+      "url": "https://cjournois.com/en",
+      "start": "2017",
+      "end": null
+    }
+  ]
+}

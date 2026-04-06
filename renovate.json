@@ -1,0 +1,8 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "local>devops/template-renovate//config/organization",
+    "local>devops/template-renovate//config/automerge"
+  ]
+}

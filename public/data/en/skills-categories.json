@@ -1,0 +1,93 @@
+[
+  {
+    "section": "AI & Emerging Tech",
+    "skills": [
+      "LangChain",
+      "MCP",
+      "Qdrant",
+      "Ollama",
+      "Prompt Engineering",
+      "Privacy & On-device AI"
+    ]
+  },
+  {
+    "section": "Leadership & Organization",
+    "skills": [
+      "Architecture Design",
+      "Team Leadership",
+      "Technical Mentoring",
+      "Hiring & Evaluation",
+      "Cross-functional Communication",
+      "Legacy System Migration",
+      "Reverse Engineering"
+    ]
+  },
+  {
+    "section": "Platform & Infrastructure",
+    "skills": [
+      "System Architecture",
+      "DevOps",
+      "CI/CD",
+      "Docker",
+      "k3s",
+      "kubeadm",
+      "Kustomize",
+      "Helm",
+      "Traefik",
+      "WireGuard",
+      "OIDC",
+      "LDAP",
+      "Forgejo",
+      "Forgejo Actions",
+      "Renovate",
+      "Longhorn",
+      "ZFS",
+      "Debian",
+      "Ubuntu",
+      "Raspberry Pi"
+    ]
+  },
+  {
+    "section": "Engineering & Delivery",
+    "skills": [
+      "TypeScript",
+      "JavaScript",
+      "Node.js",
+      "Python",
+      "Dotnet",
+      "PHP",
+      "React",
+      "Angular",
+      "Vue.js",
+      "OpenUI5",
+      "Tailwind CSS",
+      "WordPress"
+    ]
+  },
+  {
+    "section": "Data, Observability & BI",
+    "skills": [
+      "SQL",
+      "NoSQL",
+      "PostgreSQL",
+      "Prometheus",
+      "Grafana",
+      "Loki",
+      "Power BI",
+      "Power Query",
+      "Excel"
+    ]
+  },
+  {
+    "section": "Systems Integration & IoT",
+    "skills": [
+      "OPC UA",
+      "MQTT",
+      "Zigbee2MQTT",
+      "Home Assistant",
+      "REST",
+      "OpenAPI",
+      "SEO"
+    ]
+  }
+]

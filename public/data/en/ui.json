@@ -1,0 +1,59 @@
+{
+  "page": {
+    "loadError": "Unable to load resume:",
+    "loading": "Loading resume..."
+  },
+  "aria": {
+    "resumeContent": "Resume content",
+    "quickNav": "Quick navigation",
+    "contactLinks": "Contact links",
+    "closeDialog": "Close",
+    "projectTags": "Project tags",
+    "projectDescription": "Project description",
+    "skillsBySection": "Skills by section",
+    "workTechnologies": "Technologies used"
+  },
+  "header": {
+    "personalWebsite": "Personal website",
+    "email": "Email",
+    "phone": "Phone",
+    "avatarAlt": "{name}'s profile picture"
+  },
+  "command": {
+    "kbdPress": "Press",
+    "kbdToOpen": "to open the command menu",
+    "openMenuAria": "Open command menu",
+    "searchPlaceholder": "Search commands…",
+    "empty": "No matching commands.",
+    "groupActions": "Actions",
+    "groupLinks": "Links",
+    "groupSettings": "Settings",
+    "print": "Print",
+    "themeLight": "Theme: Light",
+    "themeDark": "Theme: Dark",
+    "currentSuffix": " (current)",
+    "languagePrefix": "Language: ",
+    "personalWebsite": "Personal Website",
+    "skillsShowDetails": "Skills: Show details",
+    "skillsHideDetails": "Skills: Hide details"
+  },
+  "skills": {
+    "sectionTitle": "Skills"
+  },
+  "education": {
+    "sectionTitle": "Education"
+  },
+  "work": {
+    "sectionTitle": "Work Experience",
+    "companyWebsiteAria": "{company} company website"
+  },
+  "projects": {
+    "sectionTitle": "Side projects",
+    "linkOpensNewTab": "{title} project (opens in new tab)"
+  },
+  "commandKeywords": {
+    "print": ["print", "pdf", "export"],
+    "themeLight": ["theme", "mode", "appearance", "light", "browser", "auto"],
+    "themeDark": ["theme", "mode", "appearance", "dark", "browser", "auto"]
+  }
+}

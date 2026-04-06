@@ -1,0 +1,16 @@
+# IDEs
+.cursor
+.idea
+.vscode
+
+# OS
+.DS_Store
+
+# Secrets
+.env
+.secret*
+
+# Project
+node_modules
+dist
+tsconfig.tsbuildinfo

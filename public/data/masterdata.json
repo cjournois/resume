@@ -1,0 +1,13 @@
+{
+  "default": {
+    "locale": "en",
+    "theme": "system",
+    "showSkillsDetails": false
+  },
+  "options": {
+    "skills": {
+      "minScore": 15,
+      "maxItemsPerCategory": 12
+    }
+  }
+}

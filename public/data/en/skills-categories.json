@@ -14,11 +14,12 @@
     "section": "Leadership & Organization",
     "skills": [
       "Architecture Design",
+      "Engineering Standards & Guidelines",
       "Team Leadership",
       "Technical Mentoring",
       "Hiring & Evaluation",
       "Cross-functional Communication",
-      "Legacy System Migration",
+      "Brownfield Modernization",
       "Reverse Engineering"
     ]
   },
@@ -26,6 +27,7 @@
     "section": "Platform & Infrastructure",
     "skills": [
       "System Architecture",
+      "Sovereign / Baremetal Infrastructure",
       "DevOps",
       "CI/CD",
       "Docker",
@@ -34,6 +36,7 @@
       "Kustomize",
       "Helm",
       "Traefik",
+      "Authelia",
       "WireGuard",
       "OIDC",
       "LDAP",

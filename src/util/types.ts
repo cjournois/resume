@@ -73,7 +73,7 @@ export interface ResumeUiStrings {
 	readonly skills: ResumeUiSkillsStrings;
 	readonly education: ResumeUiEducationStrings;
 	readonly work: ResumeUiWorkStrings;
-	readonly projects: ResumeUiProjectsStrings;
+	readonly sideProjects: ResumeUiProjectsStrings;
 	readonly command: ResumeUiCommandStrings;
 	readonly commandKeywords: ResumeUiCommandKeywords;
 }
@@ -125,7 +125,7 @@ export interface ResumeData {
 			};
 		}[];
 	}[];
-	projects: {
+	sideProjects: {
 		title: string;
 		skills: string[];
 		description: string;
@@ -133,6 +133,7 @@ export interface ResumeData {
 		start?: string;
 		end?: string | null;
 		url?: string | null;
+		hidden?: boolean;
 	}[];
 	masterdata?: ResumeMasterData;
 	ui: ResumeUiStrings;

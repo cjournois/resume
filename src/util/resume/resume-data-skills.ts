@@ -68,7 +68,7 @@ function calculateSkillScore(stats: SkillStats, nowYear: number): number {
 	return frequencyScore + recencyScore + diversityScore;
 }
 
-function buildSkillStats(work: ResumeData['work'], projects: ResumeData['projects']): SkillAggregation {
+function buildSkillStats(work: ResumeData['work'], sideProjects: ResumeData['sideProjects']): SkillAggregation {
 	const nowYear = new Date().getFullYear();
 	const allSkills = new Set<string>();
 	const skillStats = new Map<string, SkillStats>();
@@ -92,7 +92,7 @@ function buildSkillStats(work: ResumeData['work'], projects: ResumeData['project
 		}
 	}
 
-	for (const project of projects) {
+	for (const project of sideProjects) {
 		const sourceYear = resolveSourceYear(nowYear, project.start, project.end);
 		for (const tech of project.skills) {
 			trackSkill(tech, sourceYear, 'project');
@@ -225,20 +225,21 @@ export function mergeMasterdata(masterdataPayload: unknown): ResumeMasterData {
 }
 
 function appendSyntheticManualSkillsProject(
-	projects: ResumeData['projects'],
+	sideProjects: ResumeData['sideProjects'],
 	flatSkills: string[],
-): ResumeData['projects'] {
+): ResumeData['sideProjects'] {
 	if (flatSkills.length === 0) {
-		return projects;
+		return sideProjects;
 	}
 	return [
-		...projects,
+		...sideProjects,
 		{
 			title: 'Manual Skills',
 			skills: flatSkills,
 			description: '',
 			start: String(new Date().getFullYear()),
 			end: null,
+			hidden: true,
 		},
 	];
 }
@@ -250,14 +251,14 @@ export function finalizeResumeData(
 ): ResumeData {
 	const { manual: manualSkills, flat: flatSkills } = partitionResumeSkillsInput(payload.skills);
 	const normalizedWork = normalizeWorkSummaryFields(payload.work);
-	const projectsWithManualSkills = appendSyntheticManualSkillsProject(payload.projects, flatSkills);
+	const projectsWithManualSkills = appendSyntheticManualSkillsProject(payload.sideProjects, flatSkills);
 	const aggregation = buildSkillStats(normalizedWork, projectsWithManualSkills);
 	const scoreBySkill = scoreMapForTrackedSkills(aggregation.skillStats, aggregation.nowYear);
 
 	return {
 		...payload,
 		work: normalizedWork,
-		projects: projectsWithManualSkills,
+		sideProjects: projectsWithManualSkills,
 		skills: [
 			...manualSkills,
 			...buildSkillsFromExperiencesAndProjects(

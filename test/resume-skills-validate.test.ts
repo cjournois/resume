@@ -25,7 +25,7 @@ describe('resume-skills-validate', () => {
 				about: 'a',
 				contact: null,
 				work: [],
-				projects: [],
+				sideProjects: [],
 			});
 		}).toThrow('missing required collections');
 	});

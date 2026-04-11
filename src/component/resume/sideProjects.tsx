@@ -144,39 +144,39 @@ const ProjectCard = ({
 );
 
 interface ProjectsProps {
-	readonly projects: ResumeData['projects'];
+	readonly sideProjects: ResumeData['sideProjects'];
 	readonly showDetails?: boolean;
 	readonly ui: ResumeUiStrings;
 }
 
-export const Projects = ({ projects, showDetails = false, ui }: ProjectsProps) => (
+export const Projects = ({ sideProjects, showDetails = false, ui }: ProjectsProps) => (
 	<Section className="scroll-mb-16 print:space-y-4">
 		<h2
 			className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground/60 print:break-after-avoid"
 			id="side-projects"
 		>
-			{ui.projects.sectionTitle}
+			{ui.sideProjects.sectionTitle}
 		</h2>
 		<div
 			aria-labelledby="side-projects"
 			className="grid grid-cols-1 gap-2 md:grid-cols-2 print:grid-cols-2 print:gap-2"
 			role="feed"
 		>
-			{projects.map((project) => (
+			{sideProjects.filter((sideProject) => !sideProject.hidden).map((sideProject) => (
 				<article
-					key={project.title}
+					key={sideProject.title}
 					className="h-full print:break-inside-avoid"
 				>
 					<ProjectCard
 						ariaProjectDescription={ui.aria.projectDescription}
 						ariaProjectTags={ui.aria.projectTags}
-						badges={project.badges}
-						description={project.description}
-						linkOpensNewTab={ui.projects.linkOpensNewTab}
+						badges={sideProject.badges}
+						description={sideProject.description}
+						linkOpensNewTab={ui.sideProjects.linkOpensNewTab}
 						showDetails={showDetails}
-						skillNames={project.skills}
-						title={project.title}
-						url={project.url}
+						skillNames={sideProject.skills}
+						title={sideProject.title}
+						url={sideProject.url}
 					/>
 				</article>
 			))}

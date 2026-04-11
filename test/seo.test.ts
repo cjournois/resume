@@ -32,7 +32,7 @@ const resumeData: ResumeData = {
 		},
 	],
 	skills: [{ section: 'Languages', items: [{ name: 'TypeScript' }] }],
-	projects: [{ title: 'Resume', skills: ['React'], description: 'Professional resume website' }],
+	sideProjects: [{ title: 'Resume', skills: ['React'], description: 'Professional resume website' }],
 	ui: mockResumeUi,
 };
 

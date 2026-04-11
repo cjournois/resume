@@ -13,19 +13,22 @@
   {
     "section": "Leadership et organisation",
     "skills": [
-      "Conception d’architecture",
-      "Leadership d’équipe",
+      "Conception d'architecture",
+      "Standards et bonnes pratiques d'ingénierie",
+      "Leadership d'équipe",
       "Mentorat technique",
       "Recrutement et évaluation",
       "Communication transverse",
-      "Migration de systèmes legacy",
-      "Rétro-ingénierie"
+      "Modernisation brownfield",
+      "Rétro-ingénierie",
+      "Jira"
     ]
   },
   {
     "section": "Plateforme et infrastructure",
     "skills": [
       "Architecture système",
+      "Infrastructure souveraine / bare-metal",
       "DevOps",
       "CI/CD",
       "Docker",
@@ -34,6 +37,7 @@
       "Kustomize",
       "Helm",
       "Traefik",
+      "Authelia",
       "WireGuard",
       "OIDC",
       "LDAP",

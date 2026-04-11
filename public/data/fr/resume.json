@@ -3,10 +3,10 @@
   "initials": "CJ",
   "location": "Rouen, France",
   "locationLink": "https://www.google.com/maps/place/rouen",
-  "about": "Architecte technique",
-  "summary": "Architecte technique à 30 ans, à la croisée des systèmes industriels, du DevOps et du TypeScript full stack — pharma, verre et ports. Accompagne et fait grandir des équipes d’ingénierie sur des sujets allant des algorithmes complexes aux infrastructures distribuées. A relié machines legacy et systèmes modernes via OPC UA ; conçoit récemment des architectures mémoire pour LLM et des serveurs MCP. Télétravail complet ou proche de Rouen. Recherche un rôle pour architecturer des solutions IA qui transforment le travail des équipes opérationnelles.",
+  "about": "Architecte Technique",
+  "summary": "Architecte Technique couvrant les systèmes industriels, le DevOps et le développement full-stack dans les secteurs pharmaceutique, de la verrerie et portuaire. Accompagne et encadre des équipes d'ingénieurs sur des problématiques allant d'algorithmes complexes à des infrastructures distribuées. A connecté des machines legacy à des systèmes modernes via OPC UA ; plus récemment, a conçu des architectures mémoire LLM et des implémentations de serveurs MCP. Disponible en full remote ou à proximité de Rouen. Recherche un poste d'architecte de solutions IA transformant le quotidien des équipes opérationnelles.",
   "avatarUrl": "https://avatars.githubusercontent.com/u/44445341?v=4",
-  "personalWebsiteUrl": "https://cjournois.com/fr",
+  "personalWebsiteUrl": "https://cjournois.com/en",
   "contact": {
     "email": "contact@cjournois.com",
     "tel": "+33768212580",
@@ -26,25 +26,25 @@
   "education": [
     {
       "school": "CESI",
-      "degree": "Master, informatique",
+      "degree": "Master, Informatique",
       "start": "2019",
       "end": "2022"
     },
     {
-      "school": "Cegep de la Pocatiere - CEC de Montmagny",
-      "degree": "DEC, informatique",
+      "school": "Cegep de la Pocatière - CEC de Montmagny",
+      "degree": "Diplôme d'études collégiales, Informatique",
       "start": "2018",
       "end": "2019"
     },
     {
-      "school": "Campus La Chataigneraie",
-      "degree": "BTS informatique — Brevet d’Initiation Aéronautique en parallèle",
+      "school": "Campus La Châtaigneraie",
+      "degree": "BTS, Informatique — avec Brevet d'Initiation à l'Aéronautique en parallèle",
       "start": "2016",
       "end": "2018"
     },
     {
       "school": "Ensemble scolaire Sacré-Cœur",
-      "degree": "Baccalauréat scientifique",
+      "degree": "Baccalauréat Scientifique",
       "start": "2011",
       "end": "2015"
     }
@@ -54,20 +54,21 @@
       "company": "Assist Evolution",
       "url": "https://assist-evolution.com",
       "badges": [
-        "Freelance",
+        "CDI",
         "Hybride"
       ],
-      "title": "Architecte technique",
+      "title": "Architecte Technique",
       "logo": "/assets/assist-evolution.svg",
       "start": "Jan 2023",
       "end": null,
-      "description": "Référent technique principal pour une équipe d’une dizaine de personnes sur 3 à 4 clients grands comptes simultanés (pharma, verre, portuaire).",
+      "description": "Référent technique principal d'une équipe de 10 personnes sur 3 à 4 clients grands comptes simultanés (pharmaceutique, verrerie, industrie portuaire).",
       "achievements": [
-        "Définition et animation d’entretiens techniques et professionnels, critères d’évaluation inclus.",
-        "Premier point de contact sur les problèmes techniques complexes, tous niveaux de seniorité.",
-        "Standards d’architecture, modèles de projets réutilisables et pipelines CI/CD adoptés par l’équipe.",
-        "Interface client sur environ la moitié des missions — traduction des arbitrages techniques en langage métier.",
-        "Industrialisation d’une plateforme LLM avec mémoire court/long terme (LangChain, Qdrant, Ollama) et serveur MCP dédié avec OIDC — réduction de la perte de savoir et accélération de l’accès à l’information pour les équipes clientes."
+        "Premier point de contact pour les problèmes techniques complexes, tous niveaux de séniorité confondus.",
+        "Définition et conduite des entretiens techniques et professionnels, incluant les critères d'évaluation.",
+        "Définition des standards d'architecture, des templates réutilisables, des pipelines CI/CD et des workflows de suivi de projet — adoptés par toute l'équipe.",
+        "Rédaction d'un guide de bonnes pratiques de développement avec recommandations d'approches — adopté par toute l'équipe comme standard d'ingénierie commun.",
+        "En relation directe avec les clients sur environ la moitié des missions — traduction des décisions techniques en communication orientée métier.",
+        "Industrialisation d'une plateforme LLM avec mémoire long- et court terme et serveur MCP personnalisé — présenté aux clients pour réduire la perte de connaissance et accélérer l'accès à l'information."
       ],
       "skills": [
         "TypeScript",
@@ -90,8 +91,9 @@
         "SQL",
         "CI/CD",
         "DevOps",
-        "Ingénierie de prompts",
-        "Confidentialité et IA embarquée"
+        "Jira",
+        "Prompt Engineering",
+        "Privacy & On-device AI"
       ]
     },
     {
@@ -101,17 +103,17 @@
         "Alternance",
         "Hybride"
       ],
-      "title": "Référent technique",
+      "title": "Référent Technique",
       "logo": "/assets/assist-evolution.svg",
       "start": "Jan 2021",
-      "end": "Dec 2022",
-      "description": "Pilotage d’une équipe de 5 personnes sur la solution OPC UA pour le verre, d’un pilote unique au déploiement multi-sites.",
+      "end": "Déc 2022",
+      "description": "Pilotage d'une équipe de 5 personnes sur la solution OPC UA pour la verrerie, passant d'un site pilote à un déploiement sur 20 sites.",
       "achievements": [
-        "Mise en œuvre OPC UA entre machines legacy et MES moderne — interopérabilité multi-constructeurs avec une implémentation tierce.",
-        "Contribution à l’initiative de standard ouvert glass-manufacturing-model aux côtés de Verallia.",
-        "Missions d’intégration sur site pour accès machine et cycles de test rapides.",
-        "Introduction d’ESLint, Conventional Commits, changelogs et releases automatisés — découpage du monorepo en paquets modulaires adoptés par l’équipe.",
-        "Tableaux de bord Power BI pour facturation client et suivi de charge."
+        "Mise en œuvre de la connectivité OPC UA entre des machines legacy et un MES moderne — permettant l'interopérabilité cross-vendor avec une pile OPC UA tierce.",
+        "Contribution à l'initiative de standard ouvert glass manufacturing model aux côtés de Verallia.",
+        "Missions d'intégration sur site pour un accès direct aux machines et des cycles d'itération et de test rapides.",
+        "Introduction d'ESLint, des Conventional Commits, des changelogs automatisés et des releases automatisées — découpage du monorepo en packages modulaires adoptés par toute l'équipe.",
+        "Création de dashboards Power BI pour le suivi de la facturation client et de la charge de travail."
       ],
       "skills": [
         "TypeScript",
@@ -138,12 +140,12 @@
       ],
       "title": "Consultant IT",
       "logo": "/assets/assist-evolution.svg",
-      "start": "Jun 2020",
-      "end": "Dec 2021",
-      "description": "Reprise d’un système d’optimisation de production critique, abandonné, sans transfert de connaissances.",
+      "start": "Juin 2020",
+      "end": "Déc 2021",
+      "description": "Reprise d'un Système d'Optimisation Machine critique en production, abandonné sans aucune passation de connaissance.",
       "achievements": [
-        "Rétro-ingénierie d’un moteur exécutant 4000+ formules — résolution couplée au cycle de rendu front.",
-        "Extraction et reconstruction en moteur front dédié, triplant l’usage par les ingénieurs en stabilisant l’exécution et l’évolutivité."
+        "Rétro-ingénierie d'un moteur exécutant plus de 4 000 formules dont l'exécution était étroitement couplée au cycle de rendu du frontend.",
+        "Extraction et reconstruction en moteur frontend dédié, triplant l'adoption parmi les ingénieurs en stabilisant l'exécution et en permettant une extension maintenable."
       ],
       "skills": [
         "TypeScript",
@@ -160,11 +162,11 @@
         "Alternance",
         "Hybride"
       ],
-      "title": "Consultant IT junior",
+      "title": "Consultant IT Junior",
       "logo": "/assets/assist-evolution.svg",
       "start": "Oct 2019",
-      "end": "May 2020",
-      "description": "Développement de fonctionnalités et corrections sur une application de gestion de moules dans une suite métier pour le verre.",
+      "end": "Mai 2020",
+      "description": "Développement de fonctionnalités et correction de bugs sur une application de gestion des moules au sein d'une suite métier pour la fabrication de bouteilles en verre.",
       "achievements": [],
       "skills": [
         "TypeScript",
@@ -178,29 +180,29 @@
       "company": "Carrefour",
       "url": "https://www.carrefour.com/en",
       "badges": [
-        "Temps partiel",
+        "CDD",
         "Sur site"
       ],
-      "title": "Employé polyvalent",
+      "title": "Employé Polyvalent",
       "logo": "/assets/carrefour.jpeg",
-      "start": "Jun 2017",
+      "start": "Juin 2017",
       "end": "Oct 2019",
-      "description": "Diverses missions pendant les vacances scolaires — accueil client, mise en rayon.",
+      "description": "Différents postes durant les vacances scolaires — service client, mise en rayon.",
       "achievements": [],
       "skills": []
     },
     {
-      "company": "Cegep de la Pocatiere - CEC de Montmagny",
+      "company": "Cegep de la Pocatière - CEC de Montmagny",
       "url": "https://www.cegeplapocatiere.qc.ca",
       "badges": [
         "Stage",
         "Sur site"
       ],
-      "title": "Développeur logiciel junior",
+      "title": "Développeur Logiciel Junior",
       "logo": "/assets/cegep-de-la-pocatiere.jpeg",
       "start": "Mar 2019",
-      "end": "May 2019",
-      "description": "Mur interactif WPF avec module tactile et Kinect V2, affichage d’offres de stage et de prix étudiants.",
+      "end": "Mai 2019",
+      "description": "Développement d'un mur interactif en WPF avec module tactile et Microsoft Kinect V2, affichant des offres de stage et des récompenses étudiantes.",
       "achievements": [],
       "skills": [
         "Dotnet",
@@ -215,11 +217,11 @@
         "Stage",
         "Sur site"
       ],
-      "title": "Développeur logiciel junior",
+      "title": "Développeur Logiciel Junior",
       "logo": "/assets/sqli.jpeg",
       "start": "Jan 2018",
-      "end": "Feb 2018",
-      "description": "POC HoloLens : capteurs IoT temps réel depuis Raspberry Pi (Windows IoT) via Azure, intégration robot NAO — prototype mêlant réalité mixte, IoT et robotique.",
+      "end": "Fév 2018",
+      "description": "Développement d'un POC HoloLens affichant des données de capteurs IoT en temps réel depuis un Raspberry Pi (Windows IoT) transmises via Azure, avec intégration d'un robot NAO — combinant réalité mixte, IoT et robotique en un seul prototype.",
       "achievements": [],
       "skills": [
         "Dotnet",
@@ -234,11 +236,11 @@
         "Stage",
         "Sur site"
       ],
-      "title": "Développeur web junior",
+      "title": "Développeur Web Junior",
       "logo": "/assets/xefi.jpeg",
-      "start": "May 2017",
-      "end": "Jun 2017",
-      "description": "Réparations informatique, développement JavaScript natif et sites WordPress.",
+      "start": "Mai 2017",
+      "end": "Juin 2017",
+      "description": "Réparation de matériel informatique, développement JavaScript natif et création de sites WordPress.",
       "achievements": [],
       "skills": [
         "JavaScript"
@@ -251,38 +253,48 @@
         "CDD",
         "Sur site"
       ],
-      "title": "Conducteur de ligne",
+      "title": "Opérateur de Ligne",
       "logo": "/assets/coveris.jpeg",
-      "start": "Jun 2016",
-      "end": "Aug 2016",
-      "description": "Conduite d’une ligne de production d’emballages plastiques.",
+      "start": "Juin 2016",
+      "end": "Août 2016",
+      "description": "Conduite d'une ligne de production d'emballages plastiques.",
       "achievements": [],
       "skills": []
     }
   ],
   "skills": [
-    "Conception d’architecture",
-    "Leadership d’équipe",
+    "Conception d'architecture",
+    "Standards et bonnes pratiques d'ingénierie",
+    "Leadership d'équipe",
     "Mentorat technique",
     "Recrutement et évaluation",
-    "Communication transverse",
-    "Migration de systèmes legacy",
+    "Alignement des parties prenantes",
+    "Modernisation brownfield",
     "Rétro-ingénierie"
   ],
-  "projects": [
+  "languages": [
+    {
+      "language": "Français",
+      "level": "Langue maternelle"
+    },
+    {
+      "language": "Anglais",
+      "level": "Professionnel"
+    }
+  ],
+  "sideProjects": [
     {
       "title": "Rolling Toys",
       "badges": [
-        "GNU AGPL-3.0",
         "Auto-hébergé"
       ],
       "skills": [
         "React",
         "Tailwind CSS",
         "Node.js",
-        "Référencement naturel"
+        "SEO"
       ],
-      "description": "Gestionnaire de rotation de jouets pour chats — planifie et suit les changements pour maintenir la stimulation. Front d’abord, backend auto-hébergé optionnel sur le cluster Dramble.",
+      "description": "Gestionnaire de rotation de jouets pour chat — planifie et suit les changements pour maintenir la stimulation. Priorité frontend avec un backend optionnel auto-hébergé sur le cluster Dramble.",
       "url": "https://rolling-toys.journois.com",
       "start": "2026",
       "end": null
@@ -290,7 +302,6 @@
     {
       "title": "Dramble v2",
       "badges": [
-        "Privé",
         "Auto-hébergé"
       ],
       "skills": [
@@ -316,7 +327,7 @@
         "Loki",
         "Jellyfin"
       ],
-      "description": "Deuxième itération homelab — baie Raspberry Pi imprimée en 3D avec NAS ZFS/NFS. GitOps sur 7 stacks : stockage, réseau, identité, forge, supervision, média-centre et coffre — via le script dramble-cli.",
+      "description": "Deuxième itération du homelab — un rack Raspberry Pi imprimé en 3D avec NAS ZFS/NFS. Géré en GitOps sur 7 stacks — stockage, réseau, identité, forge, monitoring, media-center et vault — via un script dramble-cli personnalisé.",
       "url": null,
       "start": "2025",
       "end": null
@@ -324,7 +335,6 @@
     {
       "title": "Domotique",
       "badges": [
-        "Privé",
         "Auto-hébergé"
       ],
       "skills": [
@@ -332,13 +342,13 @@
         "Zigbee2MQTT",
         "MQTT"
       ],
-      "description": "Domotique 100 % locale, sans cloud. Passage portail et garage radio-commandés en Zigbee. Automatisations de bout en bout via Home Assistant.",
+      "description": "Domotique entièrement locale sans dépendance au cloud. Conversion du garage et du portail radio-commandés en Zigbee. Automatisations bout en bout via Home Assistant.",
       "url": null,
       "start": "2024",
       "end": null
     },
     {
-      "title": "Suivi budgétaire",
+      "title": "Suivi Budgétaire",
       "badges": [
         "Privé"
       ],
@@ -346,7 +356,7 @@
         "Excel",
         "Power Query"
       ],
-      "description": "Outil de finances personnelles — suivi des transactions, catégorisation et analyses multidimensionnelles via Power Query et tableaux croisés.",
+      "description": "Outil de gestion des finances personnelles — suivi des transactions, catégorisation et analyse multi-dimensionnelle via Power Query et tableaux croisés dynamiques.",
       "url": null,
       "start": "2024",
       "end": "2025"
@@ -354,7 +364,6 @@
     {
       "title": "Dramble v1",
       "badges": [
-        "Privé",
         "Auto-hébergé"
       ],
       "skills": [
@@ -368,7 +377,7 @@
         "Vaultwarden",
         "Lens"
       ],
-      "description": "Première itération homelab — Kubernetes sur Raspberry Pi via kubeadm. GitLab CE, Vaultwarden et Traefik auto-hébergés pour outillage de dev et secrets.",
+      "description": "Première itération du homelab — Kubernetes sur Raspberry Pi via kubeadm. Auto-hébergement de GitLab CE, Vaultwarden et Traefik pour les outils de développement local et la gestion des secrets.",
       "url": null,
       "start": "2019",
       "end": "2024"
@@ -376,15 +385,16 @@
     {
       "title": "C. Journois",
       "badges": [
-        "GNU AGPL-3.0"
+        "GNU AGPL-3.0",
+        "Auto-hébergé"
       ],
       "skills": [
         "PHP",
         "React",
         "Tailwind CSS"
       ],
-      "description": "Portfolio personnel — codé à la main en HTML/CSS/PHP, progressivement refondu en application React + Tailwind sur 8 ans.",
-      "url": "https://cjournois.com/fr",
+      "description": "Portfolio personnel — codé à la main en HTML/CSS/PHP, progressivement reconstruit en application React + Tailwind sur 8 ans.",
+      "url": "https://cjournois.com/en",
       "start": "2017",
       "end": null
     }

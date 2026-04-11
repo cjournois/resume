@@ -39,7 +39,7 @@ const mockResumeData: ResumeData = {
 		{ section: 'Languages', items: [{ name: 'TypeScript' }] },
 		{ section: 'Frontend', items: [{ name: 'React' }] },
 	],
-	projects: [{ title: 'Portfolio', skills: ['React'], description: 'A website', start: '2024' }],
+	sideProjects: [{ title: 'Portfolio', skills: ['React'], description: 'A website', start: '2024' }],
 	ui: mockResumeUi,
 };
 
@@ -211,7 +211,7 @@ describe('loadResumeDataForLocale', () => {
 							skills: ['React', 'React'],
 						},
 					],
-					projects: [{ title: 'Portfolio', skills: ['React'], description: 'A website', start: '2026' }],
+					sideProjects: [{ title: 'Portfolio', skills: ['React'], description: 'A website', start: '2026' }],
 				}),
 			} as unknown as Response)
 			.mockResolvedValueOnce({
@@ -333,7 +333,7 @@ describe('loadResumeDataForLocale', () => {
 							skills: ['TypeScript', 'React'],
 						},
 					],
-					projects: [],
+					sideProjects: [],
 				}),
 			} as unknown as Response)
 			.mockResolvedValueOnce({

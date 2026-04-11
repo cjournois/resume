@@ -15,7 +15,7 @@ export function assertResumeDataShape(data: unknown): asserts data is ResumeData
 		throw new Error('Resume data is missing required top-level fields');
 	}
 
-	if (!isObject(data.contact) || !Array.isArray(data.work) || !Array.isArray(data.projects)) {
+	if (!isObject(data.contact) || !Array.isArray(data.work) || !Array.isArray(data.sideProjects)) {
 		throw new Error('Resume data is missing required collections');
 	}
 }

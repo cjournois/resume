@@ -117,7 +117,7 @@ function parseWork(raw: unknown): ResumeUiWorkStrings {
 }
 
 function parseProjects(raw: unknown): ResumeUiProjectsStrings {
-	const record = requireUiRecord(raw, 'projects');
+	const record = requireUiRecord(raw, 'sideProjects');
 	return {
 		sectionTitle: expectString(record, 'sectionTitle'),
 		linkOpensNewTab: expectString(record, 'linkOpensNewTab'),
@@ -142,7 +142,7 @@ export function assertResumeUiPayload(raw: unknown): ResumeUiStrings {
 		skills: parseSkills(root.skills),
 		education: parseEducation(root.education),
 		work: parseWork(root.work),
-		projects: parseProjects(root.projects),
+		sideProjects: parseProjects(root.sideProjects),
 		command: parseCommand(root.command),
 		commandKeywords: parseCommandKeywords(root.commandKeywords),
 	};

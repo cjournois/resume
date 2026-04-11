@@ -31,7 +31,7 @@ const baseResumeData: ResumeData = {
 			],
 		},
 	],
-	projects: [{ title: 'Portfolio', skills: ['React'], description: 'A website' }],
+	sideProjects: [{ title: 'Portfolio', skills: ['React'], description: 'A website' }],
 	ui: mockResumeUi,
 };
 

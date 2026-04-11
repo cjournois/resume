@@ -41,7 +41,7 @@ describe('finalizeResumeData', () => {
 			initials: 'N',
 			contact: { email: 'e', tel: 't', social: [] },
 			education: [],
-			projects: [],
+			sideProjects: [],
 			work: [
 				{
 					company: 'Co',
@@ -74,13 +74,13 @@ describe('finalizeResumeData', () => {
 			initials: 'N',
 			contact: { email: 'e', tel: 't', social: [] },
 			education: [],
-			projects: [],
+			sideProjects: [],
 			work: [],
 			skills: ['Elixir', 'Rust'],
 		} as unknown as ResumeDataSource;
 
 		const data = finalizeResumeData(payload, emptyCategoryMap, masterdata);
-		const synthetic = data.projects.find((p) => p.title === 'Manual Skills');
+		const synthetic = data.sideProjects.find((p) => p.title === 'Manual Skills');
 		expect(synthetic?.skills).toEqual(['Elixir', 'Rust']);
 	});
 });

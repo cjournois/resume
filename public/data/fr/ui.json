@@ -47,7 +47,7 @@
     "sectionTitle": "Expérience professionnelle",
     "companyWebsiteAria": "Site web de l’entreprise {company}"
   },
-  "projects": {
+  "sideProjects": {
     "sectionTitle": "Projets personnels",
     "linkOpensNewTab": "Projet « {title} » (ouvre un nouvel onglet)"
   },

@@ -4,7 +4,7 @@
   "location": "Rouen, France",
   "locationLink": "https://www.google.com/maps/place/rouen",
   "about": "Technical Architect",
-  "summary": "Technical Architect at 30 spanning industrial systems, DevOps, and full-stack TypeScript across pharma, glass manufacturing, and port industries. Supports and grows engineering teams on challenges ranging from complex algorithms to distributed infrastructure. Bridged legacy machinery with modern systems via OPC UA; more recently designed LLM memory architectures and MCP server implementations. Available full remote or near Rouen. Seeking a role architecting AI solutions that change how operational teams work.",
+  "summary": "Technical Architect spanning industrial systems, DevOps, and full-stack development across pharma, glass manufacturing, and port industries. Supports and mentors engineering teams on challenges ranging from complex algorithms to distributed infrastructure. Bridged legacy machinery with modern systems via OPC UA; more recently designed LLM memory architectures and MCP server implementations. Available fully remote or near Rouen. Seeking a role architecting AI solutions that transform how operational teams work.",
   "avatarUrl": "https://avatars.githubusercontent.com/u/44445341?v=4",
   "personalWebsiteUrl": "https://cjournois.com/en",
   "contact": {
@@ -38,12 +38,6 @@
     },
     {
       "school": "Campus La Chataigneraie",
-      "degree": "Aeronautics Initiation Certificate",
-      "start": "2017",
-      "end": "2018"
-    },
-    {
-      "school": "Campus La Chataigneraie",
       "degree": "Higher National Diploma, IT — with Aeronautics Initiation Certificate in parallel",
       "start": "2016",
       "end": "2018"
@@ -69,11 +63,12 @@
       "end": null,
       "description": "Primary technical reference for a 10-person team across 3–4 concurrent enterprise clients (pharma, glass manufacturing, port industry).",
       "achievements": [
-        "Defined and conducted technical and professional interviews, including evaluation criteria.",
         "First point of contact for complex technical problems across all seniority levels.",
-        "Defined architecture standards, reusable project templates, and CI/CD pipelines adopted team-wide.",
-        "Client-facing on ~half of engagements — translating technical decisions into business-level communication.",
-        "Industrialized an LLM platform with long/short-term memory (LangChain, Qdrant, Ollama) and a custom MCP server with OIDC authentication — reducing knowledge loss from turnover and cutting time-to-information for client teams."
+        "Defined and conducted technical and professional interviews, including evaluation criteria.",
+        "Defined architecture standards, reusable templates, CI/CD pipelines, and project workflows — adopted team-wide.",
+        "Authored a Development Guidelines playbook with curated approach recommendations — adopted team-wide as the shared engineering standard.",
+        "Client-facing on approximately half of engagements — translating technical decisions into business-level communication.",
+        "Industrialized an LLM platform with long- and short-term memory and a custom MCP server — presented to clients to reduce knowledge loss and accelerate time-to-information."
       ],
       "skills": [
         "TypeScript",
@@ -96,6 +91,7 @@
         "SQL",
         "CI/CD",
         "DevOps",
+        "Jira",
         "Prompt Engineering",
         "Privacy & On-device AI"
       ]
@@ -111,12 +107,12 @@
       "logo": "/assets/assist-evolution.svg",
       "start": "Jan 2021",
       "end": "Dec 2022",
-      "description": "Led a 5-person team on the glass manufacturing OPC UA solution, scaling from a single pilot to multi-site deployment.",
+      "description": "Led a 5-person team on the glass manufacturing OPC UA solution, scaling from a single pilot to a 20-site deployment.",
       "achievements": [
-        "Implemented OPC UA connectivity between legacy machinery and a modern MES — achieved cross-vendor communication with a third-party implementation.",
-        "Contributed to the glass-manufacturing-model open standard initiative alongside Verallia.",
-        "On-site integration missions for direct machine access and rapid test cycles.",
-        "Introduced ESLint, Conventional Commits, automatic changelogs, and automated releases — split monorepo into modular packages adopted across the team.",
+        "Implemented OPC UA connectivity between legacy machinery and a modern MES — enabling cross-vendor interoperability with a third-party OPC UA stack.",
+        "Contributed to the glass manufacturing model open standard initiative alongside Verallia.",
+        "On-site integration missions for direct machine access and rapid iteration and testing cycles.",
+        "Introduced ESLint, Conventional Commits, automated changelogs, and automated releases — split monorepo into modular packages adopted across the team.",
         "Built Power BI dashboards for client billing and workload tracking."
       ],
       "skills": [
@@ -146,10 +142,10 @@
       "logo": "/assets/assist-evolution.svg",
       "start": "Jun 2020",
       "end": "Dec 2021",
-      "description": "Took over an abandoned production-critical Machine Optimization System with no knowledge transfer.",
+      "description": "Took over an abandoned production-critical Machine Optimization System without any knowledge transfer.",
       "achievements": [
-        "Reverse-engineered an engine executing 4,000+ formulas — resolution was coupled to the frontend rendering cycle.",
-        "Extracted and rebuilt it as a dedicated frontend engine, tripling engineer usage by stabilizing execution and enabling maintainable extension."
+        "Reverse-engineered an engine executing 4,000+ formulas whose execution was tightly coupled to the frontend rendering cycle.",
+        "Extracted and rebuilt it as a dedicated frontend engine, tripling adoption among engineers by stabilizing execution and enabling maintainable extension."
       ],
       "skills": [
         "TypeScript",
@@ -225,7 +221,7 @@
       "logo": "/assets/sqli.jpeg",
       "start": "Jan 2018",
       "end": "Feb 2018",
-      "description": "HoloLens POC displaying live IoT sensor data from a Raspberry Pi (Windows IoT) streamed via Azure, with NAO robot integration — bridging mixed reality, IoT, and robotics in a single prototype.",
+      "description": "Developed a HoloLens POC displaying live IoT sensor data from a Raspberry Pi (Windows IoT) streamed via Azure, with NAO robot integration — bridging mixed reality, IoT, and robotics in a single prototype.",
       "achievements": [],
       "skills": [
         "Dotnet",
@@ -268,14 +264,25 @@
   ],
   "skills": [
     "Architecture Design",
+    "Engineering Standards & Guidelines",
     "Team Leadership",
     "Technical Mentoring",
     "Hiring & Evaluation",
     "Cross-functional Communication",
-    "Legacy System Migration",
+    "Brownfield Modernization",
     "Reverse Engineering"
   ],
-  "projects": [
+  "languages": [
+    {
+      "language": "French",
+      "level": "Native"
+    },
+    {
+      "language": "English",
+      "level": "Professional"
+    }
+  ],
+  "sideProjects": [
     {
       "title": "Rolling Toys",
       "badges": [
@@ -335,7 +342,7 @@
         "Zigbee2MQTT",
         "MQTT"
       ],
-      "description": "Fully local home automation with no cloud dependency. Converted radio-controlled garage and portal to Zigbee. End-to-end automations via Home Assistant.",
+      "description": "Fully local home automation with no cloud dependency. Converted radio-controlled garage and gate to Zigbee. End-to-end automations via Home Assistant.",
       "url": null,
       "start": "2024",
       "end": null

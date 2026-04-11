@@ -3,7 +3,7 @@ import { CommandMenu } from '@/component/command-menu';
 import { readStoredBoolean, SKILLS_DETAILS_STORAGE_KEY, writeStoredBoolean } from '@/util/prefs/resume-prefs';
 import { Education } from '@/component/resume/education';
 import { Header } from '@/component/resume/header';
-import { Projects } from '@/component/resume/projects';
+import { Projects } from '@/component/resume/sideProjects';
 import { Skills } from '@/component/resume/skills';
 import { Summary } from '@/component/resume/summary';
 import { WorkExperience } from '@/component/resume/work-experience';
@@ -95,8 +95,8 @@ export const ResumePage = () => {
 						skills={resumeData.skills}
 					/>
 					<Projects
-						projects={resumeData.projects}
 						showDetails={showSkillsDetails}
+						sideProjects={resumeData.sideProjects}
 						ui={ui}
 					/>
 				</div>

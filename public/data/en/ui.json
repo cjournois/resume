@@ -47,7 +47,7 @@
     "sectionTitle": "Work Experience",
     "companyWebsiteAria": "{company} company website"
   },
-  "projects": {
+  "sideProjects": {
     "sectionTitle": "Side projects",
     "linkOpensNewTab": "{title} project (opens in new tab)"
   },

@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.1.1](https://git.journois.com/cjournois/resume/compare/0.1.0...0.1.1) (2026-04-12)
+
+
+### Bug Fixes
+
+* lightly rewrite some part in my resume and rename projects to sideProjects ([5b86433](https://git.journois.com/cjournois/resume/commit/5b86433c44d7969a1d0d029dade19b34677cd25a))
+
 ## 0.1.0 (2026-04-09)
 
 

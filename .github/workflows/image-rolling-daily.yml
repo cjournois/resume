@@ -1,0 +1,17 @@
+name: "chore: image daily rebuild"
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+jobs:
+  daily:
+    uses: cjournois/reusable-pipeline/.github/workflows/image-rolling.yml@main
+    with:
+      tag_prefix: rolling-daily
+      registry: ${{ vars.REGISTRY }}
+      registry_username: cjournois
+      image_name: cjournois/resume
+      build_dir: .
+    secrets:
+      registry_token: ${{ secrets.PERSONAL_JORGEJO_TOKEN }}

@@ -1,0 +1,24 @@
+name: "ci: resume"
+on:
+  push:
+    branches: [main]
+    tags: ["*"]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  pipeline:
+    name: CI Resume
+    runs-on: ci-runner
+    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/ci-pipeline.yml@main
+    with:
+      mode: "image"
+      image_name: "cjournois/resume"
+      language: "bun"
+      working_directory: "services/resume"
+      private_scopes: "@cjournois"
+      build_artifact_path: "dist/"
+      registry: ${{ vars.REGISTRY }}
+      registry_username: cjournois
+    secrets:
+      registry_token: ${{ secrets.PERSONAL_FORGEJO_TOKEN }}
+      release_token: ${{ secrets.PERSONAL_FORGEJO_TOKEN }}

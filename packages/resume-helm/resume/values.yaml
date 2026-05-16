@@ -1,0 +1,17 @@
+image:
+  repository: git.journois.com/cjournois/resume
+  tag: latest
+  pullPolicy: Always
+
+port: 8080
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 16Mi
+  limits:
+    cpu: 20m
+    memory: 32Mi
+
+probe:
+  path: /

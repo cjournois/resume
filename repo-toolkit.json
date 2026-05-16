@@ -1,0 +1,16 @@
+{
+	"$schema": "https://git.journois.com/cjournois/lib-repo-toolkit-ts/raw/branch/main/schema.json",
+	"extends": ["local>devops/config//repo-toolkit/organization"],
+	"repos": [
+		{
+			"name": "cjournois/resume",
+			"privacy": "public",
+			"overrides": {
+				"meta": {
+					"description": "Multi-locale résumé site built with React, Vite, and Tailwind; static data under public/data/{locale}/, production image served by nginx.",
+					"topics": ["resume"]
+				}
+			}
+		}
+	]
+}

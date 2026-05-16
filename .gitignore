@@ -7,10 +7,12 @@
 .DS_Store
 
 # Secrets
-.env
+.env*
 .secret*
 
 # Project
-node_modules
-dist
-tsconfig.tsbuildinfo
+*.tgz
+*.tsbuildinfo
+coverage/
+dist/
+node_modules/

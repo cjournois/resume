@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.1.2](https://git.journois.com/cjournois/resume/compare/0.1.1...0.1.2) (2026-04-18)
+
+
+### Bug Fixes
+
+* remove not so usefull info on last position ([d5bb166](https://git.journois.com/cjournois/resume/commit/d5bb166118bceb0c067c7bd26975771c87843285))
+
 ## [0.1.1](https://git.journois.com/cjournois/resume/compare/0.1.0...0.1.1) (2026-04-12)
 
 

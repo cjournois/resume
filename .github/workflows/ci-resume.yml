@@ -2,7 +2,7 @@ name: "ci: resume"
 on:
   push:
     branches: [main]
-    tags: ["resume-*"]
+    tags: ["resume-[0-9]*"]
     paths:
       - "services/resume/**"
   pull_request:

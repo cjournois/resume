@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## resume-helm 0.2.0 — 2026-05-18
+
+
+**Bug Fixes**
+* Don't pin latest image tag for helm chart ([be998e8](https://git.journois.com/cjournois/resume/commit/be998e833f4a9cfd9fc91eced6e1b079689742c5))
+
+**Features**
+* Adapt with farewell ([975e858](https://git.journois.com/cjournois/resume/commit/975e85814809e2c9d05d5ad576f4759d8f5dbb71))
+## resume 0.2.0 — 2026-05-18
+
+
+**Features**
+* Adapt with farewell ([975e858](https://git.journois.com/cjournois/resume/commit/975e85814809e2c9d05d5ad576f4759d8f5dbb71))
 ## [0.1.2](https://git.journois.com/cjournois/resume/compare/0.1.1...0.1.2) (2026-04-18)
 
 

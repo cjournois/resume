@@ -1,5 +1,5 @@
 image:
-  repository: git.journois.com/cjournois/resume
+  repository: registry.journois.com/cjournois/resume
   # renovate: ignore
   tag: latest
   pullPolicy: Always

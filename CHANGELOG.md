@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+
+## [resume-helm-0.2.1](https://git.journois.com/cjournois/resume/compare/resume-helm-0.2.0...resume-helm-0.2.1) — 2026-05-18
+
+**Bug Fixes**
+* Add namespace ([8749b25](https://git.journois.com/cjournois/resume/commit/8749b2501b683029b5d6ae4b7a6133401b67c847))
+* Use correct registry url ([16450f4](https://git.journois.com/cjournois/resume/commit/16450f4abee91ca7ff81a3f082f9c2dbd79cae89))
 ## resume-helm 0.2.0 — 2026-05-18
 
 

@@ -12,7 +12,7 @@ on:
 
 jobs:
   pipeline:
-    name: CI pipeline
+    name: CI Pipeline
     runs-on: ci-runner
     uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/ci-pipeline.yml@main
     with:

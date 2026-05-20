@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it, spyOn } from 'bun:test';
-import { render, fireEvent } from '../testing-library.js';
+import { render, fireEvent } from '../testing-library';
 import { Avatar } from '@/component/avatar';
 import { ErrorBoundary } from '@/component/error-boundary';
 import { Dialog, DialogContent, DialogCloseButton } from '@/component/ui/dialog';

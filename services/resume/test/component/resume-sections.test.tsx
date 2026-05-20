@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'bun:test';
-import { render } from '../testing-library.js';
+import { render } from '../testing-library';
 import { Education } from '@/component/resume/education';
 import { Header } from '@/component/resume/header';
 import { Projects } from '@/component/resume/sideProjects';
 import { Skills } from '@/component/resume/skills';
 import { WorkExperience } from '@/component/resume/work-experience';
 import type { ResumeData, ResumeUiStrings } from '@/util/types';
-import { mockResumeUi } from '../mock-resume-ui.js';
+import { mockResumeUi } from '../mock-resume-ui';
 
 const ui: ResumeUiStrings = mockResumeUi;
 

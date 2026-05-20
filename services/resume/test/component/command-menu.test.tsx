@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, describe, expect, it, mock } from 'bun:test';
-import { render } from '../testing-library.js';
+import { render } from '../testing-library';
 import { CommandMenu } from '@/component/command-menu';
 import type { ResumeUiCommandKeywords, ResumeUiCommandStrings } from '@/util/types';
 

@@ -20,7 +20,7 @@
     "tailwind-merge": "^2.2.0"
   },
   "devDependencies": {
-    "@cjournois/eslint-config-ts": "1.0.0",
+    "@cjournois/eslint-config-ts": "1.1.0",
     "@eslint/js": "9.39.4",
     "@testing-library/react": "^16.3.2",
     "@types/jsdom": "^28.0.1",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { render } from '../testing-library.js';
+import { render } from '../testing-library';
 import { ForgejoIcon } from '@/component/icons/forgejo-icon';
 import { GitHubIcon } from '@/component/icons/github-icon';
 import { LinkedInIcon } from '@/component/icons/linkedin-icon';

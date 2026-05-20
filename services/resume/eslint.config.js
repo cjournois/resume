@@ -7,15 +7,42 @@ export default defineConfig(
 	},
 	configs.strict,
 	{
+		// Build-tool config files live outside the TS project graph; tell the type-aware
+		// parser to whitelist them rather than failing to resolve their tsconfig.
+		files: ['*.js', 'public/*.js'],
+		languageOptions: {
+			parserOptions: {
+				projectService: {
+					allowDefaultProject: [
+						'eslint.config.js',
+						'postcss.config.js',
+						'tailwind.config.js',
+						'vite.config.js',
+						'vite.plugins.js',
+						'public/index.js',
+					],
+				},
+			},
+		},
+	},
+	{
 		files: ['src/vite-env.d.ts'],
 		rules: {
 			'spaced-comment': 'off',
 		},
 	},
 	{
-		files: ['vite.config.js', 'vite.plugins.js', 'postcss.config.js', 'tailwind.config.js'],
+		files: ['src/**/*.{ts,tsx}'],
 		rules: {
-			'import/no-extraneous-dependencies': 'off',
+			// Reading from localStorage after mount is a legitimate hydration pattern.
+			'react-hooks/set-state-in-effect': 'off',
+		},
+	},
+	{
+		// Context files co-locate the Provider component and the consumer hook.
+		files: ['src/context/**/*.tsx'],
+		rules: {
+			'react-refresh/only-export-components': 'off',
 		},
 	},
 	{

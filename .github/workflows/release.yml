@@ -6,7 +6,7 @@ jobs:
   release:
     name: Release
     runs-on: ci-runner
-    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/templates/release-changelog.yml@3.0.0
+    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/release-changelog.yml@2.0.1
     with:
       release_username: cjournois
     secrets:

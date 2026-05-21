@@ -7,8 +7,8 @@
 			"privacy": "public",
 			"overrides": {
 				"meta": {
-					"description": "Multi-locale résumé site built with React, Vite, and Tailwind; static data under public/data/{locale}/, production image served by nginx.",
-					"topics": ["resume"]
+					"description": "Multilingual static site for my CV and portfolio.",
+					"topics": ["cv", "portfolio", "personal-site", "i18n"]
 				}
 			}
 		}

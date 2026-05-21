@@ -9,9 +9,8 @@
     ],
     "module": "ESNext",
     "types": [
-      "bun-types",
+      "@types/bun",
       "vite/client",
-      "node",
       "jsdom"
     ],
     "skipLibCheck": true,

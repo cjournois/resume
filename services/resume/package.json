@@ -8,8 +8,7 @@
     "lint-fix": "eslint . --fix",
     "test": "bun test --parallel=1",
     "test-coverage": "bun test --parallel=1 --coverage --coverage-reporter=text",
-    "build": "rm -rf dist && tsc -b && vite build",
-    "release": "commit-and-tag-version"
+    "build": "rm -rf dist && tsc -b && vite build"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -29,7 +28,6 @@
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
     "autoprefixer": "^10.4.27",
-    "commit-and-tag-version": "^12.7.1",
     "eslint": "^9.39.4",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-react": "^7.37.5",

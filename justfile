@@ -19,5 +19,3 @@ test: (_forall "test")
 test-coverage: (_forall "test-coverage")
 
 build: (_forall "build")
-
-release: (_forall "release")

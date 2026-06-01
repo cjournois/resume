@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
 
+
+## [resume-0.3.0](https://git.journois.com/cjournois/resume/compare/resume-0.2.0...resume-0.3.0) — 2026-06-01
+
+**Bug Fixes**
+* Update dependency eslint-config-ts to 1.1.0 ([1de36dc](https://git.journois.com/cjournois/resume/commit/1de36dc62524ba879274785f9dd7992013ce1a9d))
+* Replace old @types/node by @types/bun ([bc07db5](https://git.journois.com/cjournois/resume/commit/bc07db52e968d360eb951fbd48f74bbbf44bfb30))
+* Add platform to builder image ([3074e0b](https://git.journois.com/cjournois/resume/commit/3074e0bc6d86b00c7a5809dab0177488996d0fc3))
+
+**Features**
+* Update dependency tailwind-merge to v3 ([f022ddb](https://git.journois.com/cjournois/resume/commit/f022ddb22bb5cebbaf049d387831dc9aeb303582))
+
+**Maintenance**
+* Drop commit-and-tag-version ([5dbc538](https://git.journois.com/cjournois/resume/commit/5dbc53805b0ab7ad3d030dcd9878d5abf665163b))
 ## [resume-helm-0.2.1](https://git.journois.com/cjournois/resume/compare/resume-helm-0.2.0...resume-helm-0.2.1) — 2026-05-18
 
 **Bug Fixes**

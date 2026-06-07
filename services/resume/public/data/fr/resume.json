@@ -4,7 +4,7 @@
   "location": "Rouen, France",
   "locationLink": "https://www.google.com/maps/place/rouen",
   "about": "Architecte Technique",
-  "summary": "Architecte Technique couvrant les systèmes industriels, le DevOps et le développement full-stack dans les secteurs pharmaceutique, de la verrerie et portuaire. Accompagne et encadre des équipes d'ingénieurs sur des problématiques allant d'algorithmes complexes à des infrastructures distribuées. A connecté des machines legacy à des systèmes modernes via OPC UA ; plus récemment, a conçu des architectures mémoire LLM et des implémentations de serveurs MCP. Disponible en full remote ou à proximité de Rouen. Recherche un poste d'architecte de solutions IA transformant le quotidien des équipes opérationnelles.",
+  "summary": "Architecte Technique couvrant les systèmes industriels, le DevOps et le développement full-stack dans les secteurs pharmaceutique, de la verrerie et portuaire. Forme et encadre des équipes d'ingénieurs, en relation directe avec les clients sur environ la moitié des missions. À l'aise sur l'existant — intégration legacy via OPC UA, infrastructures distribuées — comme sur l'émergent : architectures mémoire LLM et serveurs MCP. Disponible en full remote ou à proximité de Rouen. Recherche un poste d'architecte de solutions IA transformant le quotidien des équipes opérationnelles.",
   "avatarUrl": "https://avatars.githubusercontent.com/u/44445341?v=4",
   "personalWebsiteUrl": "https://cjournois.com/en",
   "contact": {
@@ -66,8 +66,9 @@
         "Premier point de contact pour les problèmes techniques complexes, tous niveaux de séniorité confondus.",
         "Définition et conduite des entretiens techniques et professionnels, incluant les critères d'évaluation.",
         "Définition des standards d'architecture, des templates réutilisables, des pipelines CI/CD et des workflows de suivi de projet — adoptés par toute l'équipe.",
+        "Conception de templates Python (Poetry) pour packages et APIs, et de packages internes d'entreprise mutualisés (logger).",
         "En relation directe avec les clients sur environ la moitié des missions — traduction des décisions techniques en communication orientée métier.",
-        "Industrialisation d'une plateforme LLM avec mémoire long- et court terme et serveur MCP personnalisé — présenté aux clients pour réduire la perte de connaissance et accélérer l'accès à l'information."
+        "Industrialisation d'une plateforme d'IA générative (LLM) avec mémoire long- et court terme et serveur MCP personnalisé — initiative R&D interne pour réduire la perte de connaissance et accélérer l'accès à l'information."
       ],
       "skills": [
         "TypeScript",
@@ -92,6 +93,7 @@
         "DevOps",
         "Jira",
         "Prompt Engineering",
+        "Conception d'agents IA",
         "Privacy & On-device AI"
       ]
     },
@@ -282,6 +284,26 @@
     }
   ],
   "sideProjects": [
+    {
+      "title": "Farewell",
+      "badges": [
+        "Privé",
+        "Auto-hébergé"
+      ],
+      "skills": [
+        "TypeScript",
+        "Bun",
+        "PostgreSQL",
+        "pgvector",
+        "Ollama",
+        "MCP",
+        "k3s"
+      ],
+      "description": "Plateforme LLM auto-hébergée — mémoire long- et court terme, serveur MCP personnalisé, orchestration multi-agents. Démonstration disponible sur demande lors d'un entretien.",
+      "url": null,
+      "start": "2026",
+      "end": null
+    },
     {
       "title": "Rolling Toys",
       "badges": [

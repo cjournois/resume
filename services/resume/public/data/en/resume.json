@@ -4,7 +4,7 @@
   "location": "Rouen, France",
   "locationLink": "https://www.google.com/maps/place/rouen",
   "about": "Technical Architect",
-  "summary": "Technical Architect spanning industrial systems, DevOps, and full-stack development across pharma, glass manufacturing, and port industries. Supports and mentors engineering teams on challenges ranging from complex algorithms to distributed infrastructure. Bridged legacy machinery with modern systems via OPC UA; more recently designed LLM memory architectures and MCP server implementations. Available fully remote or near Rouen. Seeking a role architecting AI solutions that transform how operational teams work.",
+  "summary": "Technical Architect spanning industrial systems, DevOps, and full-stack development across pharma, glass manufacturing, and port industries. Trains and mentors engineering teams, in direct contact with clients on roughly half of engagements. Comfortable with both legacy stacks — OPC UA integration, distributed infrastructure — and emerging ones: LLM memory architectures and MCP server implementations. Available fully remote or near Rouen. Seeking a role architecting AI solutions that transform how operational teams work.",
   "avatarUrl": "https://avatars.githubusercontent.com/u/44445341?v=4",
   "personalWebsiteUrl": "https://cjournois.com/en",
   "contact": {
@@ -65,9 +65,9 @@
       "achievements": [
         "First point of contact for complex technical problems across all seniority levels.",
         "Defined and conducted technical and professional interviews, including evaluation criteria.",
-        "Defined architecture standards, reusable templates, CI/CD pipelines, and project workflows — adopted team-wide.",
+        "Defined architecture standards, reusable templates (node, python), CI/CD pipelines, and project workflows — adopted team-wide.",
         "Client-facing on approximately half of engagements — translating technical decisions into business-level communication.",
-        "Industrialized an LLM platform with long- and short-term memory and a custom MCP server — presented to clients to reduce knowledge loss and accelerate time-to-information."
+        "Industrialized a Generative AI platform (LLM) with long- and short-term memory and a custom MCP server — internal R&D initiative to reduce knowledge loss and accelerate time-to-information."
       ],
       "skills": [
         "TypeScript",
@@ -92,6 +92,7 @@
         "DevOps",
         "Jira",
         "Prompt Engineering",
+        "AI agent design",
         "Privacy & On-device AI"
       ]
     },
@@ -282,6 +283,26 @@
     }
   ],
   "sideProjects": [
+    {
+      "title": "Farewell",
+      "badges": [
+        "Private",
+        "Self-hosted"
+      ],
+      "skills": [
+        "TypeScript",
+        "Bun",
+        "PostgreSQL",
+        "pgvector",
+        "Ollama",
+        "MCP",
+        "k3s"
+      ],
+      "description": "Self-hosted LLM platform — long- and short-term memory, custom MCP server, multi-agent orchestration. Demo available on request at interview.",
+      "url": null,
+      "start": "2026",
+      "end": null
+    },
     {
       "title": "Rolling Toys",
       "badges": [

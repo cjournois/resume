@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file. See [commit
 
 
 
+
+## [resume-0.4.0](https://git.journois.com/cjournois/resume/compare/resume-0.3.0...resume-0.4.0) — 2026-06-07
+
+**Features**
+* Adapt resume to last job offer ([71fab7d](https://git.journois.com/cjournois/resume/commit/71fab7dc7fb22f7ae7cc3992584cdb6128ba6067))
 ## [resume-0.3.0](https://git.journois.com/cjournois/resume/compare/resume-0.2.0...resume-0.3.0) — 2026-06-01
 
 **Bug Fixes**

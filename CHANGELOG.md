@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file. See [commit
 
 
 
+
+## [resume-0.4.1](https://git.journois.com/cjournois/resume/compare/resume-0.4.0...resume-0.4.1) — 2026-06-08
+
+**Bug Fixes**
+* Align fr/en resume version ([47d0f20](https://git.journois.com/cjournois/resume/commit/47d0f2094dea653bdcbac101589ef672cc218b0a))
 ## [resume-0.4.0](https://git.journois.com/cjournois/resume/compare/resume-0.3.0...resume-0.4.0) — 2026-06-07
 
 **Features**

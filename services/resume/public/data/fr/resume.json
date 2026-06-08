@@ -66,7 +66,6 @@
         "Premier point de contact pour les problèmes techniques complexes, tous niveaux de séniorité confondus.",
         "Définition et conduite des entretiens techniques et professionnels, incluant les critères d'évaluation.",
         "Définition des standards d'architecture, des templates réutilisables, des pipelines CI/CD et des workflows de suivi de projet — adoptés par toute l'équipe.",
-        "Conception de templates Python (Poetry) pour packages et APIs, et de packages internes d'entreprise mutualisés (logger).",
         "En relation directe avec les clients sur environ la moitié des missions — traduction des décisions techniques en communication orientée métier.",
         "Industrialisation d'une plateforme d'IA générative (LLM) avec mémoire long- et court terme et serveur MCP personnalisé — initiative R&D interne pour réduire la perte de connaissance et accélérer l'accès à l'information."
       ],

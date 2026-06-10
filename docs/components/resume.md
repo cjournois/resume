@@ -1,0 +1,54 @@
+---
+component: resume
+status: active
+kind: service
+depends_on: []
+---
+
+# resume
+
+React + Vite single-page résumé site. Multi-locale, fully static. Production image is nginx serving the built `dist/`.
+
+> Part of: [architecture.md](../architecture.md#components)
+
+## Key files
+
+| Path | Purpose |
+|---|---|
+| `src/` | App code (React 19 + TS) |
+| `public/data/<locale>/resume.json` | Per-locale content; discovered at build time |
+| `vite.config.js` | Build config |
+| `vite.plugins.js` | Locale enumeration (`virtual:resume-locales`), sitemap, robots, asset copy |
+| `Containerfile` | Multi-stage: Vite build → nginx |
+| `tailwind.config.js`, `postcss.config.js` | Styling pipeline |
+| `eslint.config.js` | Flat ESLint config |
+| `test/` | Bun tests |
+
+## Commands
+
+Run via the root justfile (`just lint`, `just test`, `just build` — each iterates services). Dev server is service-local: `cd services/resume && bun start`.
+
+## Build-time inputs
+
+| Var | Effect |
+|---|---|
+| `VITE_SITE_URL` | Origin used by sitemap/robots emission. Empty value → empty sitemap. |
+| `NODE_ENV` / Vite mode | Drives `.env` / `.env.production` loading |
+
+`docker compose up` from the project root builds the image with `VITE_SITE_URL` plumbed through as a build ARG.
+
+## Output
+
+| Artifact | Where |
+|---|---|
+| `dist/` | Vite build output (includes `sitemap.xml`, `robots.txt`, `public/data/*`, assets) |
+| Container image | `registry.journois.com/cjournois/resume:latest` |
+
+## Runtime shape
+
+Single nginx process serving `dist/` on port 8080. No env vars consumed at runtime. Healthcheck path is `/` (used by the Helm probe).
+
+## Adding a locale
+
+1. Create `public/data/<code>/resume.json`.
+2. Build — the `virtual:resume-locales` plugin picks it up automatically; no code change needed.

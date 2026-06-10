@@ -156,7 +156,17 @@ In addition to all `create-email` FR banned phrases:
 
 ## Output
 
-Save to `docs/offers/<slug>/letter.md`. Create the folder if it doesn't exist. File format:
+Save to `docs/offers/<slug>/letter.md`. Create the folder if it doesn't exist.
+
+To generate a send-ready PDF next to the markdown, run:
+
+```bash
+.claude/skills/create-job-offer-letter/scripts/letter-to-pdf.sh docs/offers/<slug>/letter.md
+```
+
+Produces `docs/offers/<slug>/letter.pdf` (A4, 2.5cm margins, Georgia serif, justified). The script uses Chrome headless — no pandoc/LaTeX dependency. See [scripts/letter-to-pdf.sh](scripts/letter-to-pdf.sh).
+
+File format:
 
 ```markdown
 Rouen, le <date>.

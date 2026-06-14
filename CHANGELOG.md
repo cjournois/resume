@@ -6,6 +6,14 @@ All notable changes to this project will be documented in this file. See [commit
 
 
 
+
+## [resume-0.5.0](https://git.journois.com/cjournois/resume/compare/resume-0.4.1...resume-0.5.0) — 2026-06-14
+
+**Features**
+* Add umami analytics script ([42c782c](https://git.journois.com/cjournois/resume/commit/42c782c9e526daf2f957bd0ed502941305723c52))
+
+**Maintenance**
+* Include vite.plugins.js in tsconfig ([1efc341](https://git.journois.com/cjournois/resume/commit/1efc341039ab9107415e306fd7c34500616df1b7))
 ## [resume-0.4.1](https://git.journois.com/cjournois/resume/compare/resume-0.4.0...resume-0.4.1) — 2026-06-08
 
 **Bug Fixes**

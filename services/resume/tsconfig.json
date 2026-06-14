@@ -38,6 +38,7 @@
     "src",
     "test",
     "vite.config.js",
+    "vite.plugins.js",
     "public/data/images",
     "public/index.js"
   ],

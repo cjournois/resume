@@ -1,7 +1,6 @@
 # cjournois/resume
 
-This project is licensed under the GNU AGPL-3.0.
-See the [LICENSE](./LICENSE) file for details.
+Proprietary — Copyright (c) 2026 cjournois. All rights reserved. SPDX: `UNLICENSED`. See [LICENSE](./LICENSE) for terms.
 
 Multi-locale résumé site built with React, Vite, and Tailwind; static data under `public/data/{locale}/`, production image served by nginx.
 

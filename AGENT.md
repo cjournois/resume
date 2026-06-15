@@ -52,7 +52,7 @@ Locales are read at build time from `services/resume/public/data/*/resume.json` 
 - **Bun** runtime — `bun test`, `bun run` (never npm/npx)
 - **just** for all commands
 - Tabs for indentation (except `.py`, `.json`, `.sh`, `.yml`, `.md`)
-- AGPL-3.0 license
+- Proprietary license (SPDX `UNLICENSED`)
 - Helm chart is published as an OCI artifact to `registry.journois.com` per the meta-repo's per-unit semver tag convention (`resume-<version>`, `resume-helm-<version>`)
 
 ## docs/users/ — off-limits

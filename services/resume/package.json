@@ -1,6 +1,7 @@
 {
   "name": "@cjournois/resume",
   "version": "0.5.0",
+  "license": "UNLICENSED",
   "type": "module",
   "scripts": {
     "start": "vite",

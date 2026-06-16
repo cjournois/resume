@@ -1,7 +1,6 @@
 ---
 component: resume-helm
 status: active
-kind: package
 depends_on: [resume]
 ---
 
@@ -27,7 +26,7 @@ Helm chart that deploys the [resume](resume.md) container as a Deployment + Clus
 | Key | Default | Notes |
 |---|---|---|
 | `image.repository` | `registry.journois.com/cjournois/resume` | Build target of the resume service |
-| `image.tag` | `latest` | `# renovate: ignore` — driven by CI image-build |
+| `image.tag` | `latest` | `# renovate: ignore` — driven by CI image |
 | `image.pullPolicy` | `Always` | Required since tag is `latest` |
 | `port` | `8080` | Container port; matches nginx config in resume |
 | `resources.requests` | `cpu: 10m`, `memory: 16Mi` | Static site has no work to do |

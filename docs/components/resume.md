@@ -1,7 +1,6 @@
 ---
 component: resume
 status: active
-kind: service
 depends_on: []
 ---
 

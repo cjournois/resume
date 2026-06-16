@@ -1,0 +1,14 @@
+default:
+	@just --list
+
+install:
+	bun install
+	bunx playwright install chromium
+
+test:
+	bunx playwright test
+
+test-ui:
+	bunx playwright test --ui
+
+ci: test

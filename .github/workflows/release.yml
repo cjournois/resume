@@ -6,8 +6,14 @@ jobs:
   release:
     name: Release
     runs-on: ci-runner
-    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/release-changelog.yml@2.5.1
+    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/release.yml@2.5.1
     with:
       release_username: cjournois
+      # Feeds the pre-release e2e gate (runs `just e2e` before any tag is pushed).
+      language: "bun"
+      private_scopes: "@cjournois"
+      registry: ${{ vars.REGISTRY }}
+      registry_username: cjournois
     secrets:
       release_token: ${{ secrets.PERSONAL_FORGEJO_TOKEN }}
+      registry_token: ${{ secrets.PERSONAL_FORGEJO_TOKEN }}

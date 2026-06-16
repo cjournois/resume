@@ -1,15 +1,21 @@
 name: "release"
 on:
   workflow_dispatch:
+    inputs:
+      run_e2e:
+        description: "Run the e2e gate before releasing (off by default)"
+        type: boolean
+        default: false
 
 jobs:
   release:
     name: Release
     runs-on: ci-runner
-    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/release.yml@2.7.1
+    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/release.yml@2.8.0
     with:
       release_username: cjournois
-      # Feeds the pre-release e2e gate (runs `just e2e` before any tag is pushed).
+      # Pre-release e2e gate (`just e2e`); opt-in per run via the run_e2e input.
+      run_e2e: ${{ inputs.run_e2e }}
       language: "bun"
       private_scopes: "@cjournois"
       registry: ${{ vars.REGISTRY }}

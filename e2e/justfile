@@ -3,7 +3,7 @@ default:
 
 install:
 	bun install
-	bunx playwright install chromium
+	bunx playwright install --with-deps chromium
 
 test:
 	bunx playwright test

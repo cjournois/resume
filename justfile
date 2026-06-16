@@ -39,6 +39,12 @@ e2e:
     ns=resume
     tag="e2e-$(date +%s)"
     cleanup() {
+        rc=$?
+        if [ "$rc" -ne 0 ]; then
+            echo "── e2e failed (rc=$rc); cluster diagnostics ──"
+            kubectl --context "$kctx" -n "$ns" describe pods || true
+            kubectl --context "$kctx" -n "$ns" logs deploy/resume --all-containers --tail=120 || true
+        fi
         kill $(jobs -p) 2>/dev/null || true
         kind delete cluster --name "$cluster" >/dev/null 2>&1 || true
     }

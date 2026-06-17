@@ -7,6 +7,8 @@
       "Qdrant",
       "Ollama",
       "Ingénierie de prompts",
+      "Orchestration multi-agents",
+      "Claude Code",
       "Confidentialité et IA embarquée"
     ]
   },
@@ -21,6 +23,7 @@
       "Communication transverse",
       "Modernisation brownfield",
       "Rétro-ingénierie",
+      "Productivité des développeurs",
       "Jira"
     ]
   },
@@ -65,7 +68,10 @@
       "Vue.js",
       "OpenUI5",
       "Tailwind CSS",
-      "WordPress"
+      "WordPress",
+      "Bun",
+      "Hono",
+      "Drizzle ORM"
     ]
   },
   {
@@ -74,6 +80,7 @@
       "SQL",
       "NoSQL",
       "PostgreSQL",
+      "pgvector",
       "Prometheus",
       "Grafana",
       "Loki",

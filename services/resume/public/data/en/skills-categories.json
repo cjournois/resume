@@ -7,6 +7,8 @@
       "Qdrant",
       "Ollama",
       "Prompt Engineering",
+      "Multi-agent Orchestration",
+      "Claude Code",
       "Privacy & On-device AI"
     ]
   },
@@ -20,7 +22,9 @@
       "Hiring & Evaluation",
       "Cross-functional Communication",
       "Brownfield Modernization",
-      "Reverse Engineering"
+      "Reverse Engineering",
+      "Developer Productivity",
+      "Jira"
     ]
   },
   {
@@ -64,7 +68,10 @@
       "Vue.js",
       "OpenUI5",
       "Tailwind CSS",
-      "WordPress"
+      "WordPress",
+      "Bun",
+      "Hono",
+      "Drizzle ORM"
     ]
   },
   {
@@ -73,6 +80,7 @@
       "SQL",
       "NoSQL",
       "PostgreSQL",
+      "pgvector",
       "Prometheus",
       "Grafana",
       "Loki",

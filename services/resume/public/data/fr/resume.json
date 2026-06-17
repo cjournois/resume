@@ -66,6 +66,7 @@
         "Premier point de contact pour les problèmes techniques complexes, tous niveaux de séniorité confondus.",
         "Définition et conduite des entretiens techniques et professionnels, incluant les critères d'évaluation.",
         "Définition des standards d'architecture, des templates réutilisables, des pipelines CI/CD et des workflows de suivi de projet — adoptés par toute l'équipe.",
+        "Pilotage d'une revue des workflows de livraison de l'équipe et du rôle du développeur en pleine évolution — refonte des processus pour gagner en productivité.",
         "En relation directe avec les clients sur environ la moitié des missions — traduction des décisions techniques en communication orientée métier.",
         "Industrialisation d'une plateforme d'IA générative (LLM) avec mémoire long- et court terme et serveur MCP personnalisé — initiative R&D interne pour réduire la perte de connaissance et accélérer l'accès à l'information."
       ],
@@ -270,7 +271,8 @@
     "Recrutement et évaluation",
     "Alignement des parties prenantes",
     "Modernisation brownfield",
-    "Rétro-ingénierie"
+    "Rétro-ingénierie",
+    "Productivité des développeurs"
   ],
   "languages": [
     {
@@ -292,13 +294,39 @@
       "skills": [
         "TypeScript",
         "Bun",
+        "Hono",
+        "Drizzle ORM",
         "PostgreSQL",
         "pgvector",
         "Ollama",
         "MCP",
+        "Claude Code",
+        "Orchestration multi-agents",
+        "Docker",
         "k3s"
       ],
-      "description": "Plateforme LLM auto-hébergée — mémoire long- et court terme, serveur MCP personnalisé, orchestration multi-agents. Démonstration disponible sur demande lors d'un entretien.",
+      "description": "Plateforme de gestion de projet pilotée par LLM, auto-hébergée. Les agents possèdent des compétences et connaissances évolutives sous forme de fichiers git et exécutent leurs tâches dans des conteneurs isolés — clone de dépôts, exécution des tests, ouverture de merge requests — avec mémoire long- et court terme et un serveur MCP personnalisé. Fournisseurs Anthropic / OpenAI / Ollama interchangeables et un plugin Claude Code. Démonstration disponible sur demande lors d'un entretien.",
+      "url": null,
+      "start": "2026",
+      "end": null
+    },
+    {
+      "title": "Recall",
+      "badges": [
+        "Privé",
+        "Auto-hébergé"
+      ],
+      "skills": [
+        "TypeScript",
+        "Bun",
+        "Hono",
+        "PostgreSQL",
+        "pgvector",
+        "MCP",
+        "Claude Code",
+        "k3s"
+      ],
+      "description": "Mémoire à récupération hybride partagée entre agents et humains — un corpus d'observations unique pour Claude Code, Cursor et Farewell, avec provenance sur chaque enregistrement. Backend Hono REST + MCP HTTP sur Postgres/pgvector, et un plugin Claude Code pour la capture et l'injection en session.",
       "url": null,
       "start": "2026",
       "end": null

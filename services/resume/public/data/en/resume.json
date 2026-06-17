@@ -66,6 +66,7 @@
         "First point of contact for complex technical problems across all seniority levels.",
         "Defined and conducted technical and professional interviews, including evaluation criteria.",
         "Defined architecture standards, reusable templates, CI/CD pipelines, and project workflows — adopted team-wide.",
+        "Leading a review of team delivery workflows and the developer's evolving role — redesigning processes to raise productivity.",
         "Client-facing on approximately half of engagements — translating technical decisions into business-level communication.",
         "Industrialized a Generative AI platform (LLM) with long- and short-term memory and a custom MCP server — internal R&D initiative to reduce knowledge loss and accelerate time-to-information."
       ],
@@ -270,7 +271,8 @@
     "Hiring & Evaluation",
     "Cross-functional Communication",
     "Brownfield Modernization",
-    "Reverse Engineering"
+    "Reverse Engineering",
+    "Developer Productivity"
   ],
   "languages": [
     {
@@ -292,13 +294,39 @@
       "skills": [
         "TypeScript",
         "Bun",
+        "Hono",
+        "Drizzle ORM",
         "PostgreSQL",
         "pgvector",
         "Ollama",
         "MCP",
+        "Claude Code",
+        "Multi-agent Orchestration",
+        "Docker",
         "k3s"
       ],
-      "description": "Self-hosted LLM platform — long- and short-term memory, custom MCP server, multi-agent orchestration. Demo available on request at interview.",
+      "description": "Self-hosted, LLM-driven project-management platform. Agents own evolving skills and knowledge as git files and run tasks in sandboxed containers — cloning repos, running tests, opening merge requests — with long- and short-term memory and a custom MCP server. Pluggable Anthropic / OpenAI / Ollama providers and a Claude Code plugin. Demo available on request at interview.",
+      "url": null,
+      "start": "2026",
+      "end": null
+    },
+    {
+      "title": "Recall",
+      "badges": [
+        "Private",
+        "Self-hosted"
+      ],
+      "skills": [
+        "TypeScript",
+        "Bun",
+        "Hono",
+        "PostgreSQL",
+        "pgvector",
+        "MCP",
+        "Claude Code",
+        "k3s"
+      ],
+      "description": "Shared hybrid-retrieval memory for agents and humans — one observation corpus across Claude Code, Cursor, and Farewell, with provenance on every record. Hono REST + HTTP MCP backend on Postgres/pgvector, plus a Claude Code plugin for capture and session injection.",
       "url": null,
       "start": "2026",
       "end": null

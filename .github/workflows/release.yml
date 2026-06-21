@@ -11,7 +11,7 @@ jobs:
   release:
     name: Release
     runs-on: ci-runner
-    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/release.yml@2.8.0
+    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/release.yml@2.9.0
     with:
       release_username: cjournois
       # Pre-release e2e gate (`just e2e`); opt-in per run via the run_e2e input.

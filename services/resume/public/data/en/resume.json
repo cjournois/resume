@@ -3,7 +3,7 @@
   "initials": "CJ",
   "location": "Rouen, France",
   "locationLink": "https://www.google.com/maps/place/rouen",
-  "about": "Technical Architect",
+  "about": "Technical Architect — AI Solutions",
   "summary": "Technical Architect spanning industrial systems, DevOps, and full-stack development across pharma, glass manufacturing, and port industries. Trains and mentors engineering teams, in direct contact with clients on roughly half of engagements. Comfortable with both legacy stacks — OPC UA integration, distributed infrastructure — and emerging ones: LLM memory architectures and MCP server implementations. Available fully remote or near Rouen. Seeking a role architecting AI solutions that transform how operational teams work.",
   "avatarUrl": "https://avatars.githubusercontent.com/u/44445341?v=4",
   "personalWebsiteUrl": "https://cjournois.com/en",
@@ -285,6 +285,29 @@
     }
   ],
   "sideProjects": [
+    {
+      "title": "Telos",
+      "badges": [
+        "Private",
+        "Self-hosted"
+      ],
+      "skills": [
+        "TypeScript",
+        "Bun",
+        "Hono",
+        "PostgreSQL",
+        "Ollama",
+        "Docker",
+        "Rust",
+        "React",
+        "Multi-agent Orchestration",
+        "LLM-as-judge"
+      ],
+      "description": "Self-hosted autonomous-agent platform. A plain-text goal drives an Ollama LLM that self-converses in an endless loop, acting through a single bash tool inside an isolated per-goal Docker sandbox; any halt triggers a recall. Mission mode runs parallel worker agents under a judge that promotes smoke-tested skills into a shared library — agents grow their own skills, tactics, and playbook. Secretless egress via a custom Rust TLS-terminating proxy that attaches credentials by destination host.",
+      "url": null,
+      "start": "2026",
+      "end": null
+    },
     {
       "title": "Farewell",
       "badges": [

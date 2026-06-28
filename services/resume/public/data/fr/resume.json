@@ -3,7 +3,7 @@
   "initials": "CJ",
   "location": "Rouen, France",
   "locationLink": "https://www.google.com/maps/place/rouen",
-  "about": "Architecte Technique",
+  "about": "Architecte Technique — Solutions IA",
   "summary": "Architecte Technique couvrant les systèmes industriels, le DevOps et le développement full-stack dans les secteurs pharmaceutique, de la verrerie et portuaire. Forme et encadre des équipes d'ingénieurs, en relation directe avec les clients sur environ la moitié des missions. À l'aise sur l'existant — intégration legacy via OPC UA, infrastructures distribuées — comme sur l'émergent : architectures mémoire LLM et serveurs MCP. Disponible en full remote ou à proximité de Rouen. Recherche un poste d'architecte de solutions IA transformant le quotidien des équipes opérationnelles.",
   "avatarUrl": "https://avatars.githubusercontent.com/u/44445341?v=4",
   "personalWebsiteUrl": "https://cjournois.com/en",
@@ -285,6 +285,29 @@
     }
   ],
   "sideProjects": [
+    {
+      "title": "Telos",
+      "badges": [
+        "Privé",
+        "Auto-hébergé"
+      ],
+      "skills": [
+        "TypeScript",
+        "Bun",
+        "Hono",
+        "PostgreSQL",
+        "Ollama",
+        "Docker",
+        "Rust",
+        "React",
+        "Orchestration multi-agents",
+        "LLM-as-judge"
+      ],
+      "description": "Plateforme d'agents autonomes auto-hébergée. Un objectif en texte libre pilote un LLM Ollama qui se parle à lui-même dans une boucle sans fin, agissant via un unique outil bash dans un sandbox Docker isolé propre à chaque objectif ; tout arrêt déclenche un rappel. Le mode mission lance des agents workers en parallèle sous un juge qui promeut les compétences validées par smoke test dans une bibliothèque partagée — les agents font évoluer leurs propres compétences, tactiques et playbook. Sortie réseau sans secret via un proxy Rust à terminaison TLS personnalisé qui attache les identifiants selon l'hôte de destination.",
+      "url": null,
+      "start": "2026",
+      "end": null
+    },
     {
       "title": "Farewell",
       "badges": [

@@ -1,0 +1,56 @@
+import { describe, it, expect } from 'bun:test';
+import { loadResume } from '../src/resume.ts';
+import { buildDesired } from '../src/model.ts';
+import { render, SECTIONS } from '../src/render.ts';
+
+describe('loadResume', () => {
+	it('should load and validate the en resume file', async () => {
+		const resume = await loadResume('en');
+		expect(resume.summary.length).toBeGreaterThan(0);
+		expect(resume.work.length).toBeGreaterThan(0);
+	});
+
+	it('should load and validate the fr resume file', async () => {
+		const resume = await loadResume('fr');
+		expect(resume.about.length).toBeGreaterThan(0);
+		expect(resume.education.length).toBeGreaterThan(0);
+	});
+});
+
+describe('buildDesired', () => {
+	it('should map summary to About and about to Headline', async () => {
+		const resume = await loadResume('en');
+		const desired = buildDesired(resume, 'en');
+		expect(desired.about).toBe(resume.summary);
+		expect(desired.headline).toBe(resume.about);
+	});
+
+	it('should produce one experience entry per work role', async () => {
+		const resume = await loadResume('en');
+		const desired = buildDesired(resume, 'en');
+		expect(desired.experience.length).toBe(resume.work.length);
+	});
+
+	it('should dedupe skills across top-level and per-role lists', async () => {
+		const resume = await loadResume('en');
+		const desired = buildDesired(resume, 'en');
+		expect(new Set(desired.skills).size).toBe(desired.skills.length);
+	});
+});
+
+describe('render', () => {
+	it('should include the headline value under its section header', async () => {
+		const desired = buildDesired(await loadResume('en'), 'en');
+		const out = render(['headline'], desired);
+		expect(out).toContain('HEADLINE');
+		expect(out).toContain(desired.headline);
+	});
+
+	it('should render every section when given all of them', async () => {
+		const desired = buildDesired(await loadResume('en'), 'en');
+		const out = render(SECTIONS, desired);
+		for (const heading of ['HEADLINE', 'ABOUT', 'EXPERIENCE', 'EDUCATION', 'SKILLS']) {
+			expect(out).toContain(heading);
+		}
+	});
+});

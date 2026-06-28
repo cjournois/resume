@@ -2,13 +2,13 @@ default:
     @just --list
 
 _forall recipe *args:
-    for d in services/*/; do if test -f "$d/package.json"; then (cd "$d" && bun run {{recipe}} {{args}}); fi; done
+    for d in services/*/; do if test -f "$d/package.json"; then (cd "$d" && bun run {{recipe}} {{args}}) || exit 1; fi; done
 
 install:
-    for d in services/*/; do if test -f "$d/package.json"; then (cd "$d" && bun install); fi; done
+    for d in services/*/; do if test -f "$d/package.json"; then (cd "$d" && bun install) || exit 1; fi; done
 
 ci:
-    for d in services/*/; do if test -f "$d/package.json"; then (cd "$d" && bun install --frozen-lockfile); fi; done
+    for d in services/*/; do if test -f "$d/package.json"; then (cd "$d" && bun install --frozen-lockfile) || exit 1; fi; done
 
 lint: (_forall "lint")
 
@@ -19,6 +19,10 @@ test: (_forall "test")
 test-coverage: (_forall "test-coverage")
 
 build: (_forall "build")
+
+# Print resume data as paste-ready LinkedIn blocks (e.g. --locale fr --section about).
+linkedin-export *args:
+    cd services/linkedin-export && bun run format {{args}}
 
 # Run the Playwright smoke test against an already-running site (kind via `just e2e`).
 test-e2e:

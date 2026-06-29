@@ -8,6 +8,7 @@
     "lint": "eslint .",
     "lint-fix": "eslint . --fix",
     "test": "bun test --parallel=1",
+    "test-coverage": "bun test --parallel=1 --coverage --coverage-reporter=text",
     "build": "tsc --noEmit"
   },
   "devDependencies": {

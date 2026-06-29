@@ -303,7 +303,7 @@
         "Multi-agent Orchestration",
         "LLM-as-judge"
       ],
-      "description": "Self-hosted autonomous-agent platform. A plain-text goal drives an Ollama LLM that self-converses in an endless loop, acting through a single bash tool inside an isolated per-goal Docker sandbox; any halt triggers a recall. Mission mode runs parallel worker agents under a judge that promotes smoke-tested skills into a shared library — agents grow their own skills, tactics, and playbook. Secretless egress via a custom Rust TLS-terminating proxy that attaches credentials by destination host.",
+      "description": "Self-hosted autonomous-agent platform. A plain-text goal starts an Ollama LLM that loops on itself, acting through a single bash tool inside a per-goal isolated Docker sandbox; any halt triggers a recall. In mission mode, worker agents run in parallel under a judge that promotes smoke-tested skills into a shared library. The agents grow their own skills, tactics, and playbook. Secretless network egress: a custom Rust TLS-terminating proxy attaches credentials by destination host.",
       "url": null,
       "start": "2026",
       "end": null
@@ -328,7 +328,7 @@
         "Docker",
         "k3s"
       ],
-      "description": "Self-hosted, LLM-driven project-management platform. Agents own evolving skills and knowledge as git files and run tasks in sandboxed containers — cloning repos, running tests, opening merge requests — with long- and short-term memory and a custom MCP server. Pluggable Anthropic / OpenAI / Ollama providers and a Claude Code plugin. Demo available on request at interview.",
+      "description": "Self-hosted, LLM-driven project-management platform. Agents carry evolving skills and knowledge as git files, and run tasks in isolated containers: cloning repos, running tests, opening merge requests. Short- and long-term memory, a custom MCP server, pluggable Anthropic / OpenAI / Ollama providers, and a Claude Code plugin. Demo available on request at interview.",
       "url": null,
       "start": "2026",
       "end": null

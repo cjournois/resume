@@ -303,7 +303,7 @@
         "Orchestration multi-agents",
         "LLM-as-judge"
       ],
-      "description": "Plateforme d'agents autonomes auto-hébergée. Un objectif en texte libre pilote un LLM Ollama qui se parle à lui-même dans une boucle sans fin, agissant via un unique outil bash dans un sandbox Docker isolé propre à chaque objectif ; tout arrêt déclenche un rappel. Le mode mission lance des agents workers en parallèle sous un juge qui promeut les compétences validées par smoke test dans une bibliothèque partagée — les agents font évoluer leurs propres compétences, tactiques et playbook. Sortie réseau sans secret via un proxy Rust à terminaison TLS personnalisé qui attache les identifiants selon l'hôte de destination.",
+      "description": "Plateforme auto-hébergée d'agents autonomes. Un objectif en texte libre lance un LLM Ollama qui s'auto-relance en boucle et agit via un seul outil bash, dans un sandbox Docker isolé par objectif ; tout arrêt déclenche un rappel. En mode mission, des agents workers tournent en parallèle sous un juge qui promeut dans une bibliothèque partagée les compétences validées par smoke test. Les agents font ainsi évoluer leurs propres compétences, tactiques et playbook. Sortie réseau sans secret : un proxy Rust à terminaison TLS attache les identifiants selon l'hôte de destination.",
       "url": null,
       "start": "2026",
       "end": null
@@ -328,7 +328,7 @@
         "Docker",
         "k3s"
       ],
-      "description": "Plateforme de gestion de projet pilotée par LLM, auto-hébergée. Les agents possèdent des compétences et connaissances évolutives sous forme de fichiers git et exécutent leurs tâches dans des conteneurs isolés — clone de dépôts, exécution des tests, ouverture de merge requests — avec mémoire long- et court terme et un serveur MCP personnalisé. Fournisseurs Anthropic / OpenAI / Ollama interchangeables et un plugin Claude Code. Démonstration disponible sur demande lors d'un entretien.",
+      "description": "Plateforme auto-hébergée de gestion de projet pilotée par LLM. Les agents portent des compétences et connaissances évolutives sous forme de fichiers git, et exécutent leurs tâches dans des conteneurs isolés : clone de dépôts, exécution des tests, ouverture de merge requests. Mémoire à court et long terme, serveur MCP maison, fournisseurs Anthropic / OpenAI / Ollama interchangeables et un plugin Claude Code. Démonstration disponible sur demande lors d'un entretien.",
       "url": null,
       "start": "2026",
       "end": null

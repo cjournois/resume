@@ -7,6 +7,19 @@ All notable changes to this project will be documented in this file. See [commit
 
 
 
+
+## [resume-0.6.0](https://git.journois.com/cjournois/resume/compare/resume-0.5.0...resume-0.6.0) — 2026-06-29
+
+**Bug Fixes**
+* Align side project fr/en ([ce5c6e4](https://git.journois.com/cjournois/resume/commit/ce5c6e4bdc7a5964eb61e7ad50cd465348e8c778))
+
+**Features**
+* Add Claude Code experience and refresh projects ([49f5ac0](https://git.journois.com/cjournois/resume/commit/49f5ac0c8c82b279df414e7e8f0fe6b92b360d97))
+* Add linkedin export + new title/project under resume ([297680d](https://git.journois.com/cjournois/resume/commit/297680d0506bdb767e683b0ad75dde252ea275db))
+* Add project section in export ([f9fd464](https://git.journois.com/cjournois/resume/commit/f9fd4642861682eaa3770beb5a5f2e2842688043))
+
+**Maintenance**
+* Align license to proprietary policy ([7666711](https://git.journois.com/cjournois/resume/commit/76667111fed917a20a0adf86d865fb2e324ab9e6))
 ## [resume-0.5.0](https://git.journois.com/cjournois/resume/compare/resume-0.4.1...resume-0.5.0) — 2026-06-14
 
 **Features**

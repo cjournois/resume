@@ -25,6 +25,16 @@ export interface EducationEntry {
 	end: string;
 }
 
+export interface SideProject {
+	title: string;
+	description: string;
+	skills: string[];
+	url?: string | null;
+	start?: string;
+	end?: string | null;
+	hidden?: boolean;
+}
+
 export interface ResumeFile {
 	name: string;
 	about: string;
@@ -35,6 +45,7 @@ export interface ResumeFile {
 	education: EducationEntry[];
 	work: WorkEntry[];
 	skills: string[];
+	sideProjects: SideProject[];
 }
 
 export function resumeDataPath(locale: Locale): string {
@@ -59,6 +70,7 @@ function validate(data: unknown, source: string): ResumeFile {
 	assert(Array.isArray(d.work), `${source}: "work" must be an array`);
 	assert(Array.isArray(d.education), `${source}: "education" must be an array`);
 	assert(Array.isArray(d.skills), `${source}: "skills" must be an array`);
+	assert(Array.isArray(d.sideProjects), `${source}: "sideProjects" must be an array`);
 
 	for (const [i, raw] of (d.work as unknown[]).entries()) {
 		const w = raw as Record<string, unknown>;
@@ -67,6 +79,12 @@ function validate(data: unknown, source: string): ResumeFile {
 		assert(typeof w.start === 'string', `${source}: work[${String(i)}].start`);
 		assert(typeof w.description === 'string', `${source}: work[${String(i)}].description`);
 		assert(Array.isArray(w.achievements), `${source}: work[${String(i)}].achievements`);
+	}
+
+	for (const [i, raw] of (d.sideProjects as unknown[]).entries()) {
+		const p = raw as Record<string, unknown>;
+		assert(typeof p.title === 'string', `${source}: sideProjects[${String(i)}].title`);
+		assert(typeof p.description === 'string', `${source}: sideProjects[${String(i)}].description`);
 	}
 
 	return d as unknown as ResumeFile;

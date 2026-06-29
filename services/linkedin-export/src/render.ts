@@ -1,8 +1,8 @@
 /** Formats the resume-derived profile into paste-ready text blocks, one per LinkedIn field. */
 
-import { type DesiredProfile, type DesiredExperience, type DesiredEducation } from './model.ts';
+import { type DesiredProfile, type DesiredExperience, type DesiredEducation, type DesiredProject } from './model.ts';
 
-export const SECTIONS = ['headline', 'about', 'experience', 'education', 'skills'] as const;
+export const SECTIONS = ['headline', 'about', 'experience', 'education', 'skills', 'projects'] as const;
 export type Section = (typeof SECTIONS)[number];
 
 function header(title: string): string {
@@ -19,6 +19,15 @@ function educationBlock(e: DesiredEducation): string {
 	return `${e.degree} — ${e.school}\n${e.dateRange}`;
 }
 
+function projectBlock(p: DesiredProject): string {
+	const lines = [p.name];
+	if (p.dateRange) {lines.push(p.dateRange);}
+	lines.push('', p.description);
+	if (p.skills.length > 0) {lines.push('', `Skills: ${p.skills.join(', ')}`);}
+	if (p.url) {lines.push(p.url);}
+	return lines.join('\n');
+}
+
 // Keyed by Section, so adding a section without a renderer is a type error.
 const RENDERERS: Record<Section, (p: DesiredProfile) => string> = {
 	headline: (p) => `${header('HEADLINE')}\n${p.headline}`,
@@ -26,6 +35,7 @@ const RENDERERS: Record<Section, (p: DesiredProfile) => string> = {
 	experience: (p) => `${header('EXPERIENCE')}\n${p.experience.map(experienceBlock).join('\n\n· · ·\n\n')}`,
 	education: (p) => `${header('EDUCATION')}\n${p.education.map(educationBlock).join('\n\n')}`,
 	skills: (p) => `${header('SKILLS')}\n${p.skills.join(', ')}`,
+	projects: (p) => `${header('PROJECTS')}\n${p.projects.map(projectBlock).join('\n\n· · ·\n\n')}`,
 };
 
 export function render(sections: readonly Section[], p: DesiredProfile): string {

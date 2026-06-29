@@ -36,6 +36,14 @@ describe('buildDesired', () => {
 		const desired = buildDesired(resume, 'en');
 		expect(new Set(desired.skills).size).toBe(desired.skills.length);
 	});
+
+	it('should map visible sideProjects to projects and drop hidden ones', async () => {
+		const resume = await loadResume('en');
+		const desired = buildDesired(resume, 'en');
+		const visible = resume.sideProjects.filter((p) => !p.hidden);
+		expect(desired.projects.length).toBe(visible.length);
+		expect(desired.projects.map((p) => p.name)).toEqual(visible.map((p) => p.title));
+	});
 });
 
 describe('render', () => {
@@ -49,7 +57,7 @@ describe('render', () => {
 	it('should render every section when given all of them', async () => {
 		const desired = buildDesired(await loadResume('en'), 'en');
 		const out = render(SECTIONS, desired);
-		for (const heading of ['HEADLINE', 'ABOUT', 'EXPERIENCE', 'EDUCATION', 'SKILLS']) {
+		for (const heading of ['HEADLINE', 'ABOUT', 'EXPERIENCE', 'EDUCATION', 'SKILLS', 'PROJECTS']) {
 			expect(out).toContain(heading);
 		}
 	});

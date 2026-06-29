@@ -1,6 +1,6 @@
 /** Maps the resume file to the values we want LinkedIn to hold. Pure — no I/O. */
 
-import { type ResumeFile, type WorkEntry, type Locale } from './resume.ts';
+import { type ResumeFile, type WorkEntry, type SideProject, type Locale } from './resume.ts';
 
 /** Word for an open-ended (current) role's end date, per locale. */
 const PRESENT: Record<Locale, string> = { en: 'Present', fr: 'Présent' };
@@ -19,12 +19,21 @@ export interface DesiredEducation {
 	dateRange: string;
 }
 
+export interface DesiredProject {
+	name: string;
+	dateRange: string;
+	description: string;
+	skills: string[];
+	url: string | null;
+}
+
 export interface DesiredProfile {
 	headline: string;
 	about: string;
 	experience: DesiredExperience[];
 	education: DesiredEducation[];
 	skills: string[];
+	projects: DesiredProject[];
 }
 
 function dateRange(start: string, end: string | null, present: string): string {
@@ -40,6 +49,16 @@ function workDescription(w: WorkEntry): string {
 
 function unique(values: string[]): string[] {
 	return [...new Set(values)];
+}
+
+function project(p: SideProject, present: string): DesiredProject {
+	return {
+		name: p.title,
+		dateRange: p.start ? dateRange(p.start, p.end ?? null, present) : '',
+		description: p.description,
+		skills: p.skills,
+		url: p.url ?? null,
+	};
 }
 
 export function buildDesired(resume: ResumeFile, locale: Locale): DesiredProfile {
@@ -61,5 +80,7 @@ export function buildDesired(resume: ResumeFile, locale: Locale): DesiredProfile
 		})),
 		// Top-level skills first, then any role-specific skills not already covered.
 		skills: unique([...resume.skills, ...resume.work.flatMap((w) => w.skills ?? [])]),
+		// Hidden projects are kept off the public resume, so keep them out of the export too.
+		projects: resume.sideProjects.filter((p) => !p.hidden).map((p) => project(p, present)),
 	};
 }

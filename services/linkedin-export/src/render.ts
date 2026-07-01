@@ -1,6 +1,6 @@
 /** Formats the resume-derived profile into paste-ready text blocks, one per LinkedIn field. */
 
-import { type DesiredProfile, type DesiredExperience, type DesiredEducation, type DesiredProject } from './model.ts';
+import { type DesiredEducation, type DesiredExperience, type DesiredProfile, type DesiredProject } from './model.ts';
 
 export const SECTIONS = ['headline', 'about', 'experience', 'education', 'skills', 'projects'] as const;
 export type Section = (typeof SECTIONS)[number];
@@ -11,7 +11,9 @@ function header(title: string): string {
 
 function experienceBlock(e: DesiredExperience): string {
 	const lines = [`${e.title} — ${e.company}`, e.dateRange, '', e.description];
-	if (e.skills.length > 0) {lines.push('', `Skills: ${e.skills.join(', ')}`);}
+	if (e.skills.length > 0) {
+		lines.push('', `Skills: ${e.skills.join(', ')}`);
+	}
 	return lines.join('\n');
 }
 
@@ -21,10 +23,16 @@ function educationBlock(e: DesiredEducation): string {
 
 function projectBlock(p: DesiredProject): string {
 	const lines = [p.name];
-	if (p.dateRange) {lines.push(p.dateRange);}
+	if (p.dateRange) {
+		lines.push(p.dateRange);
+	}
 	lines.push('', p.description);
-	if (p.skills.length > 0) {lines.push('', `Skills: ${p.skills.join(', ')}`);}
-	if (p.url) {lines.push(p.url);}
+	if (p.skills.length > 0) {
+		lines.push('', `Skills: ${p.skills.join(', ')}`);
+	}
+	if (p.url) {
+		lines.push(p.url);
+	}
 	return lines.join('\n');
 }
 

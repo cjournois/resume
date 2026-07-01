@@ -2,17 +2,9 @@
   "compilerOptions": {
     "target": "ES2023",
     "useDefineForClassFields": true,
-    "lib": [
-      "ES2023",
-      "DOM",
-      "DOM.Iterable"
-    ],
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "module": "ESNext",
-    "types": [
-      "@types/bun",
-      "vite/client",
-      "jsdom"
-    ],
+    "types": ["@types/bun", "vite/client", "jsdom"],
     "skipLibCheck": true,
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
@@ -29,18 +21,9 @@
     "noUncheckedSideEffectImports": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": [
-        "./src/*"
-      ]
+      "@/*": ["./src/*"]
     }
   },
-  "include": [
-    "src",
-    "test",
-    "vite.config.js",
-    "vite.plugins.js",
-    "public/data/images",
-    "public/index.js"
-  ],
+  "include": ["src", "test", "vite.config.js", "vite.plugins.js", "public/data/images", "public/index.js"],
   "exclude": []
 }

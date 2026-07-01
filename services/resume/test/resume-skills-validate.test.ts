@@ -14,11 +14,15 @@ const validMasterdata: ResumeMasterData = {
 
 describe('resume-skills-validate', () => {
 	it('should have assertResumeDataShape reject non-objects', () => {
-		expect(() => { assertResumeDataShape(null); }).toThrow('Resume data is not an object');
+		expect(() => {
+			assertResumeDataShape(null);
+		}).toThrow('Resume data is not an object');
 	});
 
 	it('should have assertResumeDataShape reject incomplete payloads', () => {
-		expect(() => { assertResumeDataShape({}); }).toThrow('missing required top-level');
+		expect(() => {
+			assertResumeDataShape({});
+		}).toThrow('missing required top-level');
 		expect(() => {
 			assertResumeDataShape({
 				name: 'n',
@@ -31,12 +35,18 @@ describe('resume-skills-validate', () => {
 	});
 
 	it('should have assertSkillsCategoryMapShape reject invalid rows', () => {
-		expect(() => { assertSkillsCategoryMapShape({}); }).toThrow('not an array');
-		expect(() => { assertSkillsCategoryMapShape([{ section: 1, skills: [] }]); }).toThrow('invalid entry');
+		expect(() => {
+			assertSkillsCategoryMapShape({});
+		}).toThrow('not an array');
+		expect(() => {
+			assertSkillsCategoryMapShape([{ section: 1, skills: [] }]);
+		}).toThrow('invalid entry');
 	});
 
 	it('should have assertMasterdataShape reject invalid defaults and options', () => {
-		expect(() => { assertMasterdataShape({}); }).toThrow('missing required sections');
+		expect(() => {
+			assertMasterdataShape({});
+		}).toThrow('missing required sections');
 		expect(() => {
 			assertMasterdataShape({
 				default: { locale: '', theme: 'system', showSkillsDetails: false },
@@ -64,14 +74,26 @@ describe('resume-skills-validate', () => {
 	});
 
 	it('should have assertMasterdataShape accept well-formed masterdata', () => {
-		expect(() => { assertMasterdataShape(validMasterdata); }).not.toThrow();
+		expect(() => {
+			assertMasterdataShape(validMasterdata);
+		}).not.toThrow();
 	});
 
 	it('should have assertManualSkillsShape reject invalid manual skill rows', () => {
-		expect(() => { assertManualSkillsShape(null); }).toThrow('must be an array');
-		expect(() => { assertManualSkillsShape([{ section: 1, items: [] }]); }).toThrow('invalid section');
-		expect(() => { assertManualSkillsShape([{ section: 's', items: 'x' }]); }).toThrow('invalid section');
-		expect(() => { assertManualSkillsShape([{ section: 's', items: [{}] }]); }).toThrow('invalid item');
-		expect(() => { assertManualSkillsShape([{ section: 's', items: [{ name: 1 }] }]); }).toThrow('invalid item');
+		expect(() => {
+			assertManualSkillsShape(null);
+		}).toThrow('must be an array');
+		expect(() => {
+			assertManualSkillsShape([{ section: 1, items: [] }]);
+		}).toThrow('invalid section');
+		expect(() => {
+			assertManualSkillsShape([{ section: 's', items: 'x' }]);
+		}).toThrow('invalid section');
+		expect(() => {
+			assertManualSkillsShape([{ section: 's', items: [{}] }]);
+		}).toThrow('invalid item');
+		expect(() => {
+			assertManualSkillsShape([{ section: 's', items: [{ name: 1 }] }]);
+		}).toThrow('invalid item');
 	});
 });

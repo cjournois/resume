@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'bun:test';
-import { render } from '../testing-library';
 import { Education } from '@/component/resume/education';
 import { Header } from '@/component/resume/header';
 import { Projects } from '@/component/resume/sideProjects';
@@ -7,6 +6,7 @@ import { Skills } from '@/component/resume/skills';
 import { WorkExperience } from '@/component/resume/work-experience';
 import type { ResumeData, ResumeUiStrings } from '@/util/types';
 import { mockResumeUi } from '../mock-resume-ui';
+import { render } from '../testing-library';
 
 const ui: ResumeUiStrings = mockResumeUi;
 
@@ -27,9 +27,7 @@ const baseResumeData: ResumeData = {
 			{ name: 'LinkedIn', url: 'https://linkedin.com/in/jane', icon: 'linkedin' },
 		],
 	},
-	education: [
-		{ school: 'MIT', degree: 'BSc Computer Science', start: '2015', end: '2019' },
-	],
+	education: [{ school: 'MIT', degree: 'BSc Computer Science', start: '2015', end: '2019' }],
 	work: [
 		{
 			company: 'Acme Corp',
@@ -47,10 +45,7 @@ const baseResumeData: ResumeData = {
 	skills: [
 		{
 			section: 'Languages',
-			items: [
-				{ name: 'TypeScript', stats: { count: 10, latestYear: 2024, score: 95 } },
-				{ name: 'Python' },
-			],
+			items: [{ name: 'TypeScript', stats: { count: 10, latestYear: 2024, score: 95 } }, { name: 'Python' }],
 		},
 	],
 	sideProjects: [
@@ -153,7 +148,9 @@ describe('WorkExperience', () => {
 		['badges and achievements', ['Remote', 'Reduced latency by 40%']],
 	])('should render %s', (_label, expected) => {
 		const { container } = renderWork();
-		for (const text of expected) {expect(container.textContent).toContain(text);}
+		for (const text of expected) {
+			expect(container.textContent).toContain(text);
+		}
 	});
 
 	it('should render company logo as picture element', () => {
@@ -191,7 +188,9 @@ describe('Education', () => {
 
 	it('should render degree and period', () => {
 		const { container } = renderEdu();
-		for (const text of ['BSc Computer Science', '2015', '2019']) {expect(container.textContent).toContain(text);}
+		for (const text of ['BSc Computer Science', '2015', '2019']) {
+			expect(container.textContent).toContain(text);
+		}
 	});
 });
 
@@ -210,7 +209,9 @@ describe('Skills', () => {
 	it('should render section title and skill sections', () => {
 		const { getByRole, container } = renderSkills();
 		expect(getByRole('heading', { name: ui.skills.sectionTitle })).not.toBeNull();
-		for (const text of ['Languages', 'TypeScript', 'Python']) {expect(container.textContent).toContain(text);}
+		for (const text of ['Languages', 'TypeScript', 'Python']) {
+			expect(container.textContent).toContain(text);
+		}
 	});
 
 	it('should show score when showDetails is true', () => {

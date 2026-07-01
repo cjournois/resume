@@ -91,14 +91,6 @@
   },
   {
     "section": "Intégration systèmes et IoT",
-    "skills": [
-      "OPC UA",
-      "MQTT",
-      "Zigbee2MQTT",
-      "Home Assistant",
-      "REST",
-      "OpenAPI",
-      "Référencement naturel"
-    ]
+    "skills": ["OPC UA", "MQTT", "Zigbee2MQTT", "Home Assistant", "REST", "OpenAPI", "Référencement naturel"]
   }
 ]

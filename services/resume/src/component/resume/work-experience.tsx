@@ -1,7 +1,7 @@
+import { ExternalLink } from 'lucide-react';
 import { Badge } from '@/component/ui/badge';
 import { Card, CardContent, CardHeader } from '@/component/ui/card';
 import { Section } from '@/component/ui/section';
-import { ExternalLink } from 'lucide-react';
 import type { ResumeData, ResumeUiWorkStrings } from '@/util/types';
 import { cn } from '@/util/utils';
 
@@ -20,10 +20,7 @@ const BadgeList = ({ ariaLabel, className, badges }: BadgeListProps) => {
 	}
 
 	return (
-		<ul
-			aria-label={ariaLabel}
-			className={cn('inline-flex list-none gap-x-1 p-0', className)}
-		>
+		<ul aria-label={ariaLabel} className={cn('inline-flex list-none gap-x-1 p-0', className)}>
 			{badges.map((badge) => (
 				<li key={badge}>
 					<Badge
@@ -39,15 +36,12 @@ const BadgeList = ({ ariaLabel, className, badges }: BadgeListProps) => {
 };
 
 interface WorkPeriodProps {
-  readonly start: WorkExperienceItem['start'];
-  readonly end?: WorkExperienceItem['end'];
+	readonly start: WorkExperienceItem['start'];
+	readonly end?: WorkExperienceItem['end'];
 }
 
 const WorkPeriod = ({ start, end }: WorkPeriodProps) => (
-	<div
-		className="text-xs tabular-nums text-foreground/55"
-		title={`Employment period: ${start} to ${end ?? 'Present'}`}
-	>
+	<div className="text-xs tabular-nums text-foreground/55" title={`Employment period: ${start} to ${end ?? 'Present'}`}>
 		{start} - {end ?? 'Present'}
 	</div>
 );
@@ -67,10 +61,7 @@ const CompanyLink = ({ company, url, websiteAriaTemplate }: CompanyLinkProps) =>
 		target="_blank"
 	>
 		{company}
-		<ExternalLink
-			aria-hidden="true"
-			className="ml-1 size-3"
-		/>
+		<ExternalLink aria-hidden="true" className="ml-1 size-3" />
 	</a>
 );
 
@@ -81,12 +72,7 @@ interface WorkExperienceCardProps {
 	readonly work: WorkExperienceItem;
 }
 
-const WorkExperienceCard = ({
-	ariaTechnologies,
-	showDetails = false,
-	uiWork,
-	work,
-}: WorkExperienceCardProps) => {
+const WorkExperienceCard = ({ ariaTechnologies, showDetails = false, uiWork, work }: WorkExperienceCardProps) => {
 	const { company, url, badges, title, logo, start, end, summary, achievements, skills } = work;
 	const logoFallback = logo?.endsWith('.svg') ? logo.replace(/\.svg$/i, '.png') : logo;
 
@@ -97,37 +83,16 @@ const WorkExperienceCard = ({
 					<h3 className="inline-flex items-center justify-center gap-x-1.5 font-semibold leading-none print:text-sm">
 						{logo ? (
 							<picture>
-								<source
-									srcSet={logo}
-									type="image/svg+xml"
-								/>
-								<img
-									alt=""
-									aria-hidden="true"
-									className="size-4 rounded-sm object-contain"
-									src={logoFallback}
-								/>
+								<source srcSet={logo} type="image/svg+xml" />
+								<img alt="" aria-hidden="true" className="size-4 rounded-sm object-contain" src={logoFallback} />
 							</picture>
 						) : null}
-						<CompanyLink
-							company={company}
-							url={url}
-							websiteAriaTemplate={uiWork.companyWebsiteAria}
-						/>
-						<BadgeList
-							ariaLabel={ariaTechnologies}
-							badges={badges}
-							className="hidden gap-x-1 sm:inline-flex"
-						/>
+						<CompanyLink company={company} url={url} websiteAriaTemplate={uiWork.companyWebsiteAria} />
+						<BadgeList ariaLabel={ariaTechnologies} badges={badges} className="hidden gap-x-1 sm:inline-flex" />
 					</h3>
-					<WorkPeriod
-						end={end}
-						start={start}
-					/>
+					<WorkPeriod end={end} start={start} />
 				</div>
-				<h4 className="text-sm font-medium leading-none text-foreground/75 print:text-[12px]">
-					{title}
-				</h4>
+				<h4 className="text-sm font-medium leading-none text-foreground/75 print:text-[12px]">{title}</h4>
 			</CardHeader>
 			<CardContent>
 				<div className="mt-2 text-pretty text-sm leading-relaxed text-foreground/80 print:mt-1 print:text-[10px]">
@@ -141,23 +106,13 @@ const WorkExperienceCard = ({
 					) : null}
 				</div>
 				<div className="mt-2">
-					<BadgeList
-						ariaLabel={ariaTechnologies}
-						badges={badges}
-						className="flex-wrap gap-1 sm:hidden"
-					/>
+					<BadgeList ariaLabel={ariaTechnologies} badges={badges} className="flex-wrap gap-1 sm:hidden" />
 				</div>
 				{showDetails && skills && skills.length > 0 ? (
-					<ul
-						aria-label={ariaTechnologies}
-						className="mt-3 flex list-none flex-wrap gap-1 p-0"
-					>
+					<ul aria-label={ariaTechnologies} className="mt-3 flex list-none flex-wrap gap-1 p-0">
 						{skills.map((name) => (
 							<li key={`${company}-${title}-skill-${name}`}>
-								<Badge
-									className="text-[10px] print:text-[9px]"
-									variant="outline"
-								>
+								<Badge className="text-[10px] print:text-[9px]" variant="outline">
 									{name}
 								</Badge>
 							</li>
@@ -176,12 +131,7 @@ interface WorkExperienceProps {
 	readonly work: ResumeData['work'];
 }
 
-export const WorkExperience = ({
-	ariaTechnologies,
-	showDetails = false,
-	uiWork,
-	work,
-}: WorkExperienceProps) => (
+export const WorkExperience = ({ ariaTechnologies, showDetails = false, uiWork, work }: WorkExperienceProps) => (
 	<Section>
 		<h2
 			className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground/60 print:break-after-avoid"
@@ -189,16 +139,9 @@ export const WorkExperience = ({
 		>
 			{uiWork.sectionTitle}
 		</h2>
-		<div
-			aria-labelledby="work-experience"
-			className="space-y-3 print:space-y-0"
-			role="feed"
-		>
+		<div aria-labelledby="work-experience" className="space-y-3 print:space-y-0" role="feed">
 			{work.map((item) => (
-				<article
-					key={`${item.company}-${item.start}`}
-					className="print:break-inside-avoid"
-				>
+				<article key={`${item.company}-${item.start}`} className="print:break-inside-avoid">
 					<WorkExperienceCard
 						ariaTechnologies={ariaTechnologies}
 						showDetails={showDetails}

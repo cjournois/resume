@@ -64,9 +64,7 @@ describe('resolveInitialThemeMode', () => {
 	});
 
 	it('should prefer a valid stored value', () => {
-		expect(
-			resolveInitialThemeMode({ storedPrimary: 'dark', defaultMode: 'light' }),
-		).toBe('dark');
+		expect(resolveInitialThemeMode({ storedPrimary: 'dark', defaultMode: 'light' })).toBe('dark');
 	});
 
 	it('should use prefers-color-scheme when storage is empty', () => {
@@ -80,9 +78,7 @@ describe('resolveInitialThemeMode', () => {
 			dispatchEvent: vi.fn(),
 		})) as unknown as typeof window.matchMedia;
 
-		expect(
-			resolveInitialThemeMode({ storedPrimary: null, defaultMode: 'system' }),
-		).toBe('dark');
+		expect(resolveInitialThemeMode({ storedPrimary: null, defaultMode: 'system' })).toBe('dark');
 	});
 
 	it('should fall back to defaultMode when matchMedia throws', () => {
@@ -90,9 +86,7 @@ describe('resolveInitialThemeMode', () => {
 			throw new Error('no media');
 		}) as unknown as typeof window.matchMedia;
 
-		expect(
-			resolveInitialThemeMode({ storedPrimary: null, defaultMode: 'system' }),
-		).toBe('system');
+		expect(resolveInitialThemeMode({ storedPrimary: null, defaultMode: 'system' })).toBe('system');
 	});
 
 	it('should choose light when prefers-color-scheme does not match dark', () => {
@@ -106,9 +100,7 @@ describe('resolveInitialThemeMode', () => {
 			dispatchEvent: vi.fn(),
 		})) as unknown as typeof window.matchMedia;
 
-		expect(
-			resolveInitialThemeMode({ storedPrimary: null, defaultMode: 'system' }),
-		).toBe('light');
+		expect(resolveInitialThemeMode({ storedPrimary: null, defaultMode: 'system' })).toBe('light');
 	});
 });
 

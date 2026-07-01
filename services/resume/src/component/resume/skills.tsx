@@ -6,41 +6,24 @@ import { cn } from '@/util/utils';
 type SkillsList = ResumeData['skills'];
 
 interface SkillsListProps {
-  readonly skills: SkillsList;
-  readonly className?: string;
-  readonly showDetails?: boolean;
+	readonly skills: SkillsList;
+	readonly className?: string;
+	readonly showDetails?: boolean;
 }
 
 interface SkillsGridProps extends SkillsListProps {
 	readonly ariaSkillsBySection: string;
 }
 
-const SkillsGrid = ({
-	ariaSkillsBySection,
-	skills,
-	className,
-	showDetails = false,
-}: SkillsGridProps) => (
-	<div
-		aria-label={ariaSkillsBySection}
-		className={cn('grid grid-cols-1 gap-2 md:grid-cols-2', className)}
-	>
+const SkillsGrid = ({ ariaSkillsBySection, skills, className, showDetails = false }: SkillsGridProps) => (
+	<div aria-label={ariaSkillsBySection} className={cn('grid grid-cols-1 gap-2 md:grid-cols-2', className)}>
 		{skills.map((skillSection) => (
-			<article
-				key={skillSection.section}
-				className="p-2 print:break-inside-avoid print:p-1"
-			>
-				<h3 className="mb-2 text-sm font-semibold tracking-tight text-foreground/90">
-					{skillSection.section}
-				</h3>
+			<article key={skillSection.section} className="p-2 print:break-inside-avoid print:p-1">
+				<h3 className="mb-2 text-sm font-semibold tracking-tight text-foreground/90">{skillSection.section}</h3>
 				<ul className="flex list-none flex-wrap gap-1.5 p-0">
 					{skillSection.items.map((skillItem) => (
 						<li key={`${skillSection.section}-${skillItem.name}`}>
-							<Badge
-								aria-label={skillItem.name}
-								className="text-[10px] print:text-[9px]"
-								variant="outline"
-							>
+							<Badge aria-label={skillItem.name} className="text-[10px] print:text-[9px]" variant="outline">
 								{showDetails && typeof skillItem.stats?.score === 'number'
 									? `${skillItem.name} (${String(skillItem.stats.score)})`
 									: skillItem.name}
@@ -61,13 +44,7 @@ interface SkillsProps {
 	readonly showDetails?: boolean;
 }
 
-export const Skills = ({
-	ariaSkillsBySection,
-	skills,
-	className,
-	sectionTitle,
-	showDetails = false,
-}: SkillsProps) => (
+export const Skills = ({ ariaSkillsBySection, skills, className, sectionTitle, showDetails = false }: SkillsProps) => (
 	<Section className={className}>
 		<h2
 			className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground/60 print:break-after-avoid"

@@ -4,6 +4,9 @@ default:
 install:
 	@echo "No dependencies to install"
 
+ci:
+	@echo "no deps"
+
 lint:
 	helm lint resume
 

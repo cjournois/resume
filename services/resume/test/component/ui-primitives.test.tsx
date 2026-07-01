@@ -1,19 +1,23 @@
 import { afterAll, beforeAll, describe, expect, it, spyOn } from 'bun:test';
-import { render, fireEvent } from '../testing-library';
 import { Avatar } from '@/component/avatar';
 import { ErrorBoundary } from '@/component/error-boundary';
-import { Dialog, DialogContent, DialogCloseButton } from '@/component/ui/dialog';
+import { Dialog, DialogCloseButton, DialogContent } from '@/component/ui/dialog';
+import { fireEvent, render } from '../testing-library';
 
 // Suppress React's console.error for ErrorBoundary tests (expected errors)
 let consoleErrorSpy: ReturnType<typeof spyOn>;
-beforeAll(() => { consoleErrorSpy = spyOn(console, 'error').mockImplementation(() => { /* stub */ }); });
-afterAll(() => { (consoleErrorSpy as { mockRestore: () => void }).mockRestore(); });
+beforeAll(() => {
+	consoleErrorSpy = spyOn(console, 'error').mockImplementation(() => {
+		/* stub */
+	});
+});
+afterAll(() => {
+	(consoleErrorSpy as { mockRestore: () => void }).mockRestore();
+});
 
 describe('Avatar', () => {
 	it('should render image when src is provided', () => {
-		const { container } = render(
-			<Avatar alt="Profile" fallback="JD" src="https://example.com/photo.jpg" />,
-		);
+		const { container } = render(<Avatar alt="Profile" fallback="JD" src="https://example.com/photo.jpg" />);
 		const img = container.querySelector('img');
 		expect(img).not.toBeNull();
 		expect(img?.getAttribute('src')).toBe('https://example.com/photo.jpg');
@@ -21,20 +25,18 @@ describe('Avatar', () => {
 	});
 
 	it('should render fallback initials when src is empty', () => {
-		const { container } = render(
-			<Avatar alt="Profile" fallback="JD" src="" />,
-		);
+		const { container } = render(<Avatar alt="Profile" fallback="JD" src="" />);
 		expect(container.querySelector('img')).toBeNull();
 		expect(container.textContent).toContain('JD');
 	});
 
 	it('should render fallback when image errors', () => {
-		const { container } = render(
-			<Avatar alt="Profile" fallback="JD" src="https://broken.example.com/404.jpg" />,
-		);
+		const { container } = render(<Avatar alt="Profile" fallback="JD" src="https://broken.example.com/404.jpg" />);
 		const img = container.querySelector('img');
 		expect(img).not.toBeNull();
-		if (!img) { throw new Error('img not found'); }
+		if (!img) {
+			throw new Error('img not found');
+		}
 		fireEvent.error(img);
 		expect(container.textContent).toContain('JD');
 	});
@@ -59,7 +61,9 @@ describe('ErrorBoundary', () => {
 	});
 
 	it('should render default fallback when child throws', () => {
-		const Thrower = () => { throw new Error('boom'); };
+		const Thrower = () => {
+			throw new Error('boom');
+		};
 		const { container } = render(
 			<ErrorBoundary>
 				<Thrower />
@@ -70,7 +74,9 @@ describe('ErrorBoundary', () => {
 	});
 
 	it('should render custom fallback when provided', () => {
-		const Thrower = () => { throw new Error('boom'); };
+		const Thrower = () => {
+			throw new Error('boom');
+		};
 		const { container } = render(
 			<ErrorBoundary fallback={<p>Custom error</p>}>
 				<Thrower />
@@ -80,7 +86,9 @@ describe('ErrorBoundary', () => {
 	});
 
 	it('should render Try again button when error occurs', () => {
-		const Thrower = () => { throw new Error('boom'); };
+		const Thrower = () => {
+			throw new Error('boom');
+		};
 		const { container } = render(
 			<ErrorBoundary>
 				<Thrower />
@@ -134,13 +142,22 @@ describe('Dialog', () => {
 	it('should close dialog when backdrop is clicked', () => {
 		let closed = false;
 		const { container } = render(
-			<Dialog open onOpenChange={(o) => { if (!o) {closed = true;} }}>
+			<Dialog
+				open
+				onOpenChange={(o) => {
+					if (!o) {
+						closed = true;
+					}
+				}}
+			>
 				<DialogContent>Content</DialogContent>
 			</Dialog>,
 		);
 		const backdrop = container.querySelector('[aria-hidden="true"]');
 		expect(backdrop).not.toBeNull();
-		if (!backdrop) { throw new Error('backdrop not found'); }
+		if (!backdrop) {
+			throw new Error('backdrop not found');
+		}
 		fireEvent.click(backdrop);
 		expect(closed).toBe(true);
 	});
@@ -155,7 +172,14 @@ describe('DialogCloseButton', () => {
 	it('should render button and close dialog on click', () => {
 		let closed = false;
 		const { getByRole } = render(
-			<Dialog open onOpenChange={(o) => { if (!o) {closed = true;} }}>
+			<Dialog
+				open
+				onOpenChange={(o) => {
+					if (!o) {
+						closed = true;
+					}
+				}}
+			>
 				<DialogContent hideClose>
 					<DialogCloseButton ariaLabel="Dismiss" />
 				</DialogContent>
@@ -167,4 +191,3 @@ describe('DialogCloseButton', () => {
 		expect(closed).toBe(true);
 	});
 });
-

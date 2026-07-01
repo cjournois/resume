@@ -1,6 +1,6 @@
 /** Maps the resume file to the values we want LinkedIn to hold. Pure — no I/O. */
 
-import { type ResumeFile, type WorkEntry, type SideProject, type Locale } from './resume.ts';
+import { type Locale, type ResumeFile, type SideProject, type WorkEntry } from './resume.ts';
 
 /** Word for an open-ended (current) role's end date, per locale. */
 const PRESENT: Record<Locale, string> = { en: 'Present', fr: 'Présent' };
@@ -43,7 +43,9 @@ function dateRange(start: string, end: string | null, present: string): string {
 /** LinkedIn has one description box per role; fold our achievements into it as bullets. */
 function workDescription(w: WorkEntry): string {
 	const parts = [w.description];
-	if (w.achievements.length > 0) {parts.push(w.achievements.map((a) => `• ${a}`).join('\n'));}
+	if (w.achievements.length > 0) {
+		parts.push(w.achievements.map((a) => `• ${a}`).join('\n'));
+	}
 	return parts.join('\n\n');
 }
 

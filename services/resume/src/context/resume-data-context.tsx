@@ -1,13 +1,4 @@
-import {
-	createContext,
-	useCallback,
-	useContext,
-	useEffect,
-	useMemo,
-	useRef,
-	useState,
-	type ReactNode,
-} from 'react';
+import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
 	getResumeLocales,
 	localeToSchemaLanguage,
@@ -15,11 +6,7 @@ import {
 	pathnameForLocale,
 	resolveResumeLocale,
 } from '@/util/locale/locales';
-import {
-	readLocalStorageString,
-	RESUME_LOCALE_STORAGE_KEY,
-	writeLocalStorageString,
-} from '@/util/prefs/resume-prefs';
+import { RESUME_LOCALE_STORAGE_KEY, readLocalStorageString, writeLocalStorageString } from '@/util/prefs/resume-prefs';
 import { getMasterdataDefaultLocale, loadResumeDataForLocale } from '@/util/resume';
 import { applyResumeSeo } from '@/util/seo';
 import type { ResumeData } from '@/util/types';
@@ -159,11 +146,7 @@ export const ResumeDataProvider = ({ children }: { readonly children: ReactNode 
 		[resumeData, loadingError, locale, locales, setLocale],
 	);
 
-	return (
-		<ResumeDataContext.Provider value={value}>
-			{children}
-		</ResumeDataContext.Provider>
-	);
+	return <ResumeDataContext.Provider value={value}>{children}</ResumeDataContext.Provider>;
 };
 
 export function useResumeDataContext(): ResumeDataContextValue {

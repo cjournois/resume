@@ -23,13 +23,7 @@ export default defineConfig(({ mode }) => {
 			globals: true,
 			coverage: {
 				reporter: ['text', 'text-summary'],
-				exclude: [
-					'src/**/index.ts',
-					'**/*.d.ts',
-					'test/**',
-					'public/**',
-					'**/virtual-resume-locales*',
-				],
+				exclude: ['src/**/index.ts', '**/*.d.ts', 'test/**', 'public/**', '**/virtual-resume-locales*'],
 			},
 		},
 	};

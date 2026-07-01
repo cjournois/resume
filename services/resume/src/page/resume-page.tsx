@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { CommandMenu } from '@/component/command-menu';
-import { readStoredBoolean, SKILLS_DETAILS_STORAGE_KEY, writeStoredBoolean } from '@/util/prefs/resume-prefs';
 import { Education } from '@/component/resume/education';
 import { Header } from '@/component/resume/header';
 import { Projects } from '@/component/resume/sideProjects';
@@ -10,13 +9,12 @@ import { WorkExperience } from '@/component/resume/work-experience';
 import { useResumeDataContext } from '@/context/resume-data-context';
 import { fallbackResumeUiPage } from '@/util/locale/fallback-ui-en';
 import { localeDisplayLabel } from '@/util/locale/locales';
+import { readStoredBoolean, SKILLS_DETAILS_STORAGE_KEY, writeStoredBoolean } from '@/util/prefs/resume-prefs';
 import type { ResumeData, ResumeUiCommandStrings } from '@/util/types';
 
 function getCommandMenuLinks(resumeData: ResumeData, command: ResumeUiCommandStrings) {
 	return [
-		...(resumeData.personalWebsiteUrl
-			? [{ url: resumeData.personalWebsiteUrl, title: command.personalWebsite }]
-			: []),
+		...(resumeData.personalWebsiteUrl ? [{ url: resumeData.personalWebsiteUrl, title: command.personalWebsite }] : []),
 		...resumeData.contact.social.map((socialMediaLink) => ({
 			url: socialMediaLink.url,
 			title: socialMediaLink.name,
@@ -25,13 +23,7 @@ function getCommandMenuLinks(resumeData: ResumeData, command: ResumeUiCommandStr
 }
 
 export const ResumePage = () => {
-	const {
-		resumeData,
-		loadingError,
-		locale,
-		locales,
-		setLocale,
-	} = useResumeDataContext();
+	const { resumeData, loadingError, locale, locales, setLocale } = useResumeDataContext();
 	const [showSkillsDetails, setShowSkillsDetails] = useState(false);
 
 	useEffect(() => {
@@ -50,9 +42,7 @@ export const ResumePage = () => {
 		return (
 			<main className="container relative mx-auto flex min-h-screen items-center justify-center p-4 md:p-16">
 				<p className="font-mono text-sm text-red-500">
-					{fallbackResumeUiPage.loadError}
-					{' '}
-					{loadingError}
+					{fallbackResumeUiPage.loadError} {loadingError}
 				</p>
 			</main>
 		);
@@ -94,18 +84,11 @@ export const ResumePage = () => {
 						showDetails={showSkillsDetails}
 						skills={resumeData.skills}
 					/>
-					<Projects
-						showDetails={showSkillsDetails}
-						sideProjects={resumeData.sideProjects}
-						ui={ui}
-					/>
+					<Projects showDetails={showSkillsDetails} sideProjects={resumeData.sideProjects} ui={ui} />
 				</div>
 			</section>
 
-			<nav
-				aria-label={ui.aria.quickNav}
-				className="print:hidden"
-			>
+			<nav aria-label={ui.aria.quickNav} className="print:hidden">
 				<CommandMenu
 					closeDialogAria={ui.aria.closeDialog}
 					command={ui.command}
@@ -118,9 +101,7 @@ export const ResumePage = () => {
 					}))}
 					settings={[
 						{
-							title: showSkillsDetails
-								? ui.command.skillsHideDetails
-								: ui.command.skillsShowDetails,
+							title: showSkillsDetails ? ui.command.skillsHideDetails : ui.command.skillsShowDetails,
 							onSelect: () => {
 								setShowSkillsDetails((value) => {
 									const next = !value;

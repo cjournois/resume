@@ -1,17 +1,22 @@
 import { afterEach, beforeAll, describe, expect, it, mock } from 'bun:test';
-import { render } from '../testing-library';
 import { CommandMenu } from '@/component/command-menu';
 import type { ResumeUiCommandKeywords, ResumeUiCommandStrings } from '@/util/types';
+import { render } from '../testing-library';
 
 beforeAll(() => {
 	if (typeof globalThis.ResizeObserver === 'undefined') {
 		globalThis.ResizeObserver = class {
-			// eslint-disable-next-line class-methods-use-this
-			observe() { /* stub */ }
-			// eslint-disable-next-line class-methods-use-this
-			unobserve() { /* stub */ }
-			// eslint-disable-next-line class-methods-use-this
-			disconnect() { /* stub */ }
+			observe() {
+				/* stub */
+			}
+
+			unobserve() {
+				/* stub */
+			}
+
+			disconnect() {
+				/* stub */
+			}
 		} as unknown as typeof ResizeObserver;
 	}
 	if (typeof window.matchMedia === 'undefined') {
@@ -21,10 +26,18 @@ beforeAll(() => {
 				matches: false,
 				media: query,
 				onchange: null,
-				addListener: () => { /* stub */ },
-				removeListener: () => { /* stub */ },
-				addEventListener: () => { /* stub */ },
-				removeEventListener: () => { /* stub */ },
+				addListener: () => {
+					/* stub */
+				},
+				removeListener: () => {
+					/* stub */
+				},
+				addEventListener: () => {
+					/* stub */
+				},
+				removeEventListener: () => {
+					/* stub */
+				},
 				dispatchEvent: () => false,
 			}),
 		});
@@ -63,24 +76,14 @@ afterEach(() => {
 describe('CommandMenu', () => {
 	it('should render the open menu button', () => {
 		const { getByRole } = render(
-			<CommandMenu
-				closeDialogAria="Close"
-				command={commandStrings}
-				commandKeywords={commandKeywords}
-				links={[]}
-			/>,
+			<CommandMenu closeDialogAria="Close" command={commandStrings} commandKeywords={commandKeywords} links={[]} />,
 		);
 		expect(getByRole('button', { name: 'Open command menu' })).not.toBeNull();
 	});
 
 	it('should render keyboard shortcut hint', () => {
 		const { container } = render(
-			<CommandMenu
-				closeDialogAria="Close"
-				command={commandStrings}
-				commandKeywords={commandKeywords}
-				links={[]}
-			/>,
+			<CommandMenu closeDialogAria="Close" command={commandStrings} commandKeywords={commandKeywords} links={[]} />,
 		);
 		expect(container.textContent).toContain('Press');
 		expect(container.textContent).toContain('+J');

@@ -13,9 +13,8 @@ jobs:
   pipeline:
     name: CI Pipeline
     runs-on: ci-runner
-    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/ci.yml@2.11.1
+    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/unit.yml@3.1.1
     with:
-      mode: "image"
       language: "bun"
       working_directory: "services/resume"
       tag_prefix: "resume"

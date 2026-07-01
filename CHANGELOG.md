@@ -2,12 +2,6 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
-
-
-
-
-
-
 ## [resume-0.6.0](https://git.journois.com/cjournois/resume/compare/resume-0.5.0...resume-0.6.0) — 2026-06-29
 
 **Bug Fixes**
@@ -20,6 +14,7 @@ All notable changes to this project will be documented in this file. See [commit
 
 **Maintenance**
 * Align license to proprietary policy ([7666711](https://git.journois.com/cjournois/resume/commit/76667111fed917a20a0adf86d865fb2e324ab9e6))
+
 ## [resume-0.5.0](https://git.journois.com/cjournois/resume/compare/resume-0.4.1...resume-0.5.0) — 2026-06-14
 
 **Features**
@@ -27,14 +22,17 @@ All notable changes to this project will be documented in this file. See [commit
 
 **Maintenance**
 * Include vite.plugins.js in tsconfig ([1efc341](https://git.journois.com/cjournois/resume/commit/1efc341039ab9107415e306fd7c34500616df1b7))
+
 ## [resume-0.4.1](https://git.journois.com/cjournois/resume/compare/resume-0.4.0...resume-0.4.1) — 2026-06-08
 
 **Bug Fixes**
 * Align fr/en resume version ([47d0f20](https://git.journois.com/cjournois/resume/commit/47d0f2094dea653bdcbac101589ef672cc218b0a))
+
 ## [resume-0.4.0](https://git.journois.com/cjournois/resume/compare/resume-0.3.0...resume-0.4.0) — 2026-06-07
 
 **Features**
 * Adapt resume to last job offer ([71fab7d](https://git.journois.com/cjournois/resume/commit/71fab7dc7fb22f7ae7cc3992584cdb6128ba6067))
+
 ## [resume-0.3.0](https://git.journois.com/cjournois/resume/compare/resume-0.2.0...resume-0.3.0) — 2026-06-01
 
 **Bug Fixes**
@@ -47,26 +45,27 @@ All notable changes to this project will be documented in this file. See [commit
 
 **Maintenance**
 * Drop commit-and-tag-version ([5dbc538](https://git.journois.com/cjournois/resume/commit/5dbc53805b0ab7ad3d030dcd9878d5abf665163b))
+
 ## [resume-helm-0.2.1](https://git.journois.com/cjournois/resume/compare/resume-helm-0.2.0...resume-helm-0.2.1) — 2026-05-18
 
 **Bug Fixes**
 * Add namespace ([8749b25](https://git.journois.com/cjournois/resume/commit/8749b2501b683029b5d6ae4b7a6133401b67c847))
 * Use correct registry url ([16450f4](https://git.journois.com/cjournois/resume/commit/16450f4abee91ca7ff81a3f082f9c2dbd79cae89))
-## resume-helm 0.2.0 — 2026-05-18
 
+## resume-helm 0.2.0 — 2026-05-18
 
 **Bug Fixes**
 * Don't pin latest image tag for helm chart ([be998e8](https://git.journois.com/cjournois/resume/commit/be998e833f4a9cfd9fc91eced6e1b079689742c5))
 
 **Features**
 * Adapt with farewell ([975e858](https://git.journois.com/cjournois/resume/commit/975e85814809e2c9d05d5ad576f4759d8f5dbb71))
-## resume 0.2.0 — 2026-05-18
 
+## resume 0.2.0 — 2026-05-18
 
 **Features**
 * Adapt with farewell ([975e858](https://git.journois.com/cjournois/resume/commit/975e85814809e2c9d05d5ad576f4759d8f5dbb71))
-## [0.1.2](https://git.journois.com/cjournois/resume/compare/0.1.1...0.1.2) (2026-04-18)
 
+## [0.1.2](https://git.journois.com/cjournois/resume/compare/0.1.1...0.1.2) (2026-04-18)
 
 ### Bug Fixes
 
@@ -74,13 +73,11 @@ All notable changes to this project will be documented in this file. See [commit
 
 ## [0.1.1](https://git.journois.com/cjournois/resume/compare/0.1.0...0.1.1) (2026-04-12)
 
-
 ### Bug Fixes
 
 * lightly rewrite some part in my resume and rename projects to sideProjects ([5b86433](https://git.journois.com/cjournois/resume/commit/5b86433c44d7969a1d0d029dade19b34677cd25a))
 
 ## 0.1.0 (2026-04-09)
-
 
 ### Features
 

@@ -6,8 +6,8 @@ import {
 	type ResumeDataSource,
 } from './resume-skills-validate';
 
-export type { ResumeDataSource };
 export { assertResumeDataShape, assertSkillsCategoryMapShape } from './resume-skills-validate';
+export type { ResumeDataSource };
 
 const DEFAULT_MASTERDATA: ResumeMasterData = {
 	default: {
@@ -196,9 +196,7 @@ export function mergeMasterdata(masterdataPayload: unknown): ResumeMasterData {
 
 	const themeRaw = rawDefault?.theme;
 	const theme: ResumeMasterData['default']['theme'] =
-		themeRaw === 'light' || themeRaw === 'dark' || themeRaw === 'system'
-			? themeRaw
-			: DEFAULT_MASTERDATA.default.theme;
+		themeRaw === 'light' || themeRaw === 'dark' || themeRaw === 'system' ? themeRaw : DEFAULT_MASTERDATA.default.theme;
 
 	const rawLocale = rawDefault?.locale;
 	const locale: ResumeMasterData['default']['locale'] =
@@ -261,12 +259,7 @@ export function finalizeResumeData(
 		sideProjects: projectsWithManualSkills,
 		skills: [
 			...manualSkills,
-			...buildSkillsFromExperiencesAndProjects(
-				aggregation,
-				scoreBySkill,
-				skillsCategoryMapPayload,
-				masterdata,
-			),
+			...buildSkillsFromExperiencesAndProjects(aggregation, scoreBySkill, skillsCategoryMapPayload, masterdata),
 		],
 		masterdata,
 	};

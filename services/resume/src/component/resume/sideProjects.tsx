@@ -1,12 +1,7 @@
-import {
-	Card,
-	CardDescription,
-	CardHeader,
-	CardTitle,
-} from '@/component/ui/card';
-import { Badge } from '@/component/ui/badge';
-import { Section } from '@/component/ui/section';
 import { ExternalLink } from 'lucide-react';
+import { Badge } from '@/component/ui/badge';
+import { Card, CardDescription, CardHeader, CardTitle } from '@/component/ui/card';
+import { Section } from '@/component/ui/section';
 import type { ResumeData, ResumeUiStrings } from '@/util/types';
 import { cn } from '@/util/utils';
 
@@ -31,15 +26,9 @@ const ProjectLink = ({ linkOpensNewTab, title, url }: ProjectLinkProps) => {
 				target="_blank"
 			>
 				{title}
-				<ExternalLink
-					aria-hidden="true"
-					className="ml-1 size-3"
-				/>
+				<ExternalLink aria-hidden="true" className="ml-1 size-3" />
 			</a>
-			<div
-				aria-hidden="true"
-				className="hidden font-mono text-xs underline print:visible"
-			>
+			<div aria-hidden="true" className="hidden font-mono text-xs underline print:visible">
 				{url.replace('https://', '').replace('www.', '').replace('/', '')}
 			</div>
 		</>
@@ -58,10 +47,7 @@ const ProjectBadgeList = ({ ariaProjectTags, badges, className }: ProjectBadgeLi
 	}
 
 	return (
-		<ul
-			aria-label={ariaProjectTags}
-			className={cn('inline-flex list-none flex-wrap gap-x-1 gap-y-1 p-0', className)}
-		>
+		<ul aria-label={ariaProjectTags} className={cn('inline-flex list-none flex-wrap gap-x-1 gap-y-1 p-0', className)}>
 			{badges.map((badge) => (
 				<li key={badge}>
 					<Badge
@@ -104,16 +90,9 @@ const ProjectCard = ({
 			<div className="space-y-1">
 				<div className="flex flex-col gap-1.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-2 sm:gap-y-1">
 					<CardTitle className="shrink-0 text-base font-semibold">
-						<ProjectLink
-							linkOpensNewTab={linkOpensNewTab}
-							title={title}
-							url={url}
-						/>
+						<ProjectLink linkOpensNewTab={linkOpensNewTab} title={title} url={url} />
 					</CardTitle>
-					<ProjectBadgeList
-						ariaProjectTags={ariaProjectTags}
-						badges={badges}
-					/>
+					<ProjectBadgeList ariaProjectTags={ariaProjectTags} badges={badges} />
 				</div>
 				<CardDescription
 					aria-label={ariaProjectDescription}
@@ -122,16 +101,10 @@ const ProjectCard = ({
 					{description}
 				</CardDescription>
 				{showDetails && skillNames.length > 0 ? (
-					<ul
-						aria-label={ariaProjectTags}
-						className="mt-2 flex list-none flex-wrap gap-1 p-0"
-					>
+					<ul aria-label={ariaProjectTags} className="mt-2 flex list-none flex-wrap gap-1 p-0">
 						{skillNames.map((name) => (
 							<li key={`${title}-skill-${name}`}>
-								<Badge
-									className="align-middle text-[10px] print:text-[9px]"
-									variant="outline"
-								>
+								<Badge className="align-middle text-[10px] print:text-[9px]" variant="outline">
 									{name}
 								</Badge>
 							</li>
@@ -162,24 +135,23 @@ export const Projects = ({ sideProjects, showDetails = false, ui }: ProjectsProp
 			className="grid grid-cols-1 gap-2 md:grid-cols-2 print:grid-cols-2 print:gap-2"
 			role="feed"
 		>
-			{sideProjects.filter((sideProject) => !sideProject.hidden).map((sideProject) => (
-				<article
-					key={sideProject.title}
-					className="h-full print:break-inside-avoid"
-				>
-					<ProjectCard
-						ariaProjectDescription={ui.aria.projectDescription}
-						ariaProjectTags={ui.aria.projectTags}
-						badges={sideProject.badges}
-						description={sideProject.description}
-						linkOpensNewTab={ui.sideProjects.linkOpensNewTab}
-						showDetails={showDetails}
-						skillNames={sideProject.skills}
-						title={sideProject.title}
-						url={sideProject.url}
-					/>
-				</article>
-			))}
+			{sideProjects
+				.filter((sideProject) => !sideProject.hidden)
+				.map((sideProject) => (
+					<article key={sideProject.title} className="h-full print:break-inside-avoid">
+						<ProjectCard
+							ariaProjectDescription={ui.aria.projectDescription}
+							ariaProjectTags={ui.aria.projectTags}
+							badges={sideProject.badges}
+							description={sideProject.description}
+							linkOpensNewTab={ui.sideProjects.linkOpensNewTab}
+							showDetails={showDetails}
+							skillNames={sideProject.skills}
+							title={sideProject.title}
+							url={sideProject.url}
+						/>
+					</article>
+				))}
 		</div>
 	</Section>
 );

@@ -25,7 +25,7 @@ const resumeData: ResumeData = {
 		tel: '+33768212580',
 		social: [{ name: 'GitHub', url: 'https://github.com/cjournois', icon: 'github' }],
 	},
-	education: [{ school: 'CESI', degree: 'Master\'s Degree, IT', start: '2019', end: '2022' }],
+	education: [{ school: 'CESI', degree: "Master's Degree, IT", start: '2019', end: '2022' }],
 	work: [
 		{
 			company: 'Assist Evolution',

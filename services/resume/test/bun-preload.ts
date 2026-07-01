@@ -1,9 +1,9 @@
 /** `bun test --preload ./test/bun-preload.ts` — mocks, JSDOM, Bun coverage (see `package.json` `test-coverage`). */
 import { mock } from 'bun:test';
-import { JSDOM } from 'jsdom';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { JSDOM } from 'jsdom';
 
 void mock.module('virtual:resume-locales', () => ({ RESUME_LOCALES: ['en', 'fr'] as const }));
 

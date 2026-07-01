@@ -8,7 +8,7 @@ type ButtonVariant = 'default' | 'destructive' | 'outline' | 'secondary' | 'ghos
 type ButtonSize = 'default' | 'sm' | 'lg' | 'icon';
 
 const baseClass =
-  'inline-flex items-center justify-center whitespace-nowrap rounded-sm text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50';
+	'inline-flex items-center justify-center whitespace-nowrap rounded-sm text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50';
 
 const variantClass: Record<ButtonVariant, string> = {
 	default: 'bg-primary text-primary-foreground hover:bg-primary/90',
@@ -26,11 +26,10 @@ const sizeClass: Record<ButtonSize, string> = {
 	icon: 'h-10 w-10',
 };
 
-export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  readonly asChild?: boolean;
-  readonly variant?: ButtonVariant;
-  readonly size?: ButtonSize;
+export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+	readonly asChild?: boolean;
+	readonly variant?: ButtonVariant;
+	readonly size?: ButtonSize;
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -45,12 +44,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 		}
 
 		return (
-			<button
-				ref={ref}
-				className={computed}
-				{...props}
-				type={type === 'submit' ? 'submit' : 'button'}
-			>
+			<button ref={ref} className={computed} {...props} type={type === 'submit' ? 'submit' : 'button'}>
 				{children}
 			</button>
 		);

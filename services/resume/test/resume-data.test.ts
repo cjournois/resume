@@ -1,9 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'bun:test';
-import {
-	getMasterdataDefaultLocale,
-	loadResumeDataForLocale,
-	resetResumeDataLoadCaches,
-} from '@/util/resume';
+import { getMasterdataDefaultLocale, loadResumeDataForLocale, resetResumeDataLoadCaches } from '@/util/resume';
 import type { ResumeData } from '@/util/types';
 import { mockResumeUi } from './mock-resume-ui';
 
@@ -71,13 +67,9 @@ function okJson(data: unknown): Response {
 	return { ok: true, json: vi.fn().mockResolvedValue(data) } as unknown as Response;
 }
 
-function mockFetchChain(overrides: {
-	resume?: unknown;
-	masterdata?: unknown;
-	skills?: unknown;
-	ui?: unknown;
-} = {}) {
-	return vi.spyOn(globalThis, 'fetch')
+function mockFetchChain(overrides: { resume?: unknown; masterdata?: unknown; skills?: unknown; ui?: unknown } = {}) {
+	return vi
+		.spyOn(globalThis, 'fetch')
 		.mockResolvedValueOnce(okJson(overrides.resume ?? mockRawResumeData))
 		.mockResolvedValueOnce(okJson(overrides.masterdata ?? mockMasterdata))
 		.mockResolvedValueOnce(okJson(overrides.skills ?? mockSkillsCategoryMap))
@@ -88,7 +80,9 @@ function mockFetchRouter(routes: Record<string, Response | (() => Response)>) {
 	return vi.spyOn(globalThis, 'fetch').mockImplementation(((input: RequestInfo | URL) => {
 		const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
 		for (const [pattern, resp] of Object.entries(routes)) {
-			if (url.includes(pattern)) {return Promise.resolve(typeof resp === 'function' ? resp() : resp);}
+			if (url.includes(pattern)) {
+				return Promise.resolve(typeof resp === 'function' ? resp() : resp);
+			}
 		}
 		return Promise.resolve({ ok: false } as Response);
 	}) as typeof globalThis.fetch);
@@ -127,13 +121,17 @@ describe('loadResumeDataForLocale', () => {
 
 	it('should throw when the resume JSON response is not ok', async () => {
 		mockFetchRouter({
-			'masterdata': okJson(mockMasterdata),
+			masterdata: okJson(mockMasterdata),
 			'/ui.json': okJson(mockResumeUi),
 			'skills-categories': okJson(mockSkillsCategoryMap),
 		});
 
 		let thrown: unknown;
-		try { await loadResumeDataForLocale('en'); } catch (e) { thrown = e; }
+		try {
+			await loadResumeDataForLocale('en');
+		} catch (e) {
+			thrown = e;
+		}
 		expect(thrown).toBeInstanceOf(Error);
 		expect((thrown as Error).message).toBe('Failed to load resume data from /data/en/resume.json');
 	});
@@ -141,17 +139,21 @@ describe('loadResumeDataForLocale', () => {
 	it('should clear the cache after a failed load and refetch on the next call', async () => {
 		const fetchSpy = vi.spyOn(globalThis, 'fetch');
 		// First call: invalid resume data → will throw
-		[{ invalid: true }, mockMasterdata, mockSkillsCategoryMap, mockResumeUi].forEach(
-			(d) => fetchSpy.mockResolvedValueOnce(okJson(d)),
+		[{ invalid: true }, mockMasterdata, mockSkillsCategoryMap, mockResumeUi].forEach((d) =>
+			fetchSpy.mockResolvedValueOnce(okJson(d)),
 		);
 
 		let thrown: unknown;
-		try { await loadResumeDataForLocale('en'); } catch (e) { thrown = e; }
+		try {
+			await loadResumeDataForLocale('en');
+		} catch (e) {
+			thrown = e;
+		}
 		expect(thrown).toBeDefined();
 
 		// Second call: valid data → should re-fetch (not use broken cache)
-		[mockRawResumeData, mockMasterdata, mockSkillsCategoryMap, mockResumeUi].forEach(
-			(d) => fetchSpy.mockResolvedValueOnce(okJson(d)),
+		[mockRawResumeData, mockMasterdata, mockSkillsCategoryMap, mockResumeUi].forEach((d) =>
+			fetchSpy.mockResolvedValueOnce(okJson(d)),
 		);
 		const recovered = await loadResumeDataForLocale('en');
 		expectLoadedResumeMatchesMergedFixture(recovered);
@@ -192,7 +194,10 @@ describe('loadResumeDataForLocale', () => {
 
 	it('should copy work description into summary when summary is absent', async () => {
 		mockFetchChain({
-			resume: { ...mockRawResumeData, work: [{ ...mockRawResumeData.work[0], summary: undefined, description: 'Description fallback text' }] },
+			resume: {
+				...mockRawResumeData,
+				work: [{ ...mockRawResumeData.work[0], summary: undefined, description: 'Description fallback text' }],
+			},
 		});
 		const data = await loadResumeDataForLocale('en');
 		expect(data.work[0].summary).toBe('Description fallback text');
@@ -207,8 +212,15 @@ describe('loadResumeDataForLocale', () => {
 
 	it('should drop skills sections that fail masterdata score and count filters', async () => {
 		mockFetchChain({
-			resume: { ...mockRawResumeData, work: [{ ...mockRawResumeData.work[0], start: '2012', end: '2012', skills: ['TypeScript', 'React'] }], sideProjects: [] },
-			masterdata: { options: { skills: { minScore: 25, maxItemsPerCategory: 1 } }, default: { locale: 'en', theme: 'system', showSkillsDetails: true } },
+			resume: {
+				...mockRawResumeData,
+				work: [{ ...mockRawResumeData.work[0], start: '2012', end: '2012', skills: ['TypeScript', 'React'] }],
+				sideProjects: [],
+			},
+			masterdata: {
+				options: { skills: { minScore: 25, maxItemsPerCategory: 1 } },
+				default: { locale: 'en', theme: 'system', showSkillsDetails: true },
+			},
 			skills: [{ section: 'Frontend', skills: ['TypeScript', 'React'] }],
 		});
 		const data = await loadResumeDataForLocale('en');
@@ -277,12 +289,18 @@ describe('loadResumeDataForLocale', () => {
 		};
 		// Override the failing endpoint
 		for (const key of Object.keys(routes)) {
-			if (key.includes(failPattern)) {routes[key] = { ok: false } as Response;}
+			if (key.includes(failPattern)) {
+				routes[key] = { ok: false } as Response;
+			}
 		}
 		mockFetchRouter(routes);
 
 		let thrown: unknown;
-		try { await loadResumeDataForLocale('en'); } catch (e) { thrown = e; }
+		try {
+			await loadResumeDataForLocale('en');
+		} catch (e) {
+			thrown = e;
+		}
 		expect(thrown).toBeInstanceOf(Error);
 		expect((thrown as Error).message).toMatch(expectedError);
 	});

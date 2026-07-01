@@ -28,7 +28,7 @@ const resumeData: ResumeData = {
 		tel: '+33768212580',
 		social: [{ name: 'GitHub', url: 'https://github.com/cjournois', icon: 'github' }],
 	},
-	education: [{ school: 'CESI', degree: 'Master\'s Degree, IT', start: '2019', end: '2022' }],
+	education: [{ school: 'CESI', degree: "Master's Degree, IT", start: '2019', end: '2022' }],
 	work: [
 		{
 			company: 'Assist Evolution',
@@ -78,16 +78,10 @@ describe('applyResumeSeo', () => {
 		expect(document.querySelector('meta[property="og:url"]')?.getAttribute('content')).toBe(
 			'https://resume.example.com/en',
 		);
-		expect(document.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBe(
-			resumeData.avatarUrl,
-		);
+		expect(document.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBe(resumeData.avatarUrl);
 		expect(document.querySelector('meta[property="og:locale"]')?.getAttribute('content')).toBe('en_US');
-		expect(document.querySelector('meta[name="twitter:card"]')?.getAttribute('content')).toBe(
-			'summary_large_image',
-		);
-		expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
-			'https://resume.example.com/en',
-		);
+		expect(document.querySelector('meta[name="twitter:card"]')?.getAttribute('content')).toBe('summary_large_image');
+		expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://resume.example.com/en');
 		expect(document.querySelector('meta[name="keywords"]')).toBeNull();
 	});
 
@@ -104,9 +98,7 @@ describe('applyResumeSeo', () => {
 			{ hreflang: 'fr', href: 'https://resume.example.com/fr' },
 			{ hreflang: 'x-default', href: 'https://resume.example.com/en' },
 		];
-		expect(alternates).toEqual(
-			expect.arrayContaining(expectedSubset) as unknown as typeof alternates,
-		);
+		expect(alternates).toEqual(expect.arrayContaining(expectedSubset) as unknown as typeof alternates);
 		expect(alternates).toHaveLength(3);
 	});
 
@@ -118,10 +110,7 @@ describe('applyResumeSeo', () => {
 	});
 
 	it('should use the site favicon for og:image when the avatar URL is relative', () => {
-		applyResumeSeo(
-			{ ...resumeData, avatarUrl: '/avatar.png' },
-			baseSeoOptions,
-		);
+		applyResumeSeo({ ...resumeData, avatarUrl: '/avatar.png' }, baseSeoOptions);
 		expect(document.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBe(
 			'https://resume.example.com/favicon.svg',
 		);

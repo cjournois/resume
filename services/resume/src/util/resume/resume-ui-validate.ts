@@ -2,9 +2,9 @@ import type {
 	ResumeUiAriaStrings,
 	ResumeUiCommandKeywords,
 	ResumeUiCommandStrings,
+	ResumeUiEducationStrings,
 	ResumeUiHeaderStrings,
 	ResumeUiPageStrings,
-	ResumeUiEducationStrings,
 	ResumeUiProjectsStrings,
 	ResumeUiSkillsStrings,
 	ResumeUiStrings,
@@ -22,10 +22,7 @@ function requireUiRecord(raw: unknown, section: string): Record<string, unknown>
 	return raw;
 }
 
-function parseUiSectionTitleOnly(
-	raw: unknown,
-	section: 'skills' | 'education',
-): { sectionTitle: string } {
+function parseUiSectionTitleOnly(raw: unknown, section: 'skills' | 'education'): { sectionTitle: string } {
 	const record = requireUiRecord(raw, section);
 	return { sectionTitle: expectString(record, 'sectionTitle') };
 }

@@ -10,5 +10,3 @@ test:
 
 test-ui:
 	bunx playwright test --ui
-
-ci: test

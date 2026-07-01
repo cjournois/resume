@@ -4,8 +4,8 @@ import * as React from 'react';
 import { cn } from '@/util/utils';
 
 interface DialogContextType {
-  readonly open: boolean;
-  readonly setOpen: (open: boolean) => void;
+	readonly open: boolean;
+	readonly setOpen: (open: boolean) => void;
 }
 
 const DialogContext = React.createContext<DialogContextType | null>(null);
@@ -15,9 +15,9 @@ function useDialogContext(): DialogContextType | null {
 }
 
 interface DialogProps {
-  readonly open?: boolean;
-  readonly onOpenChange?: (open: boolean) => void;
-  readonly children?: React.ReactNode;
+	readonly open?: boolean;
+	readonly onOpenChange?: (open: boolean) => void;
+	readonly children?: React.ReactNode;
 }
 
 const Dialog = ({ open = false, onOpenChange, children }: DialogProps) => {
@@ -36,7 +36,7 @@ const Dialog = ({ open = false, onOpenChange, children }: DialogProps) => {
 };
 
 interface DialogContentProps extends React.HTMLAttributes<HTMLDivElement> {
-  readonly hideClose?: boolean;
+	readonly hideClose?: boolean;
 }
 
 const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
@@ -113,4 +113,4 @@ const DialogCloseButton = ({
 	);
 };
 
-export { Dialog, DialogContent, DialogCloseButton };
+export { Dialog, DialogCloseButton, DialogContent };

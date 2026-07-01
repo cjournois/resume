@@ -27,10 +27,10 @@ function generatePersonStructuredData(resumeData: ResumeData) {
 		worksFor:
 			resumeData.work.length > 0
 				? {
-					'@type': 'Organization',
-					name: resumeData.work[0].company,
-					url: resumeData.work[0].url,
-				}
+						'@type': 'Organization',
+						name: resumeData.work[0].company,
+						url: resumeData.work[0].url,
+					}
 				: undefined,
 		alumniOf: resumeData.education.map((edu) => ({
 			'@type': 'EducationalOrganization',
@@ -49,9 +49,7 @@ function generatePersonStructuredData(resumeData: ResumeData) {
 				name: 'Professional software engineer',
 			},
 		})),
-		knowsAbout: resumeData.skills.flatMap((skillSection) =>
-			skillSection.items.map((skillItem) => skillItem.name),
-		),
+		knowsAbout: resumeData.skills.flatMap((skillSection) => skillSection.items.map((skillItem) => skillItem.name)),
 	};
 }
 

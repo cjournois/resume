@@ -79,12 +79,7 @@ function setHreflangAlternates(locales: readonly string[], defaultLocale: string
 }
 
 export function applyResumeSeo(resumeData: ResumeData, options: ApplyResumeSeoOptions): void {
-	const {
-		schemaLanguage,
-		locale,
-		locales,
-		defaultLocale,
-	} = options;
+	const { schemaLanguage, locale, locales, defaultLocale } = options;
 
 	const canonicalUrl = buildResumeCanonicalUrl(locale);
 	const rawDescription = primaryResumeSummary(resumeData) || DEFAULT_DESCRIPTION;

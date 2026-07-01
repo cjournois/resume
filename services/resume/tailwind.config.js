@@ -1,9 +1,6 @@
 module.exports = {
 	darkMode: ['class'],
-	content: [
-		'./public/index.html',
-		'./src/**/*.{js,ts,jsx,tsx}',
-	],
+	content: ['./public/index.html', './src/**/*.{js,ts,jsx,tsx}'],
 	prefix: '',
 	theme: {
 		container: {

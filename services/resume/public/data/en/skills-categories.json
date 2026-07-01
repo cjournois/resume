@@ -91,14 +91,6 @@
   },
   {
     "section": "Systems Integration & IoT",
-    "skills": [
-      "OPC UA",
-      "MQTT",
-      "Zigbee2MQTT",
-      "Home Assistant",
-      "REST",
-      "OpenAPI",
-      "SEO"
-    ]
+    "skills": ["OPC UA", "MQTT", "Zigbee2MQTT", "Home Assistant", "REST", "OpenAPI", "SEO"]
   }
 ]

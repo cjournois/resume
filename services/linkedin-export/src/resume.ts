@@ -54,7 +54,9 @@ export function resumeDataPath(locale: Locale): string {
 }
 
 function assert(condition: unknown, message: string): asserts condition {
-	if (!condition) {throw new Error(`Invalid resume data: ${message}`);}
+	if (!condition) {
+		throw new Error(`Invalid resume data: ${message}`);
+	}
 }
 
 /**
@@ -93,6 +95,8 @@ function validate(data: unknown, source: string): ResumeFile {
 export async function loadResume(locale: Locale): Promise<ResumeFile> {
 	const path = resumeDataPath(locale);
 	const file = Bun.file(path);
-	if (!(await file.exists())) {throw new Error(`Resume data not found at ${path}`);}
+	if (!(await file.exists())) {
+		throw new Error(`Resume data not found at ${path}`);
+	}
 	return validate(await file.json(), `${locale}/resume.json`);
 }

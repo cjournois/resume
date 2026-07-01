@@ -1,7 +1,7 @@
+import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import react from '@vitejs/plugin-react';
 
 const VIRTUAL_ID = 'virtual:resume-locales';
 const RESOLVED_VIRTUAL_ID = `\0${VIRTUAL_ID}`;
@@ -30,10 +30,7 @@ function collectResumeLocales() {
 }
 
 function escapeXml(text) {
-	return text
-		.replace(/&/g, '&amp;')
-		.replace(/</g, '&lt;')
-		.replace(/"/g, '&quot;');
+	return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 }
 
 function siteOrigin(siteUrl) {

@@ -35,14 +35,7 @@ export interface ResolveResumeLocaleOptions {
 }
 
 export function resolveResumeLocale(options: ResolveResumeLocaleOptions): string {
-	const {
-		locales,
-		fromPath,
-		fromStorage,
-		fromBrowser,
-		masterdataDefault,
-		useBrowser = true,
-	} = options;
+	const { locales, fromPath, fromStorage, fromBrowser, masterdataDefault, useBrowser = true } = options;
 	if (locales.length === 0) {
 		return 'en';
 	}
@@ -71,12 +64,7 @@ export function resolveResumeLocale(options: ResolveResumeLocaleOptions): string
 	const fromEnglish = pick('en');
 	const browserPick = useBrowser ? pickBrowser(fromBrowser) : null;
 
-	return pick(fromStorage)
-		?? browserPick
-		?? pick(masterdataDefault)
-		?? pick(fromPath)
-		?? fromEnglish
-		?? locales[0];
+	return pick(fromStorage) ?? browserPick ?? pick(masterdataDefault) ?? pick(fromPath) ?? fromEnglish ?? locales[0];
 }
 
 const SCHEMA_LANGUAGE_BY_LOCALE: Record<string, string> = {

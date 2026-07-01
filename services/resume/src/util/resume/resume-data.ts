@@ -64,9 +64,9 @@ function readDefaultLocaleFromPayload(payload: unknown): string | null {
 	}
 	const record = payload as Record<string, unknown>;
 	const fromNested =
-		typeof record.default === 'object'
-		&& record.default !== null
-		&& typeof (record.default as { locale?: unknown }).locale === 'string'
+		typeof record.default === 'object' &&
+		record.default !== null &&
+		typeof (record.default as { locale?: unknown }).locale === 'string'
 			? (record.default as { locale: string }).locale
 			: null;
 	if (fromNested && fromNested.length > 0) {
@@ -109,9 +109,7 @@ async function fetchUiStringsWithFallback(locale: string): Promise<unknown> {
 		response = await fetch(fallback);
 	}
 	if (!response.ok) {
-		throw new Error(
-			`Failed to load UI strings from ${primary}${primary !== fallback ? ` or ${fallback}` : ''}`,
-		);
+		throw new Error(`Failed to load UI strings from ${primary}${primary !== fallback ? ` or ${fallback}` : ''}`);
 	}
 	return response.json();
 }
@@ -131,7 +129,7 @@ export async function loadResumeDataForLocale(locale: string): Promise<ResumeDat
 			throw new Error(`Failed to load resume data from ${resumeUrl}`);
 		}
 
-		const payload = await resumeResponse.json() as ResumeDataSource;
+		const payload = (await resumeResponse.json()) as ResumeDataSource;
 		assertResumeDataShape(payload);
 		const masterdata = mergeMasterdata(masterdataPayload);
 		const data = finalizeResumeData(payload, skillsCategoryMap, masterdata);

@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import {
-	generateResumeStructuredData,
-	generateWebPageStructuredData,
-} from '@/util/seo';
+import { generateResumeStructuredData, generateWebPageStructuredData } from '@/util/seo';
 import type { ResumeData } from '@/util/types';
 import { mockResumeUi } from './mock-resume-ui';
 
@@ -25,10 +22,7 @@ const baseResumeData: ResumeData = {
 	skills: [
 		{
 			section: 'Languages',
-			items: [
-				{ name: 'TypeScript' },
-				{ name: 'Node.js' },
-			],
+			items: [{ name: 'TypeScript' }, { name: 'Node.js' }],
 		},
 	],
 	sideProjects: [{ title: 'Portfolio', skills: ['React'], description: 'A website' }],

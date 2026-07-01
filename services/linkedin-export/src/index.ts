@@ -8,9 +8,9 @@
  */
 
 import { parseArgs } from 'node:util';
-import { loadResume, type Locale } from './resume.ts';
 import { buildDesired } from './model.ts';
 import { render, SECTIONS, type Section } from './render.ts';
+import { type Locale, loadResume } from './resume.ts';
 
 const HELP = `linkedin-export — print resume data as paste-ready LinkedIn blocks
 
@@ -25,13 +25,19 @@ Tip: pipe one section straight to the clipboard —
   bun run format --locale en --section about | pbcopy`;
 
 function parseLocale(value: string): Locale {
-	if (value !== 'en' && value !== 'fr') {throw new Error(`--locale must be en or fr (got "${value}")`);}
+	if (value !== 'en' && value !== 'fr') {
+		throw new Error(`--locale must be en or fr (got "${value}")`);
+	}
 	return value;
 }
 
 function parseSections(value: string): readonly Section[] {
-	if (value === 'all') {return SECTIONS;}
-	if ((SECTIONS as readonly string[]).includes(value)) {return [value as Section];}
+	if (value === 'all') {
+		return SECTIONS;
+	}
+	if ((SECTIONS as readonly string[]).includes(value)) {
+		return [value as Section];
+	}
 	throw new Error(`--section must be one of: all, ${SECTIONS.join(', ')} (got "${value}")`);
 }
 

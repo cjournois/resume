@@ -6,16 +6,21 @@ on:
         description: "Run the e2e gate before releasing (off by default)"
         type: boolean
         default: false
+      units:
+        description: "Components to release (comma-separated working_directory paths or tag prefixes). Empty = all."
+        type: string
+        default: ""
 
 jobs:
   release:
     name: Release
     runs-on: ci-runner
-    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/release.yml@2.11.1
+    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/release.yml@3.1.1
     with:
       release_username: cjournois
       # Pre-release e2e gate (`just e2e`); opt-in per run via the run_e2e input.
       run_e2e: ${{ inputs.run_e2e }}
+      units: ${{ inputs.units }}
       language: "bun"
       private_scopes: "@cjournois"
       registry: ${{ vars.REGISTRY }}

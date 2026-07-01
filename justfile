@@ -8,7 +8,7 @@ install:
     for d in services/*/; do if test -f "$d/package.json"; then (cd "$d" && bun install) || exit 1; fi; done
 
 ci:
-    for d in services/*/; do if test -f "$d/package.json"; then (cd "$d" && bun install --frozen-lockfile) || exit 1; fi; done
+    for d in services/*/; do if test -f "$d/package.json"; then (cd "$d" && rm -rf node_modules && bun install --frozen-lockfile) || exit 1; fi; done
 
 lint: (_forall "lint")
 

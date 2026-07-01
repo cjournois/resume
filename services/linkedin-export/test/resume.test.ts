@@ -1,7 +1,7 @@
-import { describe, it, expect } from 'bun:test';
-import { loadResume } from '../src/resume.ts';
+import { describe, expect, it } from 'bun:test';
 import { buildDesired } from '../src/model.ts';
 import { render, SECTIONS } from '../src/render.ts';
+import { loadResume } from '../src/resume.ts';
 
 describe('loadResume', () => {
 	it('should load and validate the en resume file', async () => {

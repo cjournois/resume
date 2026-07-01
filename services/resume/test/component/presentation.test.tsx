@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'bun:test';
-import { render } from '../testing-library';
 import { ForgejoIcon } from '@/component/icons/forgejo-icon';
 import { GitHubIcon } from '@/component/icons/github-icon';
 import { LinkedInIcon } from '@/component/icons/linkedin-icon';
@@ -8,6 +7,7 @@ import { Badge } from '@/component/ui/badge';
 import { Button } from '@/component/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/component/ui/card';
 import { Section } from '@/component/ui/section';
+import { render } from '../testing-library';
 
 describe('Card', () => {
 	it('should render compound card layout with merged class names', () => {

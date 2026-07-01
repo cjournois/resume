@@ -14,23 +14,20 @@ function educationEntryDomId(item: EducationItem): string {
 }
 
 interface EducationPeriodProps {
-  readonly start: EducationItem['start'];
-  readonly end: EducationItem['end'];
+	readonly start: EducationItem['start'];
+	readonly end: EducationItem['end'];
 }
 
 const EducationPeriod = ({ start, end }: EducationPeriodProps) => {
 	return (
-		<div
-			className="text-xs tabular-nums text-foreground/55"
-			title={`Period: ${start} to ${end}`}
-		>
+		<div className="text-xs tabular-nums text-foreground/55" title={`Period: ${start} to ${end}`}>
 			{start} - {end}
 		</div>
 	);
 };
 
 interface EducationItemProps {
-  readonly education: EducationItem;
+	readonly education: EducationItem;
 }
 
 const EducationItemCard = ({ education }: EducationItemProps) => {
@@ -41,16 +38,10 @@ const EducationItemCard = ({ education }: EducationItemProps) => {
 		<Card className="p-3 print:border-none print:bg-transparent print:p-0">
 			<CardHeader>
 				<div className="flex items-center justify-between gap-x-2 text-base">
-					<h3
-						className="font-semibold leading-none"
-						id={entryId}
-					>
+					<h3 className="font-semibold leading-none" id={entryId}>
 						{school}
 					</h3>
-					<EducationPeriod
-						end={end}
-						start={start}
-					/>
+					<EducationPeriod end={end} start={start} />
 				</div>
 			</CardHeader>
 			<CardContent
@@ -64,8 +55,8 @@ const EducationItemCard = ({ education }: EducationItemProps) => {
 };
 
 interface EducationListProps {
-  readonly education: readonly EducationItem[];
-  readonly sectionTitle: string;
+	readonly education: readonly EducationItem[];
+	readonly sectionTitle: string;
 }
 
 export const Education = ({ education, sectionTitle }: EducationListProps) => {
@@ -77,16 +68,9 @@ export const Education = ({ education, sectionTitle }: EducationListProps) => {
 			>
 				{sectionTitle}
 			</h2>
-			<div
-				aria-labelledby="education-section"
-				className="space-y-3"
-				role="feed"
-			>
+			<div aria-labelledby="education-section" className="space-y-3" role="feed">
 				{education.map((item) => (
-					<article
-						key={educationEntryDomId(item)}
-						className="print:break-inside-avoid"
-					>
+					<article key={educationEntryDomId(item)} className="print:break-inside-avoid">
 						<EducationItemCard education={item} />
 					</article>
 				))}

@@ -21,8 +21,8 @@ function isIconType(value: string): value is IconType {
 }
 
 interface LocationLinkProps {
-  readonly location: ResumeData['location'];
-  readonly locationLink: ResumeData['locationLink'];
+	readonly location: ResumeData['location'];
+	readonly locationLink: ResumeData['locationLink'];
 }
 
 const LocationLink = ({ location, locationLink }: LocationLinkProps) => (
@@ -34,19 +34,16 @@ const LocationLink = ({ location, locationLink }: LocationLinkProps) => (
 			rel="noopener noreferrer"
 			target="_blank"
 		>
-			<MapPinIcon
-				aria-hidden="true"
-				className="size-3"
-			/>
+			<MapPinIcon aria-hidden="true" className="size-3" />
 			{location}
 		</a>
 	</p>
 );
 
 interface SocialButtonProps {
-  readonly href: string;
-  readonly iconType: string;
-  readonly label: string;
+	readonly href: string;
+	readonly iconType: string;
+	readonly label: string;
 }
 
 function getImageFallbackPath(iconPath: string): string | null {
@@ -69,30 +66,14 @@ const SocialButton = ({ href, iconType, label }: SocialButtonProps) => {
 			size="icon"
 			variant="outline"
 		>
-			<a
-				aria-label={label}
-				href={href}
-				rel="noopener noreferrer"
-				target="_blank"
-			>
+			<a aria-label={label} href={href} rel="noopener noreferrer" target="_blank">
 				{isImageIcon ? (
 					<picture>
-						<source
-							srcSet={iconType}
-							type="image/svg+xml"
-						/>
-						<img
-							alt=""
-							aria-hidden="true"
-							className="size-4"
-							src={fallbackImagePath ?? iconType}
-						/>
+						<source srcSet={iconType} type="image/svg+xml" />
+						<img alt="" aria-hidden="true" className="size-4" src={fallbackImagePath ?? iconType} />
 					</picture>
 				) : (
-					<IconComponent
-						aria-hidden="true"
-						className="size-4"
-					/>
+					<IconComponent aria-hidden="true" className="size-4" />
 				)}
 			</a>
 		</Button>
@@ -110,58 +91,37 @@ interface ContactButtonsProps {
 	readonly personalWebsiteUrl?: string;
 }
 
-const ContactButtons = ({
-	contact,
-	contactLinksAria,
-	labels,
-	personalWebsiteUrl,
-}: ContactButtonsProps) => (
+const ContactButtons = ({ contact, contactLinksAria, labels, personalWebsiteUrl }: ContactButtonsProps) => (
 	<ul
 		aria-label={contactLinksAria}
 		className="flex list-none flex-wrap gap-2 pt-1 text-sm text-foreground/80 print:hidden"
 	>
 		{personalWebsiteUrl ? (
 			<li>
-				<SocialButton
-					href={personalWebsiteUrl}
-					iconType="globe"
-					label={labels.personalWebsite}
-				/>
+				<SocialButton href={personalWebsiteUrl} iconType="globe" label={labels.personalWebsite} />
 			</li>
 		) : null}
 		{contact.email ? (
 			<li>
-				<SocialButton
-					href={`mailto:${contact.email}`}
-					iconType="mail"
-					label={labels.email}
-				/>
+				<SocialButton href={`mailto:${contact.email}`} iconType="mail" label={labels.email} />
 			</li>
 		) : null}
 		{contact.tel ? (
 			<li>
-				<SocialButton
-					href={`tel:${contact.tel}`}
-					iconType="phone"
-					label={labels.phone}
-				/>
+				<SocialButton href={`tel:${contact.tel}`} iconType="phone" label={labels.phone} />
 			</li>
 		) : null}
 		{contact.social.map((social) => (
 			<li key={social.name}>
-				<SocialButton
-					href={social.url}
-					iconType={social.icon}
-					label={social.name}
-				/>
+				<SocialButton href={social.url} iconType={social.icon} label={social.name} />
 			</li>
 		))}
 	</ul>
 );
 
 interface PrintContactProps {
-  readonly contact: ResumeData['contact'];
-  readonly personalWebsiteUrl?: string;
+	readonly contact: ResumeData['contact'];
+	readonly personalWebsiteUrl?: string;
 }
 
 function getSafeHostname(url?: string): string | null {
@@ -180,10 +140,7 @@ const PrintContact = ({ contact, personalWebsiteUrl }: PrintContactProps) => (
 	<div className="hidden gap-x-2 text-sm text-foreground/80 print:flex print:text-[12px]">
 		{personalWebsiteUrl ? (
 			<>
-				<a
-					className="underline hover:text-foreground/70"
-					href={personalWebsiteUrl}
-				>
+				<a className="underline hover:text-foreground/70" href={personalWebsiteUrl}>
 					{getSafeHostname(personalWebsiteUrl)}
 				</a>
 				<span aria-hidden="true">/</span>
@@ -191,20 +148,14 @@ const PrintContact = ({ contact, personalWebsiteUrl }: PrintContactProps) => (
 		) : null}
 		{contact.email ? (
 			<>
-				<a
-					className="underline hover:text-foreground/70"
-					href={`mailto:${contact.email}`}
-				>
+				<a className="underline hover:text-foreground/70" href={`mailto:${contact.email}`}>
 					{contact.email}
 				</a>
 				<span aria-hidden="true">/</span>
 			</>
 		) : null}
 		{contact.tel ? (
-			<a
-				className="underline hover:text-foreground/70"
-				href={`tel:${contact.tel}`}
-			>
+			<a className="underline hover:text-foreground/70" href={`tel:${contact.tel}`}>
 				{contact.tel}
 			</a>
 		) : null}
@@ -216,29 +167,20 @@ export const Header = ({ resumeData }: { resumeData: ResumeData }) => {
 	return (
 		<header className="grid grid-cols-[1fr_auto] items-start gap-4 sm:gap-6">
 			<div className="space-y-3">
-				<h1
-					className="text-3xl font-semibold tracking-tight sm:text-[2rem] lg:text-[2.2rem]"
-					id="resume-name"
-				>
+				<h1 className="text-3xl font-semibold tracking-tight sm:text-[2rem] lg:text-[2.2rem]" id="resume-name">
 					{resumeData.name}
 				</h1>
 				<p className="max-w-[72ch] text-pretty text-base leading-relaxed text-foreground/82 print:text-[12px]">
 					{resumeData.about}
 				</p>
-				<LocationLink
-					location={resumeData.location}
-					locationLink={resumeData.locationLink}
-				/>
+				<LocationLink location={resumeData.location} locationLink={resumeData.locationLink} />
 				<ContactButtons
 					contact={resumeData.contact}
 					contactLinksAria={ui.aria.contactLinks}
 					labels={ui.header}
 					personalWebsiteUrl={resumeData.personalWebsiteUrl}
 				/>
-				<PrintContact
-					contact={resumeData.contact}
-					personalWebsiteUrl={resumeData.personalWebsiteUrl}
-				/>
+				<PrintContact contact={resumeData.contact} personalWebsiteUrl={resumeData.personalWebsiteUrl} />
 			</div>
 			<Avatar
 				alt={ui.header.avatarAlt.replaceAll('{name}', resumeData.name)}

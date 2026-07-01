@@ -1,11 +1,11 @@
-import configs from '@cjournois/eslint-config-ts/react';
+import config from '@cjournois/eslint-config-ts/react';
 import { defineConfig } from 'eslint/config';
 
 export default defineConfig(
 	{
 		ignores: ['dist', 'node_modules'],
 	},
-	configs.strict,
+	...config,
 	{
 		// Build-tool config files live outside the TS project graph; tell the type-aware
 		// parser to whitelist them rather than failing to resolve their tsconfig.

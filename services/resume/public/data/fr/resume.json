@@ -53,10 +53,7 @@
     {
       "company": "Assist Evolution",
       "url": "https://assist-evolution.com",
-      "badges": [
-        "CDI",
-        "Hybride"
-      ],
+      "badges": ["CDI", "Hybride"],
       "title": "Architecte Technique",
       "logo": "/assets/assist-evolution.svg",
       "start": "Jan 2023",
@@ -100,10 +97,7 @@
     {
       "company": "Assist Evolution",
       "url": "https://assist-evolution.com",
-      "badges": [
-        "Alternance",
-        "Hybride"
-      ],
+      "badges": ["Alternance", "Hybride"],
       "title": "Référent Technique",
       "logo": "/assets/assist-evolution.svg",
       "start": "Jan 2021",
@@ -135,10 +129,7 @@
     {
       "company": "Assist Evolution",
       "url": "https://assist-evolution.com",
-      "badges": [
-        "Alternance",
-        "Hybride"
-      ],
+      "badges": ["Alternance", "Hybride"],
       "title": "Consultant IT",
       "logo": "/assets/assist-evolution.svg",
       "start": "Juin 2020",
@@ -148,42 +139,24 @@
         "Rétro-ingénierie d'un moteur exécutant plus de 4 000 formules dont l'exécution était étroitement couplée au cycle de rendu du frontend.",
         "Extraction et reconstruction en moteur frontend dédié, triplant l'adoption parmi les ingénieurs en stabilisant l'exécution et en permettant une extension maintenable."
       ],
-      "skills": [
-        "TypeScript",
-        "Node.js",
-        "React",
-        "NoSQL",
-        "SQL"
-      ]
+      "skills": ["TypeScript", "Node.js", "React", "NoSQL", "SQL"]
     },
     {
       "company": "Assist Evolution",
       "url": "https://assist-evolution.com",
-      "badges": [
-        "Alternance",
-        "Hybride"
-      ],
+      "badges": ["Alternance", "Hybride"],
       "title": "Consultant IT Junior",
       "logo": "/assets/assist-evolution.svg",
       "start": "Oct 2019",
       "end": "Mai 2020",
       "description": "Développement de fonctionnalités et correction de bugs sur une application de gestion des moules au sein d'une suite métier pour la fabrication de bouteilles en verre.",
       "achievements": [],
-      "skills": [
-        "TypeScript",
-        "Node.js",
-        "OpenUI5",
-        "NoSQL",
-        "SQL"
-      ]
+      "skills": ["TypeScript", "Node.js", "OpenUI5", "NoSQL", "SQL"]
     },
     {
       "company": "Carrefour",
       "url": "https://www.carrefour.com/en",
-      "badges": [
-        "CDD",
-        "Sur site"
-      ],
+      "badges": ["CDD", "Sur site"],
       "title": "Employé Polyvalent",
       "logo": "/assets/carrefour.jpeg",
       "start": "Juin 2017",
@@ -195,65 +168,43 @@
     {
       "company": "Cegep de la Pocatière - CEC de Montmagny",
       "url": "https://www.cegeplapocatiere.qc.ca",
-      "badges": [
-        "Stage",
-        "Sur site"
-      ],
+      "badges": ["Stage", "Sur site"],
       "title": "Développeur Logiciel Junior",
       "logo": "/assets/cegep-de-la-pocatiere.jpeg",
       "start": "Mar 2019",
       "end": "Mai 2019",
       "description": "Développement d'un mur interactif en WPF avec module tactile et Microsoft Kinect V2, affichant des offres de stage et des récompenses étudiantes.",
       "achievements": [],
-      "skills": [
-        "Dotnet",
-        "JavaScript",
-        "SQL"
-      ]
+      "skills": ["Dotnet", "JavaScript", "SQL"]
     },
     {
       "company": "SQLI",
       "url": "https://www.sqli.com/int-en",
-      "badges": [
-        "Stage",
-        "Sur site"
-      ],
+      "badges": ["Stage", "Sur site"],
       "title": "Développeur Logiciel Junior",
       "logo": "/assets/sqli.jpeg",
       "start": "Jan 2018",
       "end": "Fév 2018",
       "description": "Développement d'un POC HoloLens affichant des données de capteurs IoT en temps réel depuis un Raspberry Pi (Windows IoT) transmises via Azure, avec intégration d'un robot NAO — combinant réalité mixte, IoT et robotique en un seul prototype.",
       "achievements": [],
-      "skills": [
-        "Dotnet",
-        "Python",
-        "SQL"
-      ]
+      "skills": ["Dotnet", "Python", "SQL"]
     },
     {
       "company": "XEFI Rouen Sud",
       "url": "https://www.xefi.fr/fr",
-      "badges": [
-        "Stage",
-        "Sur site"
-      ],
+      "badges": ["Stage", "Sur site"],
       "title": "Développeur Web Junior",
       "logo": "/assets/xefi.jpeg",
       "start": "Mai 2017",
       "end": "Juin 2017",
       "description": "Réparation de matériel informatique, développement JavaScript natif et création de sites WordPress.",
       "achievements": [],
-      "skills": [
-        "JavaScript"
-      ]
+      "skills": ["JavaScript"]
     },
     {
       "company": "Coveris Group",
       "url": "https://www.coveris.com",
-      "badges": [
-        "CDD",
-        "Sur site"
-      ],
+      "badges": ["CDD", "Sur site"],
       "title": "Opérateur de Ligne",
       "logo": "/assets/coveris.jpeg",
       "start": "Juin 2016",
@@ -287,10 +238,7 @@
   "sideProjects": [
     {
       "title": "Telos",
-      "badges": [
-        "Privé",
-        "Auto-hébergé"
-      ],
+      "badges": ["Privé", "Auto-hébergé"],
       "skills": [
         "TypeScript",
         "Bun",
@@ -310,10 +258,7 @@
     },
     {
       "title": "Farewell",
-      "badges": [
-        "Privé",
-        "Auto-hébergé"
-      ],
+      "badges": ["Privé", "Auto-hébergé"],
       "skills": [
         "TypeScript",
         "Bun",
@@ -335,20 +280,8 @@
     },
     {
       "title": "Recall",
-      "badges": [
-        "Privé",
-        "Auto-hébergé"
-      ],
-      "skills": [
-        "TypeScript",
-        "Bun",
-        "Hono",
-        "PostgreSQL",
-        "pgvector",
-        "MCP",
-        "Claude Code",
-        "k3s"
-      ],
+      "badges": ["Privé", "Auto-hébergé"],
+      "skills": ["TypeScript", "Bun", "Hono", "PostgreSQL", "pgvector", "MCP", "Claude Code", "k3s"],
       "description": "Mémoire à récupération hybride partagée entre agents et humains — un corpus d'observations unique pour Claude Code, Cursor et Farewell, avec provenance sur chaque enregistrement. Backend Hono REST + MCP HTTP sur Postgres/pgvector, et un plugin Claude Code pour la capture et l'injection en session.",
       "url": null,
       "start": "2026",
@@ -356,16 +289,8 @@
     },
     {
       "title": "Rolling Toys",
-      "badges": [
-        "Privé",
-        "Auto-hébergé"
-      ],
-      "skills": [
-        "React",
-        "Tailwind CSS",
-        "Node.js",
-        "SEO"
-      ],
+      "badges": ["Privé", "Auto-hébergé"],
+      "skills": ["React", "Tailwind CSS", "Node.js", "SEO"],
       "description": "Gestionnaire de rotation de jouets pour chat — planifie et suit les changements pour maintenir la stimulation. Priorité frontend avec un backend optionnel auto-hébergé sur le cluster Dramble.",
       "url": "https://rolling-toys.journois.com",
       "start": "2026",
@@ -373,10 +298,7 @@
     },
     {
       "title": "Dramble v2",
-      "badges": [
-        "Privé",
-        "Auto-hébergé"
-      ],
+      "badges": ["Privé", "Auto-hébergé"],
       "skills": [
         "k3s",
         "Raspberry Pi",
@@ -407,15 +329,8 @@
     },
     {
       "title": "Domotique",
-      "badges": [
-        "Privé",
-        "Auto-hébergé"
-      ],
-      "skills": [
-        "Home Assistant",
-        "Zigbee2MQTT",
-        "MQTT"
-      ],
+      "badges": ["Privé", "Auto-hébergé"],
+      "skills": ["Home Assistant", "Zigbee2MQTT", "MQTT"],
       "description": "Domotique entièrement locale sans dépendance au cloud. Conversion du garage et du portail radio-commandés en Zigbee. Automatisations bout en bout via Home Assistant.",
       "url": null,
       "start": "2024",
@@ -423,13 +338,8 @@
     },
     {
       "title": "Suivi Budgétaire",
-      "badges": [
-        "Privé"
-      ],
-      "skills": [
-        "Excel",
-        "Power Query"
-      ],
+      "badges": ["Privé"],
+      "skills": ["Excel", "Power Query"],
       "description": "Outil de gestion des finances personnelles — suivi des transactions, catégorisation et analyse multi-dimensionnelle via Power Query et tableaux croisés dynamiques.",
       "url": null,
       "start": "2024",
@@ -437,10 +347,7 @@
     },
     {
       "title": "Dramble v1",
-      "badges": [
-        "Privé",
-        "Auto-hébergé"
-      ],
+      "badges": ["Privé", "Auto-hébergé"],
       "skills": [
         "kubeadm",
         "Raspberry Pi",
@@ -459,15 +366,8 @@
     },
     {
       "title": "C. Journois",
-      "badges": [
-        "GNU AGPL-3.0",
-        "Auto-hébergé"
-      ],
-      "skills": [
-        "PHP",
-        "React",
-        "Tailwind CSS"
-      ],
+      "badges": ["GNU AGPL-3.0", "Auto-hébergé"],
+      "skills": ["PHP", "React", "Tailwind CSS"],
       "description": "Portfolio personnel — codé à la main en HTML/CSS/PHP, progressivement reconstruit en application React + Tailwind sur 8 ans.",
       "url": "https://cjournois.com/en",
       "start": "2017",

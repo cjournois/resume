@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-helm-0.2.2](https://git.journois.com/cjournois/resume/compare/resume-helm-0.2.1...resume-helm-0.2.2) — 2026-07-15
+
+**Refactors**
+* Update to last org structure ([ef8c710](https://git.journois.com/cjournois/resume/commit/ef8c710c309192ee554dea066e4143cf090dd103))
+
+## [resume-0.7.0](https://git.journois.com/cjournois/resume/compare/resume-0.6.0...resume-0.7.0) — 2026-07-15
+
+**Documentation**
+* Rewrite Telos & Farewell descriptions in plainer voice ([3561cb5](https://git.journois.com/cjournois/resume/commit/3561cb584348e6a0366cfac36a68929fa67e3302))
+
+**Features**
+* Remake description of telos and recall side project to match my tone ([da7ea80](https://git.journois.com/cjournois/resume/commit/da7ea8048b501a96305d2a385d8d1464b4218fa1))
+
+**Refactors**
+* Update to last org structure ([ef8c710](https://git.journois.com/cjournois/resume/commit/ef8c710c309192ee554dea066e4143cf090dd103))
+
 ## [resume-0.6.0](https://git.journois.com/cjournois/resume/compare/resume-0.5.0...resume-0.6.0) — 2026-06-29
 
 **Bug Fixes**

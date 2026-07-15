@@ -251,7 +251,7 @@
         "Orchestration multi-agents",
         "LLM-as-judge"
       ],
-      "description": "Plateforme auto-hébergée d'agents autonomes. Un objectif en texte libre lance un LLM Ollama qui s'auto-relance en boucle et agit via un seul outil bash, dans un sandbox Docker isolé par objectif ; tout arrêt déclenche un rappel. En mode mission, des agents workers tournent en parallèle sous un juge qui promeut dans une bibliothèque partagée les compétences validées par smoke test. Les agents font ainsi évoluer leurs propres compétences, tactiques et playbook. Sortie réseau sans secret : un proxy Rust à terminaison TLS attache les identifiants selon l'hôte de destination.",
+      "description": "Plateforme auto-hébergée d'agents autonomes. Un objectif en texte libre pilote un LLM Ollama qui s'auto-relance en boucle via un seul outil bash, dans un sandbox Docker isolé. En mode mission, des workers parallèles tournent sous un juge qui promeut dans une bibliothèque partagée les compétences validées par smoke test, un test à froid puis à chaud vérifiant si cette mémoire fait progresser le système. Sortie réseau sans secret via un proxy Rust à terminaison TLS.",
       "url": null,
       "start": "2026",
       "end": null
@@ -282,7 +282,7 @@
       "title": "Recall",
       "badges": ["Privé", "Auto-hébergé"],
       "skills": ["TypeScript", "Bun", "Hono", "PostgreSQL", "pgvector", "MCP", "Claude Code", "k3s"],
-      "description": "Mémoire à récupération hybride partagée entre agents et humains — un corpus d'observations unique pour Claude Code, Cursor et Farewell, avec provenance sur chaque enregistrement. Backend Hono REST + MCP HTTP sur Postgres/pgvector, et un plugin Claude Code pour la capture et l'injection en session.",
+      "description": "Mémoire à récupération hybride partagée entre agents et humains : un corpus d'observations unique pour Claude Code, Cursor et Farewell, provenance portée par chaque ligne. Backend Hono REST + MCP HTTP sur Postgres/pgvector, avec un plugin Claude Code pour la capture et l'injection en session.",
       "url": null,
       "start": "2026",
       "end": null

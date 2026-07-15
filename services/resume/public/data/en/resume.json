@@ -251,7 +251,7 @@
         "Multi-agent Orchestration",
         "LLM-as-judge"
       ],
-      "description": "Self-hosted autonomous-agent platform. A plain-text goal starts an Ollama LLM that loops on itself, acting through a single bash tool inside a per-goal isolated Docker sandbox; any halt triggers a recall. In mission mode, worker agents run in parallel under a judge that promotes smoke-tested skills into a shared library. The agents grow their own skills, tactics, and playbook. Secretless network egress: a custom Rust TLS-terminating proxy attaches credentials by destination host.",
+      "description": "Self-hosted autonomous-agent platform. A plain-text goal drives an Ollama LLM that loops on itself through a single bash tool in an isolated Docker sandbox. In mission mode, parallel workers run under a judge that promotes smoke-tested skills into a shared library, and a cold-vs-warm eval checks whether that memory improves the harness. Secretless egress via a custom Rust TLS proxy.",
       "url": null,
       "start": "2026",
       "end": null
@@ -282,7 +282,7 @@
       "title": "Recall",
       "badges": ["Private", "Self-hosted"],
       "skills": ["TypeScript", "Bun", "Hono", "PostgreSQL", "pgvector", "MCP", "Claude Code", "k3s"],
-      "description": "Shared hybrid-retrieval memory for agents and humans — one observation corpus across Claude Code, Cursor, and Farewell, with provenance on every record. Hono REST + HTTP MCP backend on Postgres/pgvector, plus a Claude Code plugin for capture and session injection.",
+      "description": "Shared hybrid-retrieval memory for agents and humans: one observation corpus across Claude Code, Cursor, and Farewell, provenance carried per row. Hono REST + HTTP MCP on Postgres/pgvector, with a Claude Code plugin for capture and session injection.",
       "url": null,
       "start": "2026",
       "end": null

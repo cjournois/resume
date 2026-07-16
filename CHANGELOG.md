@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.7.1](https://git.journois.com/cjournois/resume/compare/resume-0.7.0...resume-0.7.1) — 2026-07-16
+
+**Bug Fixes**
+* Hidden farewell as it's stall for now ([0c9acc7](https://git.journois.com/cjournois/resume/commit/0c9acc7d5bb239926b5e119b4b3c6118003deecf))
+
 ## [resume-helm-0.2.2](https://git.journois.com/cjournois/resume/compare/resume-helm-0.2.1...resume-helm-0.2.2) — 2026-07-15
 
 **Refactors**

@@ -20,6 +20,13 @@ test-coverage: (_forall "test-coverage")
 
 build: (_forall "build")
 
+# Build the production image and serve it on http://localhost:8080.
+up:
+    docker compose up -d --build
+
+down:
+    docker compose down
+
 # Print resume data as paste-ready LinkedIn blocks (e.g. --locale fr --section about).
 linkedin-export *args:
     cd services/linkedin-export && bun run format {{args}}

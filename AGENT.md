@@ -38,6 +38,7 @@ All commands use `just` from project root. The root justfile iterates `services/
 | `lint`, `lint-fix` | ESLint via per-service `bun run lint` |
 | `test`, `test-coverage` | `bun test` per service |
 | `build` | Typecheck + Vite build, per service |
+| `up`, `down` | `docker compose` the production nginx image on port 8080 |
 
 Dev server: `cd services/resume && bun start`. There is no root `start` / `dev` recipe.
 

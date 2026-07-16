@@ -33,7 +33,7 @@ packages/
 
 - **Development:** `cd services/resume && bun start` — Vite dev server (hot reload).
 - **Production build:** `just build` — TypeScript project references, then Vite build into `dist/`. With `VITE_SITE_URL` set, the Vite plugins also emit `sitemap.xml` and `robots.txt` in `dist/`, and copy `public/data`, `public/assets`, and optional `public/robots.txt` into `dist/`.
-- **Docker:** `docker compose up` — builds the image from `Containerfile` and serves on [http://localhost:8080](http://localhost:8080). Compose sets `VITE_SITE_URL` for the build stage so sitemap URLs match the published origin.
+- **Docker:** `just up` — builds the image from `Containerfile` and serves it detached on [http://localhost:8080](http://localhost:8080); `just down` stops it. Compose sets `VITE_SITE_URL` for the build stage so sitemap URLs match the published origin.
 
 ---
 
@@ -53,6 +53,8 @@ packages/
 - `just test-coverage` — Tests with coverage
 - `cd services/resume && bun start` — Vite dev server
 - `just build` — Typecheck and production build
+- `just up` — Build and serve the production image on [http://localhost:8080](http://localhost:8080)
+- `just down` — Stop it
 
 Optional: create a `.env` or `.env.production` with `VITE_SITE_URL=https://your.domain` so local production builds generate SEO files.
 

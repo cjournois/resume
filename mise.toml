@@ -1,6 +1,6 @@
 [tools]
 bun = "1.3.14"
-just = "1.54.0"
+just = "1.57.0"
 # E2E release gate (`just e2e`): ephemeral kind cluster + kubectl. helm, node and
 # docker come from the ci-runner image; bun drives the Playwright harness.
 kind = "0.32.0"

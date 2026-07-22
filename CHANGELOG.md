@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.7.2](https://git.journois.com/cjournois/resume/compare/resume-0.7.1...resume-0.7.2) — 2026-07-22
+
+**Bug Fixes**
+* Update dependency @biomejs/biome to v2.5.3 ([0d98393](https://git.journois.com/cjournois/resume/commit/0d98393219ec316691bd24ab505225a3f6ef5503))
+* Update dependency @eslint/js to v9.39.5 ([04a2440](https://git.journois.com/cjournois/resume/commit/04a24405e93690bd9236477e2e890db1f3338637))
+* Set pro as email for applications ([a328cec](https://git.journois.com/cjournois/resume/commit/a328cecc459998b397b1c75268edba53f49e298e))
+
 ## [resume-0.7.1](https://git.journois.com/cjournois/resume/compare/resume-0.7.0...resume-0.7.1) — 2026-07-16
 
 **Bug Fixes**

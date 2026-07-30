@@ -1,0 +1,13 @@
+{
+	"$schema": "./node_modules/@cjournois/e2e-kind/schema.json",
+	"cluster": "resume-e2e",
+	"namespace": "resume",
+	"release": "resume",
+	"chart": "packages/resume-helm/resume",
+	"setRepository": true,
+	"images": [{ "name": "resume", "containerfile": "services/resume/Containerfile", "context": "services/resume" }],
+	"rollouts": [{ "deploy": "resume" }],
+	"forward": [{ "svc": "resume-tcp", "local": 8080, "remote": 80 }],
+	"health": { "path": "/-/healthcheck", "port": 8080 },
+	"diagnostics": { "deploy": "resume" }
+}

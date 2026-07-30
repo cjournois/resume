@@ -1,13 +1,16 @@
 name: "ci: resume-helm"
+# This unit also hosts the full-stack e2e job (`just e2e-full`), so `paths` covers the service and
+# the harness too. No `pull_request` trigger on purpose: the site is static, so a full cluster run
+# only ever proves "the image builds and the chart deploys" — worth a ~10 min run on main, not on
+# every PR. The PR signal for this repo is ci-resume.yml.
 on:
   push:
     branches: [main]
     tags: ["resume-helm-*"]
     paths:
       - "packages/resume-helm/**"
-  pull_request:
-    paths:
-      - "packages/resume-helm/**"
+      - "services/resume/**"
+      - "e2e/**"
   workflow_dispatch:
 
 jobs:
@@ -22,6 +25,10 @@ jobs:
       registry_username: cjournois
       package_owner: "cjournois"
       skip_coverage: true
+      # For the e2e job's private-registry auth; harmless on the helm profile, which validates
+      # neither input.
+      language: "bun"
+      private_scopes: "@cjournois"
     secrets:
       registry_token: ${{ secrets.PERSONAL_FORGEJO_TOKEN }}
       release_token: ${{ secrets.PERSONAL_FORGEJO_TOKEN }}

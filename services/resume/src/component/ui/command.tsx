@@ -14,16 +14,18 @@ const groupHeadingClass =
 interface CommandDialogProps {
 	readonly open?: boolean;
 	readonly onOpenChange?: (open: boolean) => void;
+	/** The dialog's accessible name. `cmdk`'s own `label` names the listbox, not the dialog. */
+	readonly label: string;
 	readonly children?: React.ReactNode;
 }
 
-const CommandDialog = ({ children, ...props }: CommandDialogProps) => (
+const CommandDialog = ({ children, label, ...props }: CommandDialogProps) => (
 	<Dialog {...props}>
-		<DialogContent hideClose className="overflow-hidden border-0 bg-transparent p-0 shadow-none">
+		<DialogContent hideClose aria-label={label} className="overflow-hidden border-0 bg-transparent p-0 shadow-none">
 			<CommandPrimitive
 				loop
 				className={cn(commandPanelClass, groupHeadingClass, '[&_[cmdk-item]]:px-4 [&_[cmdk-item]]:py-2.5')}
-				label="Command menu"
+				label={label}
 			>
 				{children}
 			</CommandPrimitive>

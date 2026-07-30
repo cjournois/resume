@@ -1,6 +1,5 @@
+import { Badge, Card } from '@cjournois/ui-components';
 import { ExternalLink } from 'lucide-react';
-import { Badge } from '@/component/ui/badge';
-import { Card, CardContent, CardHeader } from '@/component/ui/card';
 import { Section } from '@/component/ui/section';
 import type { ResumeData, ResumeUiWorkStrings } from '@/util/types';
 import { cn } from '@/util/utils';
@@ -23,10 +22,7 @@ const BadgeList = ({ ariaLabel, className, badges }: BadgeListProps) => {
 		<ul aria-label={ariaLabel} className={cn('inline-flex list-none gap-x-1 p-0', className)}>
 			{badges.map((badge) => (
 				<li key={badge}>
-					<Badge
-						className="align-middle text-[11px] print:px-1 print:py-0.5 print:text-[8px] print:leading-tight"
-						variant="secondary"
-					>
+					<Badge className="align-middle text-[11px] print:px-1 print:py-0.5 print:text-[8px] print:leading-tight">
 						{badge}
 					</Badge>
 				</li>
@@ -77,8 +73,8 @@ const WorkExperienceCard = ({ ariaTechnologies, showDetails = false, uiWork, wor
 	const logoFallback = logo?.endsWith('.svg') ? logo.replace(/\.svg$/i, '.png') : logo;
 
 	return (
-		<Card className="p-3 print:border-none print:bg-transparent print:p-0 print:py-0">
-			<CardHeader className="print:space-y-1">
+		<Card className="print:border-none print:bg-transparent print:p-0 print:py-0" padding="sm">
+			<div className="flex flex-col space-y-1 print:space-y-1">
 				<div className="flex items-center justify-between gap-x-2 text-[15px]">
 					<h3 className="inline-flex items-center justify-center gap-x-1.5 font-semibold leading-none print:text-sm">
 						{logo ? (
@@ -93,8 +89,8 @@ const WorkExperienceCard = ({ ariaTechnologies, showDetails = false, uiWork, wor
 					<WorkPeriod end={end} start={start} />
 				</div>
 				<h4 className="text-sm font-medium leading-none text-foreground/75 print:text-[12px]">{title}</h4>
-			</CardHeader>
-			<CardContent>
+			</div>
+			<div>
 				<div className="mt-2 text-pretty text-sm leading-relaxed text-foreground/80 print:mt-1 print:text-[10px]">
 					<p>{summary}</p>
 					{achievements.length > 0 ? (
@@ -112,14 +108,12 @@ const WorkExperienceCard = ({ ariaTechnologies, showDetails = false, uiWork, wor
 					<ul aria-label={ariaTechnologies} className="mt-3 flex list-none flex-wrap gap-1 p-0">
 						{skills.map((name) => (
 							<li key={`${company}-${title}-skill-${name}`}>
-								<Badge className="text-[10px] print:text-[9px]" variant="outline">
-									{name}
-								</Badge>
+								<Badge className="text-[10px] print:text-[9px]">{name}</Badge>
 							</li>
 						))}
 					</ul>
 				) : null}
-			</CardContent>
+			</div>
 		</Card>
 	);
 };

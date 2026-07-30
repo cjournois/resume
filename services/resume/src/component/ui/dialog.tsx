@@ -42,6 +42,26 @@ interface DialogContentProps extends React.HTMLAttributes<HTMLDivElement> {
 const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
 	({ className, children, hideClose = false, ...props }, ref) => {
 		const context = React.useContext(DialogContext);
+		const setOpen = context?.setOpen;
+		const isOpen = context?.open ?? false;
+
+		// Escape, because this dialog is hand-rolled rather than a library one and nothing else
+		// provides it. Bound to the document: focus starts inside but can be moved out.
+		React.useEffect(() => {
+			if (!isOpen || !setOpen) {
+				return undefined;
+			}
+			const onKey = (e: KeyboardEvent) => {
+				if (e.key === 'Escape') {
+					setOpen(false);
+				}
+			};
+			document.addEventListener('keydown', onKey);
+			return () => {
+				document.removeEventListener('keydown', onKey);
+			};
+		}, [isOpen, setOpen]);
+
 		if (!context?.open) {
 			return null;
 		}
@@ -61,6 +81,7 @@ const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
 						'fixed left-1/2 top-1/2 z-50 grid w-[min(32rem,calc(100vw-2rem))] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 border bg-background p-6 shadow-lg sm:rounded-lg',
 						className,
 					)}
+					aria-modal="true"
 					role="dialog"
 					{...props}
 				>

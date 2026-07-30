@@ -1,4 +1,11 @@
-@tailwind base;
+/* WARN: preflight must stay layered and utilities unlayered. Unlayered rules beat layered ones at any
+   specificity, so an unlayered preflight silently strips every @cjournois/ui-components style. */
+@layer tw-preflight, cj.reset, cj.base, cj.components, cj.overrides;
+
+@layer tw-preflight {
+	@tailwind base;
+}
+
 @tailwind components;
 @tailwind utilities;
 

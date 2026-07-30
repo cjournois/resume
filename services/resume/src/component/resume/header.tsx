@@ -1,10 +1,10 @@
+import { Button } from '@cjournois/ui-components';
 import { GlobeIcon, MailIcon, MapPinIcon, PhoneIcon } from 'lucide-react';
 import type React from 'react';
 import { Avatar } from '@/component/avatar';
 import { ForgejoIcon } from '@/component/icons/forgejo-icon';
 import { GitHubIcon } from '@/component/icons/github-icon';
 import { LinkedInIcon } from '@/component/icons/linkedin-icon';
-import { Button } from '@/component/ui/button';
 import type { IconType, ResumeData } from '@/util/types';
 
 const ICON_MAP: Record<IconType, React.ComponentType<React.SVGProps<SVGSVGElement>>> = {
@@ -61,21 +61,22 @@ const SocialButton = ({ href, iconType, label }: SocialButtonProps) => {
 
 	return (
 		<Button
-			asChild
-			className="h-8 w-8 border-border bg-background text-foreground/70 shadow-sm transition-all hover:-translate-y-0.5 hover:text-foreground"
-			size="icon"
-			variant="outline"
+			aria-label={label}
+			className="h-8 w-8 p-0"
+			href={href}
+			rel="noopener noreferrer"
+			size="sm"
+			target="_blank"
+			variant="secondary"
 		>
-			<a aria-label={label} href={href} rel="noopener noreferrer" target="_blank">
-				{isImageIcon ? (
-					<picture>
-						<source srcSet={iconType} type="image/svg+xml" />
-						<img alt="" aria-hidden="true" className="size-4" src={fallbackImagePath ?? iconType} />
-					</picture>
-				) : (
-					<IconComponent aria-hidden="true" className="size-4" />
-				)}
-			</a>
+			{isImageIcon ? (
+				<picture>
+					<source srcSet={iconType} type="image/svg+xml" />
+					<img alt="" aria-hidden="true" className="size-4" src={fallbackImagePath ?? iconType} />
+				</picture>
+			) : (
+				<IconComponent aria-hidden="true" className="size-4" />
+			)}
 		</Button>
 	);
 };

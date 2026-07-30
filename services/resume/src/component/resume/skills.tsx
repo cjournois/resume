@@ -1,4 +1,4 @@
-import { Badge } from '@/component/ui/badge';
+import { Badge } from '@cjournois/ui-components';
 import { Section } from '@/component/ui/section';
 import type { ResumeData } from '@/util/types';
 import { cn } from '@/util/utils';
@@ -23,7 +23,7 @@ const SkillsGrid = ({ ariaSkillsBySection, skills, className, showDetails = fals
 				<ul className="flex list-none flex-wrap gap-1.5 p-0">
 					{skillSection.items.map((skillItem) => (
 						<li key={`${skillSection.section}-${skillItem.name}`}>
-							<Badge aria-label={skillItem.name} className="text-[10px] print:text-[9px]" variant="outline">
+							<Badge aria-label={skillItem.name} className="text-[10px] print:text-[9px]">
 								{showDetails && typeof skillItem.stats?.score === 'number'
 									? `${skillItem.name} (${String(skillItem.stats.score)})`
 									: skillItem.name}

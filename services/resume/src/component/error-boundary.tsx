@@ -1,3 +1,5 @@
+import { Button } from '@cjournois/ui-components';
+
 import { Component, type ReactNode } from 'react';
 
 interface Props {
@@ -32,15 +34,13 @@ export class ErrorBoundary extends Component<Props, State> {
 								We apologize for the inconvenience. Please try refreshing the page.
 							</p>
 
-							<button
-								className="rounded-md bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90"
-								type="button"
+							<Button
 								onClick={() => {
 									this.setState({ hasError: false });
 								}}
 							>
 								Try again
-							</button>
+							</Button>
 						</div>
 					</div>
 				)

@@ -1,6 +1,6 @@
+import { IconButton } from '@cjournois/ui-components';
 import { CommandIcon } from 'lucide-react';
 import * as React from 'react';
-import { Button } from '@/component/ui/button';
 import {
 	CommandDialog,
 	CommandEmpty,
@@ -82,6 +82,10 @@ export const CommandMenu = ({
 		const apply = () => {
 			const nextResolvedTheme = themeMode === 'system' ? (media.matches ? 'dark' : 'light') : themeMode;
 			document.documentElement.classList.toggle('dark', nextResolvedTheme === 'dark');
+			// The library reads `data-cj-theme`, not the `dark` class. Both must move together, or its
+			// surfaces stay light while the app's text goes dark — and its `prefers-color-scheme`
+			// fallback ignores `color-scheme`, so the attribute is the only signal that always wins.
+			document.documentElement.dataset.cjTheme = nextResolvedTheme;
 		};
 		apply();
 		media.addEventListener('change', apply);
@@ -122,19 +126,17 @@ export const CommandMenu = ({
 				{commandStrings.kbdToOpen}
 			</p>
 
-			<Button
-				aria-label={commandStrings.openMenuAria}
-				className="fixed bottom-4 right-4 flex rounded-full shadow-2xl xl:hidden print:hidden"
-				size="icon"
-				variant="outline"
+			<IconButton
+				className="fixed bottom-4 right-4 rounded-full shadow-2xl xl:hidden print:hidden"
+				icon={<CommandIcon className="my-6 size-6" />}
+				label={commandStrings.openMenuAria}
+				variant="secondary"
 				onClick={() => {
 					setOpen((previous) => !previous);
 				}}
-			>
-				<CommandIcon className="my-6 size-6" />
-			</Button>
+			/>
 
-			<CommandDialog open={open} onOpenChange={setOpen}>
+			<CommandDialog label={commandStrings.openMenuAria} open={open} onOpenChange={setOpen}>
 				<div className="flex items-center gap-2 px-3 pb-1 pt-3 sm:px-4 sm:pt-4">
 					<CommandInput ref={searchInputRef} placeholder={commandStrings.searchPlaceholder} />
 					<DialogCloseButton ariaLabel={closeDialogAria} />

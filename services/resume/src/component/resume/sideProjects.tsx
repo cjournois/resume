@@ -1,6 +1,5 @@
+import { Badge, Card } from '@cjournois/ui-components';
 import { ExternalLink } from 'lucide-react';
-import { Badge } from '@/component/ui/badge';
-import { Card, CardDescription, CardHeader, CardTitle } from '@/component/ui/card';
 import { Section } from '@/component/ui/section';
 import type { ResumeData, ResumeUiStrings } from '@/util/types';
 import { cn } from '@/util/utils';
@@ -50,10 +49,7 @@ const ProjectBadgeList = ({ ariaProjectTags, badges, className }: ProjectBadgeLi
 		<ul aria-label={ariaProjectTags} className={cn('inline-flex list-none flex-wrap gap-x-1 gap-y-1 p-0', className)}>
 			{badges.map((badge) => (
 				<li key={badge}>
-					<Badge
-						className="align-middle text-[11px] print:px-1 print:py-0.5 print:text-[8px] print:leading-tight"
-						variant="secondary"
-					>
+					<Badge className="align-middle text-[11px] print:px-1 print:py-0.5 print:text-[8px] print:leading-tight">
 						{badge}
 					</Badge>
 				</li>
@@ -85,34 +81,32 @@ const ProjectCard = ({
 	title,
 	url,
 }: ProjectCardProps) => (
-	<Card className="flex h-full flex-col p-3">
-		<CardHeader>
+	<Card className="flex h-full flex-col" padding="sm">
+		<div className="flex flex-col space-y-1">
 			<div className="space-y-1">
 				<div className="flex flex-col gap-1.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-2 sm:gap-y-1">
-					<CardTitle className="shrink-0 text-base font-semibold">
+					<h3 className="shrink-0 text-base font-semibold">
 						<ProjectLink linkOpensNewTab={linkOpensNewTab} title={title} url={url} />
-					</CardTitle>
+					</h3>
 					<ProjectBadgeList ariaProjectTags={ariaProjectTags} badges={badges} />
 				</div>
-				<CardDescription
+				<p
 					aria-label={ariaProjectDescription}
 					className="text-pretty text-sm leading-relaxed text-foreground/80 print:text-[10px]"
 				>
 					{description}
-				</CardDescription>
+				</p>
 				{showDetails && skillNames.length > 0 ? (
 					<ul aria-label={ariaProjectTags} className="mt-2 flex list-none flex-wrap gap-1 p-0">
 						{skillNames.map((name) => (
 							<li key={`${title}-skill-${name}`}>
-								<Badge className="align-middle text-[10px] print:text-[9px]" variant="outline">
-									{name}
-								</Badge>
+								<Badge className="align-middle text-[10px] print:text-[9px]">{name}</Badge>
 							</li>
 						))}
 					</ul>
 				) : null}
 			</div>
-		</CardHeader>
+		</div>
 	</Card>
 );
 

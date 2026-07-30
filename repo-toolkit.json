@@ -1,5 +1,5 @@
 {
-	"$schema": "https://git.journois.com/cjournois/lib-repo-toolkit-ts/raw/branch/main/schema.json",
+	"$schema": "https://git.journois.com/cjournois/library/raw/branch/main/packages/repo-toolkit/schema.json",
 	"extends": ["local>devops/config//repo-toolkit/organization"],
 	"repos": [
 		{
@@ -8,7 +8,7 @@
 			"overrides": {
 				"meta": {
 					"description": "Multilingual static site for my CV and portfolio.",
-					"topics": ["cv", "portfolio", "personal-site", "i18n"]
+					"topics": ["cv", "portfolio", "for-the-public", "application"]
 				}
 			}
 		}

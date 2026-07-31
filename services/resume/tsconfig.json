@@ -24,6 +24,15 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src", "test", "vite.config.js", "vite.plugins.js", "public/data/images", "public/index.js"],
+  "include": [
+    "src",
+    "test",
+    "e2e",
+    "vite.config.js",
+    "vite.plugins.js",
+    "playwright.config.ts",
+    "public/data/images",
+    "public/index.js"
+  ],
   "exclude": []
 }

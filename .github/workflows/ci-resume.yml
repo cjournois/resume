@@ -13,10 +13,11 @@ jobs:
   pipeline:
     name: CI Pipeline
     runs-on: ci-runner
-    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/unit.yml@3.1.1
+    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/unit.yml@4.1.0
     with:
       language: "bun"
       working_directory: "services/resume"
+      min_coverage: 95
       tag_prefix: "resume"
       registry: ${{ vars.REGISTRY }}
       registry_username: cjournois

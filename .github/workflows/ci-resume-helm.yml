@@ -1,8 +1,5 @@
 name: "ci: resume-helm"
-# This unit also hosts the full-stack e2e job (`just e2e-full`), so `paths` covers the service and
-# the harness too. No `pull_request` trigger on purpose: the site is static, so a full cluster run
-# only ever proves "the image builds and the chart deploys" — worth a ~10 min run on main, not on
-# every PR. The PR signal for this repo is ci-resume.yml.
+# No `pull_request` trigger on purpose: the site is static, so ci-resume.yml is the PR signal.
 on:
   push:
     branches: [main]
@@ -17,16 +14,15 @@ jobs:
   pipeline:
     name: CI Pipeline
     runs-on: ci-runner
-    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/unit.yml@3.1.1
+    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/unit.yml@4.1.0
     with:
       working_directory: "packages/resume-helm"
       tag_prefix: "resume-helm"
       registry: ${{ vars.REGISTRY }}
       registry_username: cjournois
       package_owner: "cjournois"
-      skip_coverage: true
-      # For the e2e job's private-registry auth; harmless on the helm profile, which validates
-      # neither input.
+      skip_test: true
+      # For the e2e job's private-registry auth; the helm profile validates neither input.
       language: "bun"
       private_scopes: "@cjournois"
     secrets:

@@ -52,6 +52,10 @@ export default defineConfig(
 				'error',
 				{ devDependencies: ['**/*.test.ts', '**/*.test.tsx', 'test/**/*.ts', 'test/**/*.tsx'] },
 			],
+			// Tests hand deliberately-malformed values to validators and swap prototype methods on
+			// window; the assertions and the unbound reference are the subject under test, not slips.
+			'@typescript-eslint/no-unnecessary-type-assertion': 'off',
+			'@typescript-eslint/unbound-method': 'off',
 		},
 	},
 );

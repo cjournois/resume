@@ -7,11 +7,7 @@ export default defineConfig(
 	},
 	...config,
 	{
-		// The shared React config re-enables the type-aware project service for every file,
-		// undoing its own disableTypeChecked block; these build-tool configs live outside the
-		// TS project graph, so opt them back out. Whitelisting them via allowDefaultProject
-		// instead is not reliable here: with that setup the same tree lints clean on some runs
-		// and reports all six files as unresolvable on others.
+		// The shared React preset forces type-aware parsing on every file; these are outside the TS program.
 		files: ['*.js', 'public/*.js'],
 		languageOptions: {
 			parserOptions: { projectService: false, project: false, program: null },
@@ -44,8 +40,7 @@ export default defineConfig(
 				'error',
 				{ devDependencies: ['**/*.test.ts', '**/*.test.tsx', 'test/**/*.ts', 'test/**/*.tsx'] },
 			],
-			// Tests hand deliberately-malformed values to validators and swap prototype methods on
-			// window; the assertions and the unbound reference are the subject under test, not slips.
+			// Tests feed malformed values to validators and swap window prototype methods on purpose.
 			'@typescript-eslint/no-unnecessary-type-assertion': 'off',
 			'@typescript-eslint/unbound-method': 'off',
 		},

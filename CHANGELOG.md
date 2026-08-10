@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.7.3](https://git.journois.com/cjournois/resume/compare/resume-0.7.2...resume-0.7.3) — 2026-08-10
+
+**Bug Fixes**
+* Update dependency @biomejs/biome to v2.5.4 ([12a2244](https://git.journois.com/cjournois/resume/commit/12a22444ed5ef4b2a797bd64e87356156de4bc3c))
+* Update dependency @biomejs/biome to v2.5.5 ([c8227d8](https://git.journois.com/cjournois/resume/commit/c8227d8c532d74974cd2e8965423c2a9bac91f21))
+* Clear bun audit in resume services ([7a921fe](https://git.journois.com/cjournois/resume/commit/7a921fe59001fe8ec6d7aae04b429d5fbc9417c7))
+* Update dependency @biomejs/biome to v2.5.6 ([edfe26c](https://git.journois.com/cjournois/resume/commit/edfe26cfaed995b7842ecf4e0f6df874dae6a53c))
+* Stop the shared React config forcing type-aware parsing on build-tool configs ([952a9ac](https://git.journois.com/cjournois/resume/commit/952a9ac6c0d738d8966e1734af65fd9272ed486f))
+
+**Documentation**
+* Record that the allowDefaultProject workaround was flaky, not broken ([741d7c4](https://git.journois.com/cjournois/resume/commit/741d7c43fb5bd84e1ec7ab1b1298fc4d4e485c85))
+
+**Refactors**
+* Adopt @cjournois/ui-components ([4acce30](https://git.journois.com/cjournois/resume/commit/4acce304825a72cde2eadff0a0d897ee3e9246bf))
+
 ## [resume-0.7.2](https://git.journois.com/cjournois/resume/compare/resume-0.7.1...resume-0.7.2) — 2026-07-22
 
 **Bug Fixes**

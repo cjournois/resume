@@ -9,7 +9,9 @@ export default defineConfig(
 	{
 		// The shared React config re-enables the type-aware project service for every file,
 		// undoing its own disableTypeChecked block; these build-tool configs live outside the
-		// TS project graph, so opt them back out.
+		// TS project graph, so opt them back out. Whitelisting them via allowDefaultProject
+		// instead is not reliable here: with that setup the same tree lints clean on some runs
+		// and reports all six files as unresolvable on others.
 		files: ['*.js', 'public/*.js'],
 		languageOptions: {
 			parserOptions: { projectService: false, project: false, program: null },

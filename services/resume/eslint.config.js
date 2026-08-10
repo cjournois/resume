@@ -7,22 +7,12 @@ export default defineConfig(
 	},
 	...config,
 	{
-		// Build-tool config files live outside the TS project graph; tell the type-aware
-		// parser to whitelist them rather than failing to resolve their tsconfig.
+		// The shared React config re-enables the type-aware project service for every file,
+		// undoing its own disableTypeChecked block; these build-tool configs live outside the
+		// TS project graph, so opt them back out.
 		files: ['*.js', 'public/*.js'],
 		languageOptions: {
-			parserOptions: {
-				projectService: {
-					allowDefaultProject: [
-						'eslint.config.js',
-						'postcss.config.js',
-						'tailwind.config.js',
-						'vite.config.js',
-						'vite.plugins.js',
-						'public/index.js',
-					],
-				},
-			},
+			parserOptions: { projectService: false, project: false, program: null },
 		},
 	},
 	{

@@ -1,0 +1,36 @@
+# The weekly quality tier: dependency advisories at `high`, and mutation testing over the week's
+# commits. Neither gates a publish or a release -- both report.
+#
+# `window_days` must track the cron interval: widen one without the other and a week of changes goes
+# unmutated. The forge has two runner slots in total, so this repo's slot is deliberately not a round
+# hour -- simultaneous crons queue rather than parallelise.
+
+name: "quality"
+on:
+  schedule:
+    - cron: "20 0 * * 1"
+  workflow_dispatch:
+    inputs:
+      units:
+        description: "Components to check (comma-separated working_directory paths or tag prefixes). Empty = all."
+        type: string
+        default: ""
+      scope:
+        description: "window (the last window_days of commits) or full (everything -- expect large units to time out)"
+        type: string
+        default: "window"
+
+jobs:
+  quality:
+    name: Quality
+    runs-on: ci-runner
+    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/quality.yml@4.3.0
+    with:
+      units: ${{ inputs.units }}
+      scope: ${{ inputs.scope || 'window' }}
+      window_days: 7
+      registry: ${{ vars.REGISTRY }}
+      registry_username: cjournois
+      private_scopes: "@cjournois"
+    secrets:
+      registry_token: ${{ secrets.BOT_REGISTRY_TOKEN }}

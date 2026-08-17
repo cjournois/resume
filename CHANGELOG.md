@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.7.4](https://git.journois.com/cjournois/resume/compare/resume-0.7.3...resume-0.7.4) — 2026-08-17
+
+**Bug Fixes**
+* Update dependency @biomejs/biome to v2.5.7 ([73c2fa6](https://git.journois.com/cjournois/resume/commit/73c2fa62f07005fed7ffb49e24012734222ce4a5))
+* Update dependency @playwright/test to v1.62.1 ([6eb97fd](https://git.journois.com/cjournois/resume/commit/6eb97fdb9bc8ee8fa10ecbd97413a99b45dad2c2))
+
 ## [resume-0.7.3](https://git.journois.com/cjournois/resume/compare/resume-0.7.2...resume-0.7.3) — 2026-08-10
 
 **Bug Fixes**

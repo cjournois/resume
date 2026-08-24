@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.7.5](https://git.journois.com/cjournois/resume/compare/resume-0.7.4...resume-0.7.5) — 2026-08-24
+
+**Bug Fixes**
+* Update dependency @biomejs/biome to v2.5.8 ([46dede6](https://git.journois.com/cjournois/resume/commit/46dede6f45ece8f0195a1f4775265cc6756e1174))
+
 ## [resume-0.7.4](https://git.journois.com/cjournois/resume/compare/resume-0.7.3...resume-0.7.4) — 2026-08-17
 
 **Bug Fixes**

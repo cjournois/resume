@@ -86,10 +86,11 @@ describe('Header', () => {
 		expect(container.querySelector(`a[href="${href}"]`)).not.toBeNull();
 	});
 
-	it('should render avatar with image', () => {
+	// The library Avatar mounts its `<img>` only once the browser reports the image loaded, and jsdom
+	// never loads one — so the initials are what the header shows here.
+	it('should render avatar initials while the image is unloaded', () => {
 		const { container } = render(<Header resumeData={baseResumeData} />);
-		const img = container.querySelector('img');
-		expect(img?.getAttribute('src')).toBe('https://example.com/avatar.jpg');
+		expect(container.querySelector('.cj-avatar__fallback')?.textContent).toBe('JD');
 	});
 
 	it('should render print contact section with hostname', () => {

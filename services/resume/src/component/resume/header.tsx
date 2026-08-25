@@ -1,7 +1,6 @@
-import { Button } from '@cjournois/ui-components';
+import { Avatar, Button } from '@cjournois/ui-components';
 import { GlobeIcon, MailIcon, MapPinIcon, PhoneIcon } from 'lucide-react';
 import type React from 'react';
-import { Avatar } from '@/component/avatar';
 import { ForgejoIcon } from '@/component/icons/forgejo-icon';
 import { GitHubIcon } from '@/component/icons/github-icon';
 import { LinkedInIcon } from '@/component/icons/linkedin-icon';
@@ -184,9 +183,8 @@ export const Header = ({ resumeData }: { resumeData: ResumeData }) => {
 				<PrintContact contact={resumeData.contact} personalWebsiteUrl={resumeData.personalWebsiteUrl} />
 			</div>
 			<Avatar
-				alt={ui.header.avatarAlt.replaceAll('{name}', resumeData.name)}
 				className="size-20 justify-self-end rounded-lg border border-border shadow-sm sm:size-28"
-				fallback={resumeData.initials}
+				name={resumeData.name}
 				src={resumeData.avatarUrl}
 			/>
 		</header>

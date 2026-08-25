@@ -1,5 +1,4 @@
 import { afterAll, beforeAll, describe, expect, it, spyOn } from 'bun:test';
-import { Avatar } from '@/component/avatar';
 import { ErrorBoundary } from '@/component/error-boundary';
 import { Dialog, DialogCloseButton, DialogContent } from '@/component/ui/dialog';
 import { fireEvent, render } from '../testing-library';
@@ -13,41 +12,6 @@ beforeAll(() => {
 });
 afterAll(() => {
 	(consoleErrorSpy as { mockRestore: () => void }).mockRestore();
-});
-
-describe('Avatar', () => {
-	it('should render image when src is provided', () => {
-		const { container } = render(<Avatar alt="Profile" fallback="JD" src="https://example.com/photo.jpg" />);
-		const img = container.querySelector('img');
-		expect(img).not.toBeNull();
-		expect(img?.getAttribute('src')).toBe('https://example.com/photo.jpg');
-		expect(img?.getAttribute('alt')).toBe('Profile');
-	});
-
-	it('should render fallback initials when src is empty', () => {
-		const { container } = render(<Avatar alt="Profile" fallback="JD" src="" />);
-		expect(container.querySelector('img')).toBeNull();
-		expect(container.textContent).toContain('JD');
-	});
-
-	it('should render fallback when image errors', () => {
-		const { container } = render(<Avatar alt="Profile" fallback="JD" src="https://broken.example.com/404.jpg" />);
-		const img = container.querySelector('img');
-		expect(img).not.toBeNull();
-		if (!img) {
-			throw new Error('img not found');
-		}
-		fireEvent.error(img);
-		expect(container.textContent).toContain('JD');
-	});
-
-	it('should merge custom className', () => {
-		const { container } = render(
-			<Avatar alt="Profile" className="custom-size" fallback="JD" src="https://example.com/photo.jpg" />,
-		);
-		const root = container.firstElementChild;
-		expect(root?.getAttribute('class')).toContain('custom-size');
-	});
 });
 
 describe('ErrorBoundary', () => {

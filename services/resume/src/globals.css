@@ -76,3 +76,19 @@
 .print-force-new-page {
 	page-break-before: always;
 }
+
+@layer cj.overrides {
+	/* The one dialog here is a frosted command palette, so it wants a lighter, blurred scrim than the
+	   library's flat overlay — and neither it nor its scrim belongs on a printed resume. */
+	.cj-dialog__backdrop {
+		background-color: rgb(0 0 0 / 0.25);
+		backdrop-filter: blur(2px);
+	}
+
+	@media print {
+		.cj-dialog,
+		.cj-dialog__backdrop {
+			display: none;
+		}
+	}
+}

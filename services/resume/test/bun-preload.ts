@@ -56,6 +56,11 @@ globalThis.window = w;
 globalThis.document = w.document;
 globalThis.navigator = w.navigator;
 globalThis.localStorage = w.localStorage;
+// Bun's global scope has no DOM constructors, and the library components reach for the bare globals
+// (`instanceof Element`) rather than `window.Element` — so a render throws without these.
+globalThis.Element = w.Element;
+globalThis.HTMLElement = w.HTMLElement;
+globalThis.Node = w.Node;
 
 await (async (): Promise<void> => {
 	const packageRoot = path.join(import.meta.dirname, '..');

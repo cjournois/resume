@@ -1,8 +1,8 @@
+import { Dialog } from '@cjournois/ui-components';
 import { Command as CommandPrimitive } from 'cmdk';
 import { Search } from 'lucide-react';
 import type { ComponentRef } from 'react';
 import * as React from 'react';
-import { Dialog, DialogContent } from '@/component/ui/dialog';
 import { cn } from '@/util/utils';
 
 const commandPanelClass =
@@ -11,25 +11,37 @@ const commandPanelClass =
 const groupHeadingClass =
 	'[&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:pl-5 [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:text-muted-foreground/90 [&_[cmdk-group-heading]]:sm:px-5';
 
+// The palette is a spotlight panel, not a titled dialog: the shared Dialog's own frame, padding and
+// header are neutralised so only the `cmdk` panel shows, and the header still carries the title Base
+// UI needs for the accessible name.
+const paletteDialogClass =
+	'w-[min(32rem,calc(100vw-2rem))] max-w-lg border-0 bg-transparent p-0 shadow-none [&>div]:overflow-visible [&>div]:p-0 [&>header]:hidden';
+
 interface CommandDialogProps {
-	readonly open?: boolean;
-	readonly onOpenChange?: (open: boolean) => void;
+	readonly open: boolean;
+	readonly onOpenChange: (open: boolean) => void;
 	/** The dialog's accessible name. `cmdk`'s own `label` names the listbox, not the dialog. */
 	readonly label: string;
 	readonly children?: React.ReactNode;
 }
 
-const CommandDialog = ({ children, label, ...props }: CommandDialogProps) => (
-	<Dialog {...props}>
-		<DialogContent hideClose aria-label={label} className="overflow-hidden border-0 bg-transparent p-0 shadow-none">
-			<CommandPrimitive
-				loop
-				className={cn(commandPanelClass, groupHeadingClass, '[&_[cmdk-item]]:px-4 [&_[cmdk-item]]:py-2.5')}
-				label={label}
-			>
-				{children}
-			</CommandPrimitive>
-		</DialogContent>
+const CommandDialog = ({ children, label, open, onOpenChange }: CommandDialogProps) => (
+	<Dialog
+		hideClose
+		className={paletteDialogClass}
+		open={open}
+		title={label}
+		onClose={() => {
+			onOpenChange(false);
+		}}
+	>
+		<CommandPrimitive
+			loop
+			className={cn(commandPanelClass, groupHeadingClass, '[&_[cmdk-item]]:px-4 [&_[cmdk-item]]:py-2.5')}
+			label={label}
+		>
+			{children}
+		</CommandPrimitive>
 	</Dialog>
 );
 

@@ -42,6 +42,15 @@ test('below xl the floating trigger opens the menu', async ({ page }) => {
 	await expect(page.getByPlaceholder(PLACEHOLDER)).toBeVisible();
 });
 
+test('the open menu holds focus and escape dismisses it', async ({ page }) => {
+	await openMenu(page);
+	await expect(page.getByPlaceholder(PLACEHOLDER)).toBeFocused();
+
+	await page.keyboard.press('Escape');
+
+	await expect(page.getByPlaceholder(PLACEHOLDER)).toBeHidden();
+});
+
 test('typing filters the list down to the matching command', async ({ page }) => {
 	await openMenu(page);
 

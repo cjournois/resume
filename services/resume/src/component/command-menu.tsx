@@ -1,5 +1,5 @@
 import { IconButton } from '@cjournois/ui-components';
-import { CommandIcon } from 'lucide-react';
+import { CommandIcon, X } from 'lucide-react';
 import * as React from 'react';
 import {
 	CommandDialog,
@@ -9,7 +9,6 @@ import {
 	CommandItem,
 	CommandList,
 } from '@/component/ui/command';
-import { DialogCloseButton } from '@/component/ui/dialog';
 import {
 	readLocalStorageString,
 	resolveInitialThemeMode,
@@ -139,7 +138,14 @@ export const CommandMenu = ({
 			<CommandDialog label={commandStrings.openMenuAria} open={open} onOpenChange={setOpen}>
 				<div className="flex items-center gap-2 px-3 pb-1 pt-3 sm:px-4 sm:pt-4">
 					<CommandInput ref={searchInputRef} placeholder={commandStrings.searchPlaceholder} />
-					<DialogCloseButton ariaLabel={closeDialogAria} />
+					<IconButton
+						className="shrink-0"
+						icon={<X className="size-4" />}
+						label={closeDialogAria}
+						size="sm"
+						variant="ghost"
+						onClick={closeMenu}
+					/>
 				</div>
 
 				<CommandList>

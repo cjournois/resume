@@ -62,7 +62,6 @@
 	}
 	body {
 		@apply bg-background text-foreground font-sans;
-		font-family: "Satoshi", "Inter", system-ui, sans-serif;
 		text-rendering: optimizeLegibility;
 		-webkit-font-smoothing: antialiased;
 	}

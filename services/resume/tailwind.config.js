@@ -12,8 +12,8 @@ module.exports = {
 		},
 		extend: {
 			fontFamily: {
-				sans: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'],
-				mono: ['var(--font-geist-mono)', 'ui-monospace', 'monospace'],
+				sans: ['var(--cj-font-sans)'],
+				mono: ['var(--cj-font-mono)'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',

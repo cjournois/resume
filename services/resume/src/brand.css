@@ -8,8 +8,6 @@
 
 	--cj-text-on-accent: hsl(45 23% 93%);
 
-	--cj-font-sans: "Satoshi", "Inter", system-ui, sans-serif;
-
 	--cj-radius-scale: 1;
 
 	/* WARN: pairs, not flat values. This app has a dark theme, so a single-valued surface override

@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.7.6](https://git.journois.com/cjournois/resume/compare/resume-0.7.5...resume-0.7.6) — 2026-08-31
+
+**Bug Fixes**
+* Update dependency @biomejs/biome to v2.5.11 ([37322e8](https://git.journois.com/cjournois/resume/commit/37322e8b09264f3b85cd048244640c3acec18a91))
+* Update dependency bun to v1.4.0 ([5c636f1](https://git.journois.com/cjournois/resume/commit/5c636f12b4e3fea29115ba15f6c5c58e579affae))
+
+**Refactors**
+* Use the shared Avatar instead of a local copy ([bd44e6f](https://git.journois.com/cjournois/resume/commit/bd44e6fee8a2461de6e9d1b423ddadd011a6520c))
+* Drop the hand-rolled dialog for the shared one ([9a0b2dd](https://git.journois.com/cjournois/resume/commit/9a0b2ddde73bea15aac1ca0c52544852bdeb91bb))
+
 ## [resume-0.7.5](https://git.journois.com/cjournois/resume/compare/resume-0.7.4...resume-0.7.5) — 2026-08-24
 
 **Bug Fixes**

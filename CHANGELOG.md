@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.7.7](https://git.journois.com/cjournois/resume/compare/resume-0.7.6...resume-0.7.7) — 2026-09-07
+
+**Refactors**
+* Defer the body font to the library token ([e4b05db](https://git.journois.com/cjournois/resume/commit/e4b05dbceb06a26df33fb8309d18fca474f35997))
+
 ## [resume-0.7.6](https://git.journois.com/cjournois/resume/compare/resume-0.7.5...resume-0.7.6) — 2026-08-31
 
 **Bug Fixes**

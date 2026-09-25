@@ -24,7 +24,7 @@ jobs:
   quality:
     name: Quality
     runs-on: ci-runner
-    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/quality.yml@4.4.0
+    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/quality.yml@4.4.1
     with:
       units: ${{ inputs.units }}
       scope: ${{ inputs.scope || 'window' }}

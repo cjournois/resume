@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-helm-0.2.3](https://git.journois.com/cjournois/resume/compare/resume-helm-0.2.2...resume-helm-0.2.3) — 2026-09-28
+
+**Bug Fixes**
+* Keep only 2 old ReplicaSets per Deployment ([d9ecfa8](https://git.journois.com/cjournois/resume/commit/d9ecfa8abbeecca89fbfd618516b231c14d55057))
+
 ## [resume-0.7.7](https://git.journois.com/cjournois/resume/compare/resume-0.7.6...resume-0.7.7) — 2026-09-07
 
 **Refactors**

@@ -6,10 +6,10 @@ import * as React from 'react';
 import { cn } from '@/util/utils';
 
 const commandPanelClass =
-	'flex h-full w-full flex-col overflow-hidden rounded-[1.25rem] border border-black/[0.08] bg-[hsl(var(--background)/0.78)] text-foreground shadow-[0_8px_40px_-12px_rgba(0,0,0,0.12),0_2px_8px_-4px_rgba(0,0,0,0.06),inset_0_1px_0_0_rgba(255,255,255,0.55)] backdrop-blur-2xl supports-[backdrop-filter]:bg-[hsl(var(--background)/0.65)] dark:border-white/[0.08] dark:bg-[hsl(var(--background)/0.55)] dark:shadow-[0_12px_48px_-8px_rgba(0,0,0,0.45),inset_0_1px_0_0_rgba(255,255,255,0.06)]';
+	'flex h-full w-full flex-col overflow-hidden rounded-[1.25rem] border border-black/8 bg-[hsl(var(--background)/0.78)] text-foreground shadow-[0_8px_40px_-12px_rgba(0,0,0,0.12),0_2px_8px_-4px_rgba(0,0,0,0.06),inset_0_1px_0_0_rgba(255,255,255,0.55)] backdrop-blur-2xl supports-backdrop-filter:bg-[hsl(var(--background)/0.65)] dark:border-white/8 dark:bg-[hsl(var(--background)/0.55)] dark:shadow-[0_12px_48px_-8px_rgba(0,0,0,0.45),inset_0_1px_0_0_rgba(255,255,255,0.06)]';
 
 const groupHeadingClass =
-	'[&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:pl-5 [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:text-muted-foreground/90 [&_[cmdk-group-heading]]:sm:px-5';
+	'**:[[cmdk-group-heading]]:px-4 **:[[cmdk-group-heading]]:py-2 **:[[cmdk-group-heading]]:pl-5 **:[[cmdk-group-heading]]:text-[10px] **:[[cmdk-group-heading]]:font-semibold **:[[cmdk-group-heading]]:uppercase **:[[cmdk-group-heading]]:tracking-[0.14em] **:[[cmdk-group-heading]]:text-muted-foreground/90 sm:**:[[cmdk-group-heading]]:px-5';
 
 // The Dialog frame is neutralised so only the cmdk panel shows; its header stays for Base UI's accessible name.
 const paletteDialogClass =
@@ -35,7 +35,7 @@ const CommandDialog = ({ children, label, open, onOpenChange }: CommandDialogPro
 	>
 		<CommandPrimitive
 			loop
-			className={cn(commandPanelClass, groupHeadingClass, '[&_[cmdk-item]]:px-4 [&_[cmdk-item]]:py-2.5')}
+			className={cn(commandPanelClass, groupHeadingClass, '**:[[cmdk-item]]:px-4 **:[[cmdk-item]]:py-2.5')}
 			label={label}
 		>
 			{children}
@@ -51,7 +51,7 @@ const CommandInput = React.forwardRef<ComponentRef<typeof CommandPrimitive.Input
 	({ className, ...props }, ref) => (
 		<div
 			className={cn(
-				'flex min-w-0 flex-1 items-center rounded-full border border-black/[0.07] bg-muted/25 px-3 py-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.65)] backdrop-blur-sm dark:border-white/[0.1] dark:bg-white/[0.06] dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.04)]',
+				'flex min-w-0 flex-1 items-center rounded-full border border-black/[0.07] bg-muted/25 px-3 py-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.65)] backdrop-blur-xs dark:border-white/10 dark:bg-white/6 dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.04)]',
 			)}
 		>
 			<Search className="mr-2.5 h-[18px] w-[18px] shrink-0 text-muted-foreground/80" strokeWidth={2} />
@@ -59,7 +59,7 @@ const CommandInput = React.forwardRef<ComponentRef<typeof CommandPrimitive.Input
 			<CommandPrimitive.Input
 				ref={ref}
 				className={cn(
-					'flex h-9 min-w-0 flex-1 bg-transparent text-[15px] leading-tight text-foreground outline-none placeholder:text-muted-foreground/65 disabled:cursor-not-allowed disabled:opacity-50',
+					'flex h-9 min-w-0 flex-1 bg-transparent text-[15px] leading-tight text-foreground outline-hidden placeholder:text-muted-foreground/65 disabled:cursor-not-allowed disabled:opacity-50',
 					className,
 				)}
 				{...props}
@@ -77,7 +77,7 @@ const CommandList = React.forwardRef<
 	<CommandPrimitive.List
 		ref={ref}
 		className={cn(
-			'max-h-[340px] overflow-y-auto overflow-x-hidden px-2 pb-3 pt-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:px-3 [&::-webkit-scrollbar]:hidden',
+			'max-h-[340px] overflow-y-auto overflow-x-hidden px-2 pb-3 pt-1 [-ms-overflow-style:none] scrollbar-none sm:px-3 [&::-webkit-scrollbar]:hidden',
 			className,
 		)}
 		label="Suggestions"
@@ -119,7 +119,7 @@ const CommandItem = React.forwardRef<
 	<CommandPrimitive.Item
 		ref={ref}
 		className={cn(
-			'relative flex w-full cursor-pointer select-none items-center rounded-[0.65rem] text-[15px] font-normal text-foreground/92 outline-none transition-[background,color] duration-150 hover:bg-black/[0.045] active:bg-black/[0.07] aria-selected:bg-black/[0.07] data-[selected=true]:bg-black/[0.07] dark:hover:bg-white/[0.06] dark:active:bg-white/[0.09] dark:aria-selected:bg-white/[0.09] dark:data-[selected=true]:bg-white/[0.09] data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50',
+			'relative flex w-full cursor-pointer select-none items-center rounded-[0.65rem] text-[15px] font-normal text-foreground/92 outline-hidden transition-[background,color] duration-150 hover:bg-black/4.5 active:bg-black/[0.07] aria-selected:bg-black/[0.07] data-[selected=true]:bg-black/[0.07] dark:hover:bg-white/6 dark:active:bg-white/9 dark:aria-selected:bg-white/9 dark:data-[selected=true]:bg-white/9 data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50',
 			className,
 		)}
 		{...props}

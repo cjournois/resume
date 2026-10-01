@@ -166,8 +166,11 @@ export const Header = ({ resumeData }: { resumeData: ResumeData }) => {
 	const { ui } = resumeData;
 	return (
 		<header className="grid grid-cols-[1fr_auto] items-start gap-4 sm:gap-6">
-			<div className="space-y-3">
-				<h1 className="text-3xl font-semibold tracking-tight sm:text-[2rem] lg:text-[2.2rem]" id="resume-name">
+			<div className="flex flex-col gap-3">
+				<h1
+					className="text-3xl leading-9 font-semibold tracking-tight sm:text-[2rem] lg:text-[2.2rem]"
+					id="resume-name"
+				>
 					{resumeData.name}
 				</h1>
 				<p className="max-w-[72ch] text-pretty text-base leading-relaxed text-foreground/82 print:text-[12px]">
@@ -183,7 +186,7 @@ export const Header = ({ resumeData }: { resumeData: ResumeData }) => {
 				<PrintContact contact={resumeData.contact} personalWebsiteUrl={resumeData.personalWebsiteUrl} />
 			</div>
 			<Avatar
-				className="size-20 justify-self-end rounded-lg border border-border shadow-sm sm:size-28"
+				className="size-20 justify-self-end rounded-lg border border-border shadow-xs sm:size-28"
 				name={resumeData.name}
 				src={resumeData.avatarUrl}
 			/>

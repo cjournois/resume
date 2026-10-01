@@ -19,7 +19,7 @@ React + Vite single-page résumé site. Multi-locale, fully static. Production i
 | `vite.config.js` | Build config |
 | `vite.plugins.js` | Locale enumeration (`virtual:resume-locales`), sitemap, robots, asset copy |
 | `Containerfile` | Multi-stage: Vite build → nginx |
-| `tailwind.config.js`, `postcss.config.js` | Styling pipeline |
+| `postcss.config.js`, `src/globals.css` | Styling pipeline (Tailwind v4 theme lives in `globals.css`) |
 | `eslint.config.js` | Flat ESLint config |
 | `test/` | Bun tests |
 

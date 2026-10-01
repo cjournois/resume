@@ -4,6 +4,6 @@
   "type": "module",
   "devDependencies": {
     "@cjournois/e2e-kind": "^0.1.0",
-    "@playwright/test": "1.62.1"
+    "@playwright/test": "1.63.0"
   }
 }

@@ -3,8 +3,8 @@
   "initials": "CJ",
   "location": "Rouen, France",
   "locationLink": "https://www.google.com/maps/place/rouen",
-  "about": "Architecte Technique — Solutions IA",
-  "summary": "Architecte Technique couvrant les systèmes industriels, le DevOps et le développement full-stack dans les secteurs pharmaceutique, de la verrerie et portuaire. Forme et encadre des équipes d'ingénieurs, en relation directe avec les clients sur environ la moitié des missions. À l'aise sur l'existant — intégration legacy via OPC UA, infrastructures distribuées — comme sur l'émergent : architectures mémoire LLM et serveurs MCP. Disponible en full remote ou à proximité de Rouen. Recherche un poste d'architecte de solutions IA transformant le quotidien des équipes opérationnelles.",
+  "about": "Architecte Technique",
+  "summary": "Architecte technique depuis 2023, 7 ans dans l'industrie (pharmaceutique, verrerie, portuaire). Conçoit des architectures qui relient des systèmes existants (machines legacy, OPC UA, MES) à des plateformes modernes, et les fait adopter par les équipes : standards, templates, CI/CD. Référent technique d'une équipe de 10 personnes sur 3 à 4 clients grands comptes, en relation directe avec les clients sur environ la moitié des missions. A industrialisé en interne une plateforme LLM avec mémoire et serveur MCP. Basé à Rouen, ouvert au full remote.",
   "avatarUrl": "https://avatars.githubusercontent.com/u/44445341?v=4",
   "personalWebsiteUrl": "https://cjournois.com/en",
   "contact": {
@@ -38,15 +38,9 @@
     },
     {
       "school": "Campus La Châtaigneraie",
-      "degree": "BTS, Informatique — avec Brevet d'Initiation à l'Aéronautique en parallèle",
+      "degree": "BTS, Informatique",
       "start": "2016",
       "end": "2018"
-    },
-    {
-      "school": "Ensemble scolaire Sacré-Cœur",
-      "degree": "Baccalauréat Scientifique",
-      "start": "2011",
-      "end": "2015"
     }
   ],
   "work": [
@@ -60,12 +54,12 @@
       "end": null,
       "description": "Référent technique principal d'une équipe de 10 personnes sur 3 à 4 clients grands comptes simultanés (pharmaceutique, verrerie, industrie portuaire).",
       "achievements": [
-        "Premier point de contact pour les problèmes techniques complexes, tous niveaux de séniorité confondus.",
-        "Définition et conduite des entretiens techniques et professionnels, incluant les critères d'évaluation.",
-        "Définition des standards d'architecture, des templates réutilisables, des pipelines CI/CD et des workflows de suivi de projet — adoptés par toute l'équipe.",
-        "Pilotage d'une revue des workflows de livraison de l'équipe et du rôle du développeur en pleine évolution — refonte des processus pour gagner en productivité.",
-        "En relation directe avec les clients sur environ la moitié des missions — traduction des décisions techniques en communication orientée métier.",
-        "Industrialisation d'une plateforme d'IA générative (LLM) avec mémoire long- et court terme et serveur MCP personnalisé — initiative R&D interne pour réduire la perte de connaissance et accélérer l'accès à l'information."
+        "Définition des standards d'architecture, des templates réutilisables et des pipelines CI/CD, adoptés par toute l'équipe.",
+        "Arbitrage des choix techniques sur 3 à 4 clients simultanés, et leur traduction en enjeux métier auprès des clients.",
+        "Industrialisation d'une plateforme d'IA générative (LLM, RAG) avec mémoire long et court terme sur PostgreSQL/pgvector et serveur MCP personnalisé — initiative R&D interne pour réduire la perte de connaissance et accélérer l'accès à l'information.",
+        "Conception et chiffrage de la migration de l'infrastructure interne, d'un serveur OVH unique vers un cluster k3s dynamique sur OVHcloud (nœuds créés à la demande via OpenTofu, haute disponibilité).",
+        "Définition des critères d'évaluation et conduite des entretiens techniques et professionnels.",
+        "Refonte des workflows de livraison de l'équipe pour tenir compte de l'évolution du rôle de développeur."
       ],
       "skills": [
         "TypeScript",
@@ -77,10 +71,14 @@
         "Angular",
         "LangChain",
         "Qdrant",
+        "PostgreSQL",
+        "pgvector",
+        "RAG",
         "Ollama",
         "MCP",
         "OIDC",
         "Kubernetes",
+        "OVHcloud",
         "Docker",
         "REST",
         "OpenAPI",
@@ -88,11 +86,7 @@
         "SQL",
         "CI/CD",
         "GitLab",
-        "DevOps",
-        "Jira",
-        "Prompt Engineering",
-        "Conception d'agents IA",
-        "Privacy & On-device AI"
+        "DevOps"
       ]
     },
     {
@@ -135,7 +129,7 @@
       "title": "Consultant IT",
       "logo": "/assets/assist-evolution.svg",
       "start": "Juin 2020",
-      "end": "Déc 2021",
+      "end": "Déc 2020",
       "description": "Reprise d'un Système d'Optimisation Machine critique en production, abandonné sans aucune passation de connaissance.",
       "achievements": [
         "Rétro-ingénierie d'un moteur exécutant plus de 4 000 formules dont l'exécution était étroitement couplée au cycle de rendu du frontend.",
@@ -202,30 +196,19 @@
       "description": "Réparation de matériel informatique, développement JavaScript natif et création de sites WordPress.",
       "achievements": [],
       "skills": ["JavaScript"]
-    },
-    {
-      "company": "Coveris Group",
-      "url": "https://www.coveris.com",
-      "badges": ["CDD", "Sur site"],
-      "title": "Opérateur de Ligne",
-      "logo": "/assets/coveris.jpeg",
-      "start": "Juin 2016",
-      "end": "Août 2016",
-      "description": "Conduite d'une ligne de production d'emballages plastiques.",
-      "achievements": [],
-      "skills": []
     }
   ],
   "skills": [
-    "Conception d'architecture",
+    "Architecture de solutions",
+    "Intégration SI et legacy",
+    "IAM",
+    "Gestion des secrets",
     "Standards et bonnes pratiques d'ingénierie",
-    "Leadership d'équipe",
-    "Mentorat technique",
-    "Recrutement et évaluation",
-    "Alignement des parties prenantes",
     "Modernisation brownfield",
     "Rétro-ingénierie",
-    "Productivité des développeurs"
+    "Encadrement technique",
+    "Recrutement et évaluation",
+    "Relation client"
   ],
   "languages": [
     {
@@ -239,7 +222,7 @@
   ],
   "sideProjects": [
     {
-      "title": "Plateforme d'agents IA auto-hébergée",
+      "title": "Agents IA",
       "badges": ["Privé", "Auto-hébergé"],
       "skills": [
         "TypeScript",
@@ -284,7 +267,7 @@
       "end": null
     },
     {
-      "title": "Dramble v2",
+      "title": "Dramble",
       "badges": ["Privé", "Auto-hébergé"],
       "skills": [
         "k3s",
@@ -309,40 +292,17 @@
         "Loki",
         "Jellyfin",
         "Plex",
-        "OpenBao"
-      ],
-      "description": "Deuxième itération du homelab — un rack Raspberry Pi imprimé en 3D avec NAS ZFS/NFS. Géré en GitOps sur 11 stacks — stockage, réseau, authority, forge, platform, monitoring, genai, home, media-center, media-pipeline et public — via un script dramble.sh personnalisé.",
-      "url": null,
-      "start": "2025",
-      "end": null
-    },
-    {
-      "title": "Domotique",
-      "badges": ["Privé", "Auto-hébergé"],
-      "skills": ["Home Assistant", "Zigbee2MQTT", "MQTT"],
-      "description": "Domotique entièrement locale sans dépendance au cloud. Conversion du garage et du portail radio-commandés en Zigbee. Automatisations bout en bout via Home Assistant.",
-      "url": null,
-      "start": "2024",
-      "end": null
-    },
-    {
-      "title": "Dramble v1",
-      "badges": ["Privé", "Auto-hébergé"],
-      "skills": [
+        "OpenBao",
         "kubeadm",
-        "Raspberry Pi",
         "Ubuntu",
-        "Traefik",
         "GitLab CE",
-        "Prometheus",
-        "Grafana",
         "Vaultwarden",
         "Lens"
       ],
-      "description": "Première itération du homelab — Kubernetes sur Raspberry Pi via kubeadm. Auto-hébergement de GitLab CE, Vaultwarden et Traefik pour les outils de développement local et la gestion des secrets.",
+      "description": "Homelab sur un rack Raspberry Pi imprimé en 3D avec NAS ZFS/NFS. Géré en GitOps sur 11 stacks — stockage, réseau, authority, forge, platform, monitoring, genai, home, media-center, media-pipeline et public — via un script dramble.sh personnalisé. Première version sous Kubernetes kubeadm (2019–2024), avec GitLab CE, Vaultwarden et Traefik, migrée vers k3s.",
       "url": null,
       "start": "2019",
-      "end": "2024"
+      "end": null
     },
     {
       "title": "C. Journois",

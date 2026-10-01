@@ -5,6 +5,7 @@
       "LangChain",
       "MCP",
       "Qdrant",
+      "RAG",
       "Ollama",
       "Prompt Engineering",
       "Multi-agent Orchestration",
@@ -13,18 +14,18 @@
     ]
   },
   {
-    "section": "Leadership & Organization",
+    "section": "Architecture & Organization",
     "skills": [
-      "Architecture Design",
+      "Solution Architecture",
+      "IS & Legacy Integration",
+      "IAM",
+      "Secrets Management",
       "Engineering Standards & Guidelines",
-      "Team Leadership",
-      "Technical Mentoring",
-      "Hiring & Evaluation",
-      "Cross-functional Communication",
       "Brownfield Modernization",
       "Reverse Engineering",
-      "Developer Productivity",
-      "Jira"
+      "Technical Leadership",
+      "Hiring & Evaluation",
+      "Client Relations"
     ]
   },
   {
@@ -36,6 +37,8 @@
       "CI/CD",
       "GitLab",
       "Docker",
+      "Kubernetes",
+      "OVHcloud",
       "k3s",
       "kubeadm",
       "Kustomize",
@@ -45,6 +48,7 @@
       "WireGuard",
       "OIDC",
       "LDAP",
+      "OpenBao",
       "Forgejo",
       "Forgejo Actions",
       "Renovate",
@@ -63,6 +67,7 @@
       "Node.js",
       "Python",
       "Dotnet",
+      "Rust",
       "PHP",
       "React",
       "Angular",
@@ -92,6 +97,6 @@
   },
   {
     "section": "Systems Integration & IoT",
-    "skills": ["OPC UA", "MQTT", "Zigbee2MQTT", "Home Assistant", "REST", "OpenAPI", "SEO"]
+    "skills": ["OPC UA", "MQTT", "RabbitMQ", "Zigbee2MQTT", "Home Assistant", "REST", "OpenAPI", "SEO"]
   }
 ]

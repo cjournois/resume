@@ -3,8 +3,8 @@
   "initials": "CJ",
   "location": "Rouen, France",
   "locationLink": "https://www.google.com/maps/place/rouen",
-  "about": "Technical Architect — AI Solutions",
-  "summary": "Technical Architect spanning industrial systems, DevOps, and full-stack development across pharma, glass manufacturing, and port industries. Trains and mentors engineering teams, in direct contact with clients on roughly half of engagements. Comfortable with both legacy stacks — OPC UA integration, distributed infrastructure — and emerging ones: LLM memory architectures and MCP server implementations. Available fully remote or near Rouen. Seeking a role architecting AI solutions that transform how operational teams work.",
+  "about": "Technical Architect",
+  "summary": "Technical architect since 2023, with 7 years in industry (pharma, glass manufacturing, port operations). Designs architectures that connect existing systems (legacy machines, OPC UA, MES) to modern platforms, and gets teams to adopt them through standards, templates and CI/CD. Technical lead for a team of 10 across 3 to 4 enterprise clients, in direct contact with clients on roughly half of engagements. Industrialized an internal LLM platform with memory and an MCP server. Based in Rouen, open to fully remote.",
   "avatarUrl": "https://avatars.githubusercontent.com/u/44445341?v=4",
   "personalWebsiteUrl": "https://cjournois.com/en",
   "contact": {
@@ -38,15 +38,9 @@
     },
     {
       "school": "Campus La Chataigneraie",
-      "degree": "Higher National Diploma, IT — with Aeronautics Initiation Certificate in parallel",
+      "degree": "Higher National Diploma, IT",
       "start": "2016",
       "end": "2018"
-    },
-    {
-      "school": "Ensemble scolaire Sacré-Cœur",
-      "degree": "Bachelor's Degree, Science",
-      "start": "2011",
-      "end": "2015"
     }
   ],
   "work": [
@@ -60,12 +54,12 @@
       "end": null,
       "description": "Primary technical reference for a 10-person team across 3–4 concurrent enterprise clients (pharma, glass manufacturing, port industry).",
       "achievements": [
-        "First point of contact for complex technical problems across all seniority levels.",
-        "Defined and conducted technical and professional interviews, including evaluation criteria.",
-        "Defined architecture standards, reusable templates, CI/CD pipelines, and project workflows — adopted team-wide.",
-        "Leading a review of team delivery workflows and the developer's evolving role — redesigning processes to raise productivity.",
-        "Client-facing on approximately half of engagements — translating technical decisions into business-level communication.",
-        "Industrialized a Generative AI platform (LLM) with long- and short-term memory and a custom MCP server — internal R&D initiative to reduce knowledge loss and accelerate time-to-information."
+        "Defined architecture standards, reusable templates and CI/CD pipelines, adopted team-wide.",
+        "Made technical trade-offs across 3 to 4 concurrent clients and translated them into business terms for client stakeholders.",
+        "Industrialized a Generative AI platform (LLM, RAG) with long- and short-term memory on PostgreSQL/pgvector and a custom MCP server — internal R&D initiative to reduce knowledge loss and accelerate time-to-information.",
+        "Designed and costed the migration of internal infrastructure from a single OVH server to a dynamic k3s cluster on OVHcloud (on-demand nodes via OpenTofu, high availability).",
+        "Defined evaluation criteria and conducted technical and professional interviews.",
+        "Redesigned the team's delivery workflows to account for the developer's evolving role."
       ],
       "skills": [
         "TypeScript",
@@ -77,10 +71,14 @@
         "Angular",
         "LangChain",
         "Qdrant",
+        "PostgreSQL",
+        "pgvector",
+        "RAG",
         "Ollama",
         "MCP",
         "OIDC",
         "Kubernetes",
+        "OVHcloud",
         "Docker",
         "REST",
         "OpenAPI",
@@ -88,11 +86,7 @@
         "SQL",
         "CI/CD",
         "GitLab",
-        "DevOps",
-        "Jira",
-        "Prompt Engineering",
-        "AI agent design",
-        "Privacy & On-device AI"
+        "DevOps"
       ]
     },
     {
@@ -135,7 +129,7 @@
       "title": "IT Consultant",
       "logo": "/assets/assist-evolution.svg",
       "start": "Jun 2020",
-      "end": "Dec 2021",
+      "end": "Dec 2020",
       "description": "Took over an abandoned production-critical Machine Optimization System without any knowledge transfer.",
       "achievements": [
         "Reverse-engineered an engine executing 4,000+ formulas whose execution was tightly coupled to the frontend rendering cycle.",
@@ -202,30 +196,19 @@
       "description": "Computer repairs, native JavaScript development, and WordPress sites.",
       "achievements": [],
       "skills": ["JavaScript"]
-    },
-    {
-      "company": "Coveris Group",
-      "url": "https://www.coveris.com",
-      "badges": ["Contract", "On-site"],
-      "title": "Line Operator",
-      "logo": "/assets/coveris.jpeg",
-      "start": "Jun 2016",
-      "end": "Aug 2016",
-      "description": "Operated a production line for plastic packaging.",
-      "achievements": [],
-      "skills": []
     }
   ],
   "skills": [
-    "Architecture Design",
+    "Solution Architecture",
+    "IS & Legacy Integration",
+    "IAM",
+    "Secrets Management",
     "Engineering Standards & Guidelines",
-    "Team Leadership",
-    "Technical Mentoring",
-    "Hiring & Evaluation",
-    "Cross-functional Communication",
     "Brownfield Modernization",
     "Reverse Engineering",
-    "Developer Productivity"
+    "Technical Leadership",
+    "Hiring & Evaluation",
+    "Client Relations"
   ],
   "languages": [
     {
@@ -239,7 +222,7 @@
   ],
   "sideProjects": [
     {
-      "title": "Self-hosted AI Agent Platform",
+      "title": "AI Agents",
       "badges": ["Private", "Self-hosted"],
       "skills": [
         "TypeScript",
@@ -284,7 +267,7 @@
       "end": null
     },
     {
-      "title": "Dramble v2",
+      "title": "Dramble",
       "badges": ["Private", "Self-hosted"],
       "skills": [
         "k3s",
@@ -309,40 +292,17 @@
         "Loki",
         "Jellyfin",
         "Plex",
-        "OpenBao"
-      ],
-      "description": "Second homelab iteration — a 3D-printed Raspberry Pi rack with ZFS/NFS NAS. GitOps-managed across 11 stacks — storage, network, authority, forge, platform, monitoring, genai, home, media-center, media-pipeline, and public — via a custom dramble.sh script.",
-      "url": null,
-      "start": "2025",
-      "end": null
-    },
-    {
-      "title": "Home Automation",
-      "badges": ["Private", "Self-hosted"],
-      "skills": ["Home Assistant", "Zigbee2MQTT", "MQTT"],
-      "description": "Fully local home automation with no cloud dependency. Converted radio-controlled garage and gate to Zigbee. End-to-end automations via Home Assistant.",
-      "url": null,
-      "start": "2024",
-      "end": null
-    },
-    {
-      "title": "Dramble v1",
-      "badges": ["Private", "Self-hosted"],
-      "skills": [
+        "OpenBao",
         "kubeadm",
-        "Raspberry Pi",
         "Ubuntu",
-        "Traefik",
         "GitLab CE",
-        "Prometheus",
-        "Grafana",
         "Vaultwarden",
         "Lens"
       ],
-      "description": "First homelab iteration — Kubernetes on Raspberry Pi via kubeadm. Self-hosted GitLab CE, Vaultwarden, and Traefik for local dev tooling and secret management.",
+      "description": "Homelab on a 3D-printed Raspberry Pi rack with ZFS/NFS NAS. GitOps-managed across 11 stacks — storage, network, authority, forge, platform, monitoring, genai, home, media-center, media-pipeline, and public — via a custom dramble.sh script. First version ran Kubernetes via kubeadm (2019–2024) with GitLab CE, Vaultwarden and Traefik, then moved to k3s.",
       "url": null,
       "start": "2019",
-      "end": "2024"
+      "end": null
     },
     {
       "title": "C. Journois",

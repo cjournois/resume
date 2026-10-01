@@ -1,5 +1,4 @@
-/* WARN: preflight must stay layered and utilities unlayered. Unlayered rules beat layered ones at any
-   specificity, so an unlayered preflight silently strips every @cjournois/ui-components style. */
+/* WARN: preflight must stay layered — unlayered rules beat layered ones and would strip every library style. */
 @layer tw-preflight, cj.reset, cj.base, cj.components, cj.overrides;
 
 @layer tw-preflight {
@@ -77,8 +76,6 @@
 }
 
 @layer cj.overrides {
-	/* The one dialog here is a frosted command palette, so it wants a lighter, blurred scrim than the
-	   library's flat overlay — and neither it nor its scrim belongs on a printed resume. */
 	.cj-dialog__backdrop {
 		background-color: rgb(0 0 0 / 0.25);
 		backdrop-filter: blur(2px);

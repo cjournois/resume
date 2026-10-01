@@ -1,8 +1,5 @@
-/** Maps the resume file to the values we want LinkedIn to hold. Pure — no I/O. */
-
 import { type Locale, type ResumeFile, type SideProject, type WorkEntry } from './resume.ts';
 
-/** Word for an open-ended (current) role's end date, per locale. */
 const PRESENT: Record<Locale, string> = { en: 'Present', fr: 'Présent' };
 
 export interface DesiredExperience {
@@ -80,7 +77,6 @@ export function buildDesired(resume: ResumeFile, locale: Locale): DesiredProfile
 			degree: e.degree,
 			dateRange: dateRange(e.start, e.end, present),
 		})),
-		// Top-level skills first, then any role-specific skills not already covered.
 		skills: unique([...resume.skills, ...resume.work.flatMap((w) => w.skills ?? [])]),
 		// Hidden projects are kept off the public resume, so keep them out of the export too.
 		projects: resume.sideProjects.filter((p) => !p.hidden).map((p) => project(p, present)),

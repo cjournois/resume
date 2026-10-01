@@ -1,6 +1,4 @@
-// We model the on-disk file shape, NOT the resume app's runtime `ResumeData`
-// (services/resume/src/util/types.ts): that type merges ui/masterdata and renames
-// `work[].description` -> `summary`. We read the raw file, so we mirror raw fields here.
+// Mirrors the raw file, not the app's `ResumeData`, which merges ui/masterdata and renames `description` to `summary`.
 
 import { join } from 'node:path';
 
@@ -49,7 +47,6 @@ export interface ResumeFile {
 }
 
 export function resumeDataPath(locale: Locale): string {
-	// services/linkedin-export/src -> services/resume/public/data/<locale>/resume.json
 	return join(import.meta.dir, '..', '..', 'resume', 'public', 'data', locale, 'resume.json');
 }
 
@@ -59,10 +56,7 @@ function assert(condition: unknown, message: string): asserts condition {
 	}
 }
 
-/**
- * Validate only the fields the sync depends on. Intentionally narrow — a missing
- * `summary` should fail loudly here rather than surface as an empty LinkedIn field.
- */
+/** Deliberately narrow: a missing `summary` must fail here, not surface as an empty LinkedIn field. */
 function validate(data: unknown, source: string): ResumeFile {
 	assert(data && typeof data === 'object', `${source} is not an object`);
 	const d = data as Record<string, unknown>;

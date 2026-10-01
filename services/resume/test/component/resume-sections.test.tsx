@@ -86,8 +86,7 @@ describe('Header', () => {
 		expect(container.querySelector(`a[href="${href}"]`)).not.toBeNull();
 	});
 
-	// The library Avatar mounts its `<img>` only once the browser reports the image loaded, and jsdom
-	// never loads one — so the initials are what the header shows here.
+	// Avatar mounts its <img> only after load, which jsdom never fires, so initials show.
 	it('should render avatar initials while the image is unloaded', () => {
 		const { container } = render(<Header resumeData={baseResumeData} />);
 		expect(container.querySelector('.cj-avatar__fallback')?.textContent).toBe('JD');

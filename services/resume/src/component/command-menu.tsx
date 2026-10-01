@@ -81,9 +81,7 @@ export const CommandMenu = ({
 		const apply = () => {
 			const nextResolvedTheme = themeMode === 'system' ? (media.matches ? 'dark' : 'light') : themeMode;
 			document.documentElement.classList.toggle('dark', nextResolvedTheme === 'dark');
-			// The library reads `data-cj-theme`, not the `dark` class. Both must move together, or its
-			// surfaces stay light while the app's text goes dark — and its `prefers-color-scheme`
-			// fallback ignores `color-scheme`, so the attribute is the only signal that always wins.
+			// The library reads `data-cj-theme`, not the `dark` class; both must move together.
 			document.documentElement.dataset.cjTheme = nextResolvedTheme;
 		};
 		apply();

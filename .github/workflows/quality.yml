@@ -1,9 +1,5 @@
-# The weekly quality tier: dependency advisories at `high`, and mutation testing over the week's
-# commits. Neither gates a publish or a release -- both report.
-#
-# `window_days` must track the cron interval: widen one without the other and a week of changes goes
-# unmutated. The forge has two runner slots in total, so this repo's slot is deliberately not a round
-# hour -- simultaneous crons queue rather than parallelise.
+# `window_days` must track the cron interval, or a week of changes goes unmutated.
+# The off-round minute is deliberate: simultaneous crons queue on the shared runners.
 
 name: "quality"
 on:

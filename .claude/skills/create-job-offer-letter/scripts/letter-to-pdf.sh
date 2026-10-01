@@ -1,13 +1,5 @@
 #!/usr/bin/env bash
-# letter-to-pdf.sh — Convert a cover letter (markdown) to a clean A4 PDF.
-#
-# Usage:
-#   letter-to-pdf.sh <path-to-letter.md>
-#
-# Output: <same-dir>/<same-basename>.pdf
-#
-# Requires: Google Chrome installed at /Applications/Google Chrome.app.
-# No pandoc, LaTeX, or extra Node/Python dependencies needed.
+# Requires Google Chrome at /Applications/Google Chrome.app; it does the PDF rendering.
 
 set -euo pipefail
 
@@ -30,9 +22,7 @@ tmp_dir=$(mktemp -d)
 trap 'rm -rf "$tmp_dir"' EXIT
 tmp_html="$tmp_dir/letter.html"
 
-# Convert markdown to HTML paragraphs.
-# - Paragraphs are separated by blank lines (awk RS="").
-# - Internal newlines (e.g. signature lines after `Cordialement,`) become <br>.
+# RS="" splits on blank lines; inner newlines (signature lines) must survive as <br>.
 body=$(awk 'BEGIN { RS=""; ORS="\n" } { gsub(/\n/, "<br>\n"); print "<p>" $0 "</p>" }' "$input")
 
 cat > "$tmp_html" <<HTML

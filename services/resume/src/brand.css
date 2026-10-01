@@ -1,19 +1,14 @@
-/* The overridable @cjournois/ui-components tokens; see its docs/theming.md for the full set.
-   WARN: must stay at :root — a var() in a custom property resolves where it is declared. */
+/* WARN: must stay at :root — a var() in a custom property resolves where it is declared. */
 :root {
 	--cj-accent: hsl(220 10% 30%);
 
-	/* Darker, matching the accent's own direction: this one takes light text. */
 	--cj-accent-hover: hsl(220 10% 22%);
 
 	--cj-text-on-accent: hsl(45 23% 93%);
 
 	--cj-radius-scale: 1;
 
-	/* WARN: pairs, not flat values. This app has a dark theme, so a single-valued surface override
-	   leaves library cards light on a dark page carrying the library's dark-mode text — unreadable.
-	   The light halves are 2% lighter than the app's originals because the library's text tokens are
-	   tuned against ITS surfaces, so an override has to be contrast-re-checked. */
+	/* WARN: light-dark pairs, not flat values — a flat override leaves light cards under dark-mode text. */
 	--cj-surface-page: light-dark(hsl(45 23% 95%), hsl(224 16% 9%));
 	--cj-surface-default: light-dark(hsl(42 20% 97%), hsl(224 12% 11%));
 	--cj-surface-raised: light-dark(hsl(42 20% 97%), hsl(224 12% 14%));

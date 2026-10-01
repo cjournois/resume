@@ -1,12 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { getViteSiteUrl } from '@/util/env/public-env';
 
-/**
- * Tests buildResumeCanonicalUrl by calling the logic directly.
- * We cannot use mock.module here because apply-resume-seo-edges.test.ts
- * mocks canonical-url.ts globally and Bun module mocks are process-wide.
- * Instead, we inline the function logic to verify behavior.
- */
+// Logic inlined: apply-resume-seo-edges.test.ts mocks canonical-url.ts and Bun module mocks are process-wide.
 function buildCanonical(locale: string, siteUrl?: string): string {
 	const raw = siteUrl;
 	const localePath = `/${locale}`;

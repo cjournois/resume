@@ -1,4 +1,3 @@
-/** `bun test --preload ./test/bun-preload.ts` — mocks, JSDOM, Bun coverage (see `package.json` `test-coverage`). */
 import { mock } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -56,8 +55,7 @@ globalThis.window = w;
 globalThis.document = w.document;
 globalThis.navigator = w.navigator;
 globalThis.localStorage = w.localStorage;
-// Bun's global scope has no DOM constructors, and the library components reach for the bare globals
-// (`instanceof Element`) rather than `window.Element` — so a render throws without these.
+// The library uses bare `instanceof Element`, and Bun's global scope has no DOM constructors.
 globalThis.Element = w.Element;
 globalThis.HTMLElement = w.HTMLElement;
 globalThis.Node = w.Node;

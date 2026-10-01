@@ -1,7 +1,4 @@
-/**
- * Read the shipped ui.json rather than hardcoding copy: these strings are the resume's content, and
- * a spec that duplicates them fails on every wording tweak while proving nothing about rendering.
- */
+// Read from the shipped ui.json so a wording tweak doesn't break specs that prove nothing about rendering.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,11 +17,7 @@ function load(locale: string): Record<string, unknown> {
 	return parsed;
 }
 
-/**
- * Dotted lookup that throws on a missing key. Load-bearing: Playwright reads `{ name: undefined }` as
- * "no name filter", so a typo or a deleted string would silently widen the locator to match anything
- * and the spec would pass against a page that renders none of what it claims to check.
- */
+/** Throws on a missing key: Playwright reads `{ name: undefined }` as no filter, so a typo would match anything. */
 export function s(locale: string, path: string): string {
 	let node: unknown = load(locale);
 	for (const key of path.split('.')) {

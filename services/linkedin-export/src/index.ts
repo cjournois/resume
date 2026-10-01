@@ -1,11 +1,4 @@
-/**
- * CLI: print resume {en,fr}/resume.json as paste-ready LinkedIn text blocks.
- *
- * LinkedIn has no self-serve API to write profile sections, so this does not sync —
- * it formats each field (headline, about, per-role experience, education, skills) for
- * manual paste. Output is plain stdout: pipe a single section to the clipboard, e.g.
- *   bun run format --locale en --section about | pbcopy
- */
+// LinkedIn has no self-serve API to write profile sections, so this formats for manual paste.
 
 import { parseArgs } from 'node:util';
 import { buildDesired } from './model.ts';

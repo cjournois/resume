@@ -2,7 +2,6 @@ import { afterAll, beforeAll, describe, expect, it, spyOn } from 'bun:test';
 import { ErrorBoundary } from '@/component/error-boundary';
 import { render } from '../testing-library';
 
-// Suppress React's console.error for ErrorBoundary tests (expected errors)
 let consoleErrorSpy: ReturnType<typeof spyOn>;
 beforeAll(() => {
 	consoleErrorSpy = spyOn(console, 'error').mockImplementation(() => {

@@ -11,9 +11,7 @@ const commandPanelClass =
 const groupHeadingClass =
 	'[&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:pl-5 [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:text-muted-foreground/90 [&_[cmdk-group-heading]]:sm:px-5';
 
-// The palette is a spotlight panel, not a titled dialog: the shared Dialog's own frame, padding and
-// header are neutralised so only the `cmdk` panel shows, and the header still carries the title Base
-// UI needs for the accessible name.
+// The Dialog frame is neutralised so only the cmdk panel shows; its header stays for Base UI's accessible name.
 const paletteDialogClass =
 	'w-[min(32rem,calc(100vw-2rem))] max-w-lg border-0 bg-transparent p-0 shadow-none [&>div]:overflow-visible [&>div]:p-0 [&>header]:hidden';
 

@@ -138,7 +138,6 @@ describe('loadResumeDataForLocale', () => {
 
 	it('should clear the cache after a failed load and refetch on the next call', async () => {
 		const fetchSpy = vi.spyOn(globalThis, 'fetch');
-		// First call: invalid resume data → will throw
 		[{ invalid: true }, mockMasterdata, mockSkillsCategoryMap, mockResumeUi].forEach((d) =>
 			fetchSpy.mockResolvedValueOnce(okJson(d)),
 		);
@@ -151,7 +150,6 @@ describe('loadResumeDataForLocale', () => {
 		}
 		expect(thrown).toBeDefined();
 
-		// Second call: valid data → should re-fetch (not use broken cache)
 		[mockRawResumeData, mockMasterdata, mockSkillsCategoryMap, mockResumeUi].forEach((d) =>
 			fetchSpy.mockResolvedValueOnce(okJson(d)),
 		);
@@ -287,7 +285,6 @@ describe('loadResumeDataForLocale', () => {
 			'skills-categories': okJson(mockSkillsCategoryMap),
 			'/data/en/ui.json': okJson(mockResumeUi),
 		};
-		// Override the failing endpoint
 		for (const key of Object.keys(routes)) {
 			if (key.includes(failPattern)) {
 				routes[key] = { ok: false } as Response;

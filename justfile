@@ -39,7 +39,6 @@ test-e2e:
 e2e-install:
     just -d e2e -f e2e/justfile install
 
-# Full stack on an ephemeral kind cluster, driven by e2e/stack.json. Self-contained;
-# dumps diagnostics and tears the cluster down on exit. Run by unit.yml's e2e job.
+# Full stack on an ephemeral kind cluster, driven by e2e/stack.json; tears it down on exit.
 e2e-full:
     ./e2e/node_modules/.bin/e2e-kind e2e/stack.json

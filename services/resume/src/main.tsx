@@ -3,8 +3,7 @@ import ReactDOM from 'react-dom/client';
 
 import App from '@/app';
 
-// WARN: globals.css must be imported first — it declares the cascade-layer order, and CSS fixes that
-// order at the first mention of a layer name.
+// WARN: globals.css must be imported first — CSS fixes layer order at the first mention of a layer name.
 import '@/globals.css';
 import '@cjournois/ui-components/styles.css';
 import '@/brand.css';

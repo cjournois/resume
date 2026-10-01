@@ -1,5 +1,3 @@
-/** Formats the resume-derived profile into paste-ready text blocks, one per LinkedIn field. */
-
 import { type DesiredEducation, type DesiredExperience, type DesiredProfile, type DesiredProject } from './model.ts';
 
 export const SECTIONS = ['headline', 'about', 'experience', 'education', 'skills', 'projects'] as const;

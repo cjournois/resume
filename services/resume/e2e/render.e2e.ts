@@ -24,8 +24,7 @@ test('the header exposes its contact links as a labelled list', async ({ page })
 	await expect(contacts.getByRole('link').first()).toBeVisible();
 });
 
-// The loading and error branches both render a bare <main> with no sections, so a suite that only
-// ever saw the happy path would pass identically against a resume that failed to load.
+// Loading and error both render a bare <main>, so the happy path alone can't tell a failed load apart.
 test('a failed data load renders the error branch, not an empty resume', async ({ page }) => {
 	await page.route('**/data/**/resume.json', (route) => route.fulfill({ status: 500, body: 'nope' }));
 

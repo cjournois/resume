@@ -58,14 +58,36 @@ const ProjectBadgeList = ({ ariaProjectTags, badges, className }: ProjectBadgeLi
 	);
 };
 
+interface ProjectPeriodProps {
+	readonly start?: string;
+	readonly end?: string | null;
+}
+
+const ProjectPeriod = ({ start, end }: ProjectPeriodProps) => {
+	if (!start) {
+		return null;
+	}
+
+	return (
+		<div
+			className="text-xs tabular-nums text-foreground/55 sm:ml-auto"
+			title={`Project period: ${start} to ${end ?? 'Present'}`}
+		>
+			{start} - {end ?? 'Present'}
+		</div>
+	);
+};
+
 interface ProjectCardProps {
 	readonly ariaProjectDescription: string;
 	readonly ariaProjectTags: string;
 	readonly badges?: readonly string[];
 	readonly description: string;
+	readonly end?: string | null;
 	readonly linkOpensNewTab: string;
 	readonly showDetails?: boolean;
 	readonly skillNames?: readonly string[];
+	readonly start?: string;
 	readonly title: string;
 	readonly url?: string | null;
 }
@@ -75,9 +97,11 @@ const ProjectCard = ({
 	ariaProjectTags,
 	badges = [],
 	description,
+	end,
 	linkOpensNewTab,
 	showDetails = false,
 	skillNames = [],
+	start,
 	title,
 	url,
 }: ProjectCardProps) => (
@@ -89,6 +113,7 @@ const ProjectCard = ({
 						<ProjectLink linkOpensNewTab={linkOpensNewTab} title={title} url={url} />
 					</h3>
 					<ProjectBadgeList ariaProjectTags={ariaProjectTags} badges={badges} />
+					<ProjectPeriod end={end} start={start} />
 				</div>
 				<p
 					aria-label={ariaProjectDescription}
@@ -138,9 +163,11 @@ export const Projects = ({ sideProjects, showDetails = false, ui }: ProjectsProp
 							ariaProjectTags={ui.aria.projectTags}
 							badges={sideProject.badges}
 							description={sideProject.description}
+							end={sideProject.end}
 							linkOpensNewTab={ui.sideProjects.linkOpensNewTab}
 							showDetails={showDetails}
 							skillNames={sideProject.skills}
+							start={sideProject.start}
 							title={sideProject.title}
 							url={sideProject.url}
 						/>

@@ -55,6 +55,7 @@ const baseResumeData: ResumeData = {
 			badges: ['OSS'],
 			skills: ['Rust'],
 			url: 'https://openlib.dev',
+			start: '2024',
 		},
 		{
 			title: 'HiddenProject',
@@ -266,5 +267,20 @@ describe('Projects', () => {
 	it('should render skill badges when showDetails is true', () => {
 		const { container } = renderProjects({ showDetails: true });
 		expect(container.textContent).toContain('Rust');
+	});
+
+	it('should render an open period as start to Present', () => {
+		const { container } = renderProjects();
+		expect(container.textContent).toContain('2024 - Present');
+	});
+
+	it('should render a closed period with its end year', () => {
+		const { container } = renderProjects({ sideProjects: [{ ...baseResumeData.sideProjects[0], end: '2025' }] });
+		expect(container.textContent).toContain('2024 - 2025');
+	});
+
+	it('should omit the period when start is missing', () => {
+		const { container } = renderProjects({ sideProjects: [{ ...baseResumeData.sideProjects[0], start: undefined }] });
+		expect(container.textContent).not.toContain('Present');
 	});
 });

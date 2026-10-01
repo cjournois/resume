@@ -237,27 +237,32 @@
   ],
   "sideProjects": [
     {
-      "title": "Telos",
+      "title": "Self-hosted AI Agent Platform",
       "badges": ["Private", "Self-hosted"],
       "skills": [
         "TypeScript",
         "Bun",
         "Hono",
-        "PostgreSQL",
-        "Ollama",
-        "Docker",
-        "Rust",
         "React",
+        "PostgreSQL",
+        "pgvector",
+        "Rust",
+        "Ollama",
+        "MCP",
+        "Claude Code",
         "Multi-agent Orchestration",
-        "LLM-as-judge"
+        "LLM-as-judge",
+        "Docker",
+        "k3s",
+        "Helm"
       ],
-      "description": "Self-hosted autonomous-agent platform. A plain-text goal drives an Ollama LLM looping on itself through one bash tool in an isolated Docker sandbox. Parallel workers run under a judge that promotes smoke-tested skills to a shared library; a cold-vs-warm eval checks the gain. A custom Rust TLS proxy keeps secrets out of the agents.",
+      "description": "Self-hosted platform for autonomous LLM agents on local Ollama models. Agents pursue plain-text goals in isolated sandboxes, and a judge promotes verified skills into a shared library. A credential-injecting Rust egress proxy keeps secrets out of agents. Shared hybrid-retrieval memory spans Claude Code and Cursor. An always-on in-cluster Claude Code workstation and an event-to-PR agent review, fix and open pull requests.",
       "url": null,
       "start": "2026",
       "end": null
     },
     {
-      "title": "Farewell",
+      "title": "Tabula",
       "badges": ["Private", "Self-hosted"],
       "skills": [
         "TypeScript",
@@ -265,35 +270,14 @@
         "Hono",
         "Drizzle ORM",
         "PostgreSQL",
-        "pgvector",
-        "Ollama",
-        "MCP",
-        "Claude Code",
-        "Multi-agent Orchestration",
-        "Docker",
-        "k3s"
+        "React",
+        "PWA",
+        "OIDC",
+        "Excel",
+        "Power Query"
       ],
-      "description": "Self-hosted, LLM-driven project-management platform. Agents carry evolving skills and knowledge as git files, and run tasks in isolated containers: cloning repos, running tests, opening merge requests. Short- and long-term memory, a custom MCP server, pluggable Anthropic / OpenAI / Ollama providers, and a Claude Code plugin. Demo available on request at interview.",
+      "description": "Household finance app for two: transactions, envelope savings, needs/savings/leisure budget split, yearly planning with shared costs, and a French income-tax estimate. Replaces an Excel / Power Query workbook that had grown to 12 sheets and 30 pivot tables.",
       "url": null,
-      "start": "2026",
-      "end": null,
-      "hidden": true
-    },
-    {
-      "title": "Recall",
-      "badges": ["Private", "Self-hosted"],
-      "skills": ["TypeScript", "Bun", "Hono", "PostgreSQL", "pgvector", "MCP", "Claude Code", "k3s"],
-      "description": "Shared hybrid-retrieval memory for agents and humans: one observation corpus across Claude Code and Cursor, provenance carried per row. Hono REST + HTTP MCP on Postgres/pgvector, plus a Claude Code plugin for capture and session injection.",
-      "url": null,
-      "start": "2026",
-      "end": null
-    },
-    {
-      "title": "Rolling Toys",
-      "badges": ["Private", "Self-hosted"],
-      "skills": ["React", "Tailwind CSS", "Node.js", "SEO"],
-      "description": "Cat toy rotation manager — schedules and tracks changes to maintain stimulation. Frontend-first with an optional self-hosted backend on the Dramble cluster.",
-      "url": "https://rolling-toys.journois.com",
       "start": "2026",
       "end": null
     },
@@ -321,9 +305,11 @@
         "Prometheus",
         "Grafana",
         "Loki",
-        "Jellyfin"
+        "Jellyfin",
+        "Plex",
+        "OpenBao"
       ],
-      "description": "Second homelab iteration — a 3D-printed Raspberry Pi rack with ZFS/NFS NAS. GitOps-managed across 7 stacks — storage, network, identity, forge, monitoring, media-center, and vault — via a custom dramble-cli script.",
+      "description": "Second homelab iteration — a 3D-printed Raspberry Pi rack with ZFS/NFS NAS. GitOps-managed across 11 stacks — storage, network, authority, forge, platform, monitoring, genai, home, media-center, media-pipeline, and public — via a custom dramble.sh script.",
       "url": null,
       "start": "2025",
       "end": null
@@ -336,15 +322,6 @@
       "url": null,
       "start": "2024",
       "end": null
-    },
-    {
-      "title": "Budget Tracker",
-      "badges": ["Private"],
-      "skills": ["Excel", "Power Query"],
-      "description": "Personal finance tool — transaction tracking, categorization, and multi-dimensional analysis via Power Query and pivot tables.",
-      "url": null,
-      "start": "2024",
-      "end": "2025"
     },
     {
       "title": "Dramble v1",

@@ -70,7 +70,7 @@ const ProjectPeriod = ({ start, end }: ProjectPeriodProps) => {
 
 	return (
 		<div
-			className="text-xs tabular-nums text-foreground/55 sm:ml-auto"
+			className="shrink-0 whitespace-nowrap text-xs tabular-nums text-foreground/55 sm:ml-auto"
 			title={`Project period: ${start} to ${end ?? 'Present'}`}
 		>
 			{start} - {end ?? 'Present'}
@@ -108,11 +108,13 @@ const ProjectCard = ({
 	<Card className="flex h-full flex-col" padding="sm">
 		<div className="flex flex-col space-y-1">
 			<div className="space-y-1">
-				<div className="flex flex-col gap-1.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-2 sm:gap-y-1">
-					<h3 className="shrink-0 text-base font-semibold">
-						<ProjectLink linkOpensNewTab={linkOpensNewTab} title={title} url={url} />
-					</h3>
-					<ProjectBadgeList ariaProjectTags={ariaProjectTags} badges={badges} />
+				<div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-x-2">
+					<div className="flex min-w-0 flex-col gap-1.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-2 sm:gap-y-1">
+						<h3 className="shrink-0 text-base font-semibold">
+							<ProjectLink linkOpensNewTab={linkOpensNewTab} title={title} url={url} />
+						</h3>
+						<ProjectBadgeList ariaProjectTags={ariaProjectTags} badges={badges} />
+					</div>
 					<ProjectPeriod end={end} start={start} />
 				</div>
 				<p

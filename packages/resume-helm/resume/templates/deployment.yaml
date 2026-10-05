@@ -30,16 +30,20 @@ spec:
             httpGet:
               path: {{ .Values.probe.path }}
               port: tcp-http
-            initialDelaySeconds: 15
-            periodSeconds: 15
-            failureThreshold: 5
+            periodSeconds: 10
+            failureThreshold: 3
           livenessProbe:
             httpGet:
               path: {{ .Values.probe.path }}
               port: tcp-http
-            initialDelaySeconds: 30
             periodSeconds: 15
             failureThreshold: 5
+          startupProbe:
+            httpGet:
+              path: {{ .Values.probe.path }}
+              port: tcp-http
+            periodSeconds: 2
+            failureThreshold: 30
           ports:
             - name: tcp-http
               containerPort: {{ .Values.port }}

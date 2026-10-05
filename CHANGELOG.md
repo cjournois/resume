@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.8.0](https://git.journois.com/cjournois/resume/compare/resume-0.7.7...resume-0.8.0) — 2026-10-05
+
+**Bug Fixes**
+* Update dependency @biomejs/biome to v2.5.14 ([86e0ff4](https://git.journois.com/cjournois/resume/commit/86e0ff4bb6a8b8b671d7ca46070b28feebdc2c25))
+* Update dependency bun to v1.4.2 ([cc8683d](https://git.journois.com/cjournois/resume/commit/cc8683db16c8f15e98256a8ef4ec48f023eacc11))
+* Update dependency @biomejs/biome to v2.5.15 ([e4f93d0](https://git.journois.com/cjournois/resume/commit/e4f93d0f9ee0487c03e6efdcec8497c6480465b0))
+* Keep side project date on the title line ([da50168](https://git.journois.com/cjournois/resume/commit/da50168abfc82963bebce5d1999772bc44d7878b))
+* Update dependency @playwright/test to v1.63.0 ([25c96a4](https://git.journois.com/cjournois/resume/commit/25c96a4734db9436d82c9d03ae1e8cff59507b66))
+
+**Documentation**
+* Refresh side projects ([6caabda](https://git.journois.com/cjournois/resume/commit/6caabdad3eac8c8150d565e7b4cf2f731724b104))
+* Add GitLab to Assist Evolution roles ([bff0525](https://git.journois.com/cjournois/resume/commit/bff05257d7ddeede4b7c70fef6f03aa39438bb12))
+* Reposition as Architecte Technique ([cfcdb09](https://git.journois.com/cjournois/resume/commit/cfcdb09e171bd48a0a49a6fa6ec3cdd6cb7cb9ec))
+
+**Features**
+* Update dependency jsdom to v30 ([a1b11d0](https://git.journois.com/cjournois/resume/commit/a1b11d07cba54d383d2de55c5c3d04bd94c492c0))
+* Migrate to Tailwind CSS v4 ([f616062](https://git.journois.com/cjournois/resume/commit/f616062faa3059835709391a6d83e94bc0a246c8))
+* Show side project dates ([d4f423d](https://git.journois.com/cjournois/resume/commit/d4f423d9f431127141037b626fb472926c7e87f4))
+
+**Maintenance**
+* Pin dependencies ([0ec31f4](https://git.journois.com/cjournois/resume/commit/0ec31f47fbf26c73cf15037b84121cade9a2f1de))
+
 ## [resume-helm-0.2.3](https://git.journois.com/cjournois/resume/compare/resume-helm-0.2.2...resume-helm-0.2.3) — 2026-09-28
 
 **Bug Fixes**

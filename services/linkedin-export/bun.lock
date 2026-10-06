@@ -7,7 +7,7 @@
       "devDependencies": {
         "@biomejs/biome": "2.5.15",
         "@cjournois/biome-config-ts": "^0.1.1",
-        "@cjournois/eslint-config-ts": "^0.1.1",
+        "@cjournois/eslint-config-ts": "^0.2.0",
         "@types/bun": "1.4.2",
         "eslint": "^9.39.4",
         "typescript": "~5.9.3",
@@ -67,7 +67,7 @@
 
     "@cjournois/biome-config-ts": ["@cjournois/biome-config-ts@0.1.1", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fbiome-config-ts/-/0.1.1/biome-config-ts-0.1.1.tgz", { "peerDependencies": { "@biomejs/biome": "^2" } }, "sha512-qRkLJxKxi9KFVRKHNY+9YGOsNZYT2GB6/Sb4Cd1zn551727tDAPv1Z0aUoMTEA9hY7Q64fXZnpbGBBjoekwmbA=="],
 
-    "@cjournois/eslint-config-ts": ["@cjournois/eslint-config-ts@0.1.2", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Feslint-config-ts/-/0.1.2/eslint-config-ts-0.1.2.tgz", { "peerDependencies": { "@eslint/js": "^9 || ^10", "eslint": "^9 || ^10", "eslint-plugin-import": "^2", "eslint-plugin-react": "^7", "eslint-plugin-react-hooks": "^7", "eslint-plugin-react-refresh": "^0.5", "globals": "^17", "typescript-eslint": "^8" } }, "sha512-t+mSeDSt/KmteQGBx6ldD+JK5cVd0vl0BMJFjVzLrJoVakBVkKN1eoOUn5SnQDJHThM6j9XUR1rgc+GN5c1W2g=="],
+    "@cjournois/eslint-config-ts": ["@cjournois/eslint-config-ts@0.2.3", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Feslint-config-ts/-/0.2.3/eslint-config-ts-0.2.3.tgz", { "peerDependencies": { "@eslint/js": "^9 || ^10", "eslint": "^9 || ^10", "eslint-plugin-import": "^2", "eslint-plugin-react": "^7", "eslint-plugin-react-hooks": "^7", "eslint-plugin-react-refresh": "^0.5", "globals": "^17", "typescript-eslint": "^8" } }, "sha512-9Oc98yv27NpI9S5g1/FE7rcZ7G4SfxsY0HB7PhCKGkZGre2Xx6ZN0j7QtjMa6IQnLdACjd51iW3shT6yU2nvjQ=="],
 
     "@eslint-community/eslint-utils": ["@eslint-community/eslint-utils@4.10.1", "", { "dependencies": { "eslint-visitor-keys": "^3.4.3" }, "peerDependencies": { "eslint": "^6.0.0 || ^7.0.0 || >=8.0.0" } }, "sha512-cuadcxVFE8sDK6iWJbs8Sn0av2Nrh2QSGQhVlBW9AaAHqHwjWsZHT8LJ4hFGPh7ASBV2deFdM7H/DPjulmh8rg=="],
 

@@ -56,6 +56,6 @@ Locales are read at build time from `services/resume/public/data/*/resume.json` 
 - Proprietary license (SPDX `UNLICENSED`)
 - Helm chart is published as an OCI artifact to `registry.journois.com` per the meta-repo's per-unit semver tag convention (`resume-<version>`, `resume-helm-<version>`)
 
-## docs/users/ — off-limits
+## Job offers live in the workspace
 
-`docs/users/` holds career-positioning content (job offers, application letters, the user's professional narrative). Agents never read or write there. The `analyze-job-offer` and `create-job-offer-letter` skills are the only writers, and they target `docs/offers/<slug>/`.
+Offers, application letters and the employer registry are in the workspace at `docs/offers/`, with the `analyze-job-offer` and `create-job-offer-letter` skills that write them. This repo holds the resume only; those skills read `services/resume/public/data/` from here.

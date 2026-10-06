@@ -14,7 +14,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.5.15",
     "@cjournois/biome-config-ts": "^0.1.1",
-    "@cjournois/eslint-config-ts": "^0.1.1",
+    "@cjournois/eslint-config-ts": "^0.2.0",
     "@types/bun": "1.4.2",
     "eslint": "^9.39.4",
     "typescript": "~5.9.3"

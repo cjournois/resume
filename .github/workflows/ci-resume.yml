@@ -5,9 +5,15 @@ on:
     tags: ["resume-[0-9]*"]
     paths:
       - "services/resume/**"
+      - ".github/workflows/**"
+      - "mise.toml"
+      - "justfile"
   pull_request:
     paths:
       - "services/resume/**"
+      - ".github/workflows/**"
+      - "mise.toml"
+      - "justfile"
   workflow_dispatch:
 jobs:
   pipeline:

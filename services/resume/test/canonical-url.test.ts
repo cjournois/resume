@@ -1,41 +1,34 @@
-import { describe, expect, it } from 'bun:test';
-import { getViteSiteUrl } from '@/util/env/public-env';
-
-// Logic inlined: apply-resume-seo-edges.test.ts mocks canonical-url.ts and Bun module mocks are process-wide.
-function buildCanonical(locale: string, siteUrl?: string): string {
-	const raw = siteUrl;
-	const localePath = `/${locale}`;
-
-	if (raw) {
-		try {
-			const u = new URL(raw);
-			return `${u.origin}${localePath}`;
-		} catch {
-			void 0;
-		}
-	}
-
-	const u = new URL(window.location.href);
-	u.pathname = localePath;
-	u.search = '';
-	u.hash = '';
-	return u.toString();
-}
+import { afterEach, describe, expect, it } from 'bun:test';
+import { buildResumeCanonicalUrl } from '@/util/seo/canonical-url';
 
 describe('buildResumeCanonicalUrl', () => {
+	const originalSiteUrl = process.env.VITE_SITE_URL;
+
+	afterEach(() => {
+		if (originalSiteUrl === undefined) {
+			delete process.env.VITE_SITE_URL;
+		} else {
+			process.env.VITE_SITE_URL = originalSiteUrl;
+		}
+		window.history.replaceState(null, '', '/');
+	});
+
 	it('should use the configured site URL origin when valid', () => {
-		expect(buildCanonical('fr', 'https://example.com/base/')).toBe('https://example.com/fr');
+		process.env.VITE_SITE_URL = 'https://example.com/base/';
+
+		expect(buildResumeCanonicalUrl('fr')).toBe('https://example.com/fr');
 	});
 
-	it('should fall back to window.location when site URL is not set', () => {
-		expect(buildCanonical('ko')).toMatch(/\/ko$/);
+	it('should fall back to the current origin without query or hash when the site URL is not set', () => {
+		delete process.env.VITE_SITE_URL;
+		window.history.replaceState(null, '', '/en?ref=x#top');
+
+		expect(buildResumeCanonicalUrl('ko')).toBe('https://resume.example.com/ko');
 	});
 
-	it('should fall back when the site URL cannot be parsed', () => {
-		expect(buildCanonical('en', 'http://[')).toMatch(/\/en$/);
-	});
+	it('should fall back to the current origin when the site URL cannot be parsed', () => {
+		process.env.VITE_SITE_URL = 'http://[';
 
-	it('should confirm getViteSiteUrl is importable', () => {
-		expect(typeof getViteSiteUrl).toBe('function');
+		expect(buildResumeCanonicalUrl('en')).toBe('https://resume.example.com/en');
 	});
 });

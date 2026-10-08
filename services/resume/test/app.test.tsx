@@ -1,0 +1,148 @@
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import App from '@/app';
+import { resetResumeDataLoadCaches } from '@/util/resume';
+import enUi from '../public/data/en/ui.json';
+import frUi from '../public/data/fr/ui.json';
+import { installCommandPaletteDomStubs } from './dom-stubs';
+import { act, cleanup, fireEvent, render, waitFor } from './testing-library';
+
+const publicDir = path.join(import.meta.dirname, '../public');
+
+/** Serves the real `public/data` files, failing any path listed in `failing`. */
+function servePublicData(failing: readonly string[] = []) {
+	return vi.spyOn(globalThis, 'fetch').mockImplementation(((input: RequestInfo | URL) => {
+		const url = typeof input === 'string' ? input : input instanceof URL ? input.pathname : input.url;
+		if (failing.some((fragment) => url.includes(fragment))) {
+			return Promise.resolve(new Response(null, { status: 404 }));
+		}
+		return Promise.resolve(Response.json(JSON.parse(readFileSync(path.join(publicDir, url), 'utf8'))));
+	}) as typeof globalThis.fetch);
+}
+
+async function renderLoadedApp() {
+	const view = render(<App />);
+	await view.findByRole('button', { name: enUi.command.openMenuAria });
+	return view;
+}
+
+function openCommandMenu(view: ReturnType<typeof render>, openMenuAria = enUi.command.openMenuAria) {
+	fireEvent.click(view.getByRole('button', { name: openMenuAria }));
+}
+
+beforeAll(installCommandPaletteDomStubs);
+
+beforeEach(() => {
+	resetResumeDataLoadCaches();
+	localStorage.clear();
+	window.history.replaceState(null, '', '/');
+});
+
+afterEach(() => {
+	cleanup();
+	vi.restoreAllMocks();
+});
+
+describe('App', () => {
+	it('should show the loading message until the resume data arrives', async () => {
+		servePublicData();
+
+		const view = render(<App />);
+
+		expect(view.getByText(enUi.page.loading)).not.toBeNull();
+		await view.findByRole('button', { name: enUi.command.openMenuAria });
+	});
+
+	it('should render the resume and canonicalise the URL to the resolved locale', async () => {
+		servePublicData();
+
+		const view = await renderLoadedApp();
+
+		expect(view.getByRole('region', { name: enUi.aria.resumeContent })).not.toBeNull();
+		expect(window.location.pathname).toBe('/en');
+		expect(document.documentElement.lang).toBe('en');
+		expect(localStorage.getItem('resume-locale')).toBe('en');
+	});
+
+	it('should prefer the stored locale over the browser language', async () => {
+		localStorage.setItem('resume-locale', 'fr');
+		servePublicData();
+
+		const view = render(<App />);
+
+		await view.findByRole('button', { name: frUi.command.openMenuAria });
+		expect(window.location.pathname).toBe('/fr');
+		expect(document.documentElement.lang).toBe('fr');
+	});
+
+	it('should show the load error when the resume data cannot be fetched', async () => {
+		servePublicData(['/en/resume.json']);
+
+		const view = render(<App />);
+
+		const error = await view.findByText((text) => text.startsWith(enUi.page.loadError));
+		expect(error.textContent).toContain('Failed to load resume data from /data/en/resume.json');
+	});
+
+	it('should switch to another locale from the command menu', async () => {
+		servePublicData();
+		const view = await renderLoadedApp();
+		openCommandMenu(view);
+
+		fireEvent.click(view.getByRole('option', { name: `${enUi.command.languagePrefix}Français` }));
+
+		await view.findByRole('button', { name: frUi.command.openMenuAria });
+		expect(window.location.pathname).toBe('/fr');
+		expect(document.documentElement.lang).toBe('fr');
+		expect(localStorage.getItem('resume-locale')).toBe('fr');
+	});
+
+	it('should show the load error when switching to a locale that fails to load', async () => {
+		servePublicData(['/fr/resume.json']);
+		const view = await renderLoadedApp();
+		openCommandMenu(view);
+
+		fireEvent.click(view.getByRole('option', { name: `${enUi.command.languagePrefix}Français` }));
+
+		const error = await view.findByText((text) => text.startsWith(enUi.page.loadError));
+		expect(error.textContent).toContain('/data/fr/resume.json');
+	});
+
+	it('should toggle skill details from the command menu and remember the choice', async () => {
+		servePublicData();
+		const view = await renderLoadedApp();
+		openCommandMenu(view);
+
+		fireEvent.click(view.getByRole('option', { name: enUi.command.skillsShowDetails }));
+		openCommandMenu(view);
+
+		expect(view.getByRole('option', { name: enUi.command.skillsHideDetails })).not.toBeNull();
+		expect(localStorage.getItem('resume-skills-details')).toBe('true');
+	});
+
+	it('should restore the stored skill details preference', async () => {
+		localStorage.setItem('resume-skills-details', 'true');
+		servePublicData();
+		const view = await renderLoadedApp();
+
+		openCommandMenu(view);
+
+		expect(view.getByRole('option', { name: enUi.command.skillsHideDetails })).not.toBeNull();
+	});
+
+	it('should resynchronise the locale on browser history navigation', async () => {
+		servePublicData();
+		const view = await renderLoadedApp();
+		localStorage.setItem('resume-locale', 'fr');
+
+		act(() => {
+			window.dispatchEvent(new window.PopStateEvent('popstate'));
+		});
+
+		await view.findByRole('button', { name: frUi.command.openMenuAria });
+		await waitFor(() => {
+			expect(document.documentElement.lang).toBe('fr');
+		});
+	});
+});

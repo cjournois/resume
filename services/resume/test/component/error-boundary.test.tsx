@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it, spyOn } from 'bun:test';
 import { ErrorBoundary } from '@/component/error-boundary';
-import { render } from '../testing-library';
+import { fireEvent, render } from '../testing-library';
 
 let consoleErrorSpy: ReturnType<typeof spyOn>;
 beforeAll(() => {
@@ -59,5 +59,25 @@ describe('ErrorBoundary', () => {
 		const btn = container.querySelector('button');
 		expect(btn).not.toBeNull();
 		expect(btn?.textContent).toBe('Try again');
+	});
+
+	it('should render the children again after Try again once they stop throwing', () => {
+		let shouldThrow = true;
+		const Flaky = () => {
+			if (shouldThrow) {
+				throw new Error('boom');
+			}
+			return <p>Recovered</p>;
+		};
+		const { container, getByRole } = render(
+			<ErrorBoundary>
+				<Flaky />
+			</ErrorBoundary>,
+		);
+		shouldThrow = false;
+
+		fireEvent.click(getByRole('button', { name: 'Try again' }));
+
+		expect(container.textContent).toBe('Recovered');
 	});
 });

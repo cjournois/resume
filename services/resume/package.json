@@ -26,7 +26,7 @@
     "@cjournois/biome-config-ts": "^0.1.1",
     "@cjournois/eslint-config-ts": "^0.2.0",
     "@eslint/js": "9.39.5",
-    "@playwright/test": "1.63.0",
+    "@playwright/test": "1.64.0",
     "@tailwindcss/postcss": "^4.3.3",
     "@testing-library/react": "^16.3.2",
     "@types/bun": "1.4.2",

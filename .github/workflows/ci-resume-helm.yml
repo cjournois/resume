@@ -1,5 +1,6 @@
 name: "ci: resume-helm"
-# No `pull_request` trigger on purpose: the site is static, so ci-resume.yml is the PR signal.
+# Runs on PRs: its e2e job is the only one that builds the image and deploys the chart, so it is
+# the real check for the chart, Containerfile and e2e/. Publishing still needs a tag or `[publish]`.
 on:
   push:
     branches: [main]
@@ -8,6 +9,13 @@ on:
       - "packages/resume-helm/**"
       - "services/resume/**"
       - "e2e/**"
+      - ".github/workflows/ci-resume-helm.yml"
+  pull_request:
+    paths:
+      - "packages/resume-helm/**"
+      - "services/resume/**"
+      - "e2e/**"
+      - ".github/workflows/ci-resume-helm.yml"
   workflow_dispatch:
 
 jobs:

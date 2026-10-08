@@ -22,7 +22,7 @@ jobs:
   pipeline:
     name: CI Pipeline
     runs-on: ci-runner
-    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/unit.yml@4.6.0
+    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/unit.yml@4.6.1
     with:
       working_directory: "packages/resume-helm"
       tag_prefix: "resume-helm"

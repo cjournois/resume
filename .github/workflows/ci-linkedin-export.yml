@@ -1,0 +1,28 @@
+name: "ci: linkedin-export"
+# A check unit: no registry_username or image_name, so it is linted and tested but never published.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "services/linkedin-export/**"
+      - ".github/workflows/**"
+      - "mise.toml"
+      - "justfile"
+  pull_request:
+    paths:
+      - "services/linkedin-export/**"
+      - ".github/workflows/**"
+      - "mise.toml"
+      - "justfile"
+  workflow_dispatch:
+jobs:
+  pipeline:
+    name: CI Pipeline
+    runs-on: ci-runner
+    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/unit.yml@4.6.0
+    with:
+      language: "bun"
+      working_directory: "services/linkedin-export"
+      min_coverage: 95
+      tag_prefix: "linkedin-export"
+      private_scopes: "@cjournois"

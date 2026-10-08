@@ -25,7 +25,7 @@ React + Vite single-page résumé site. Multi-locale, fully static. Production i
 
 ## Commands
 
-Run via the root justfile (`just lint`, `just test`, `just build` — each iterates services). Dev server is service-local: `cd services/resume && bun start`.
+Run via the root justfile (`just lint`, `just test`, `just build` — each iterates services), or from `services/resume` to run this service alone (what its CI does). Dev server is service-local: `cd services/resume && bun start`.
 
 ## Build-time inputs
 

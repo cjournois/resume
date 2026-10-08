@@ -29,7 +29,7 @@ docs/
 
 ## Commands
 
-All commands use `just` from project root. The root justfile iterates `services/*/package.json`.
+All commands use `just` from project root. Each service has its own justfile; the root one runs a recipe in every `services/*/justfile`.
 
 | Recipe | What |
 |---|---|

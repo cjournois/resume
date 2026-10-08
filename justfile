@@ -1,14 +1,13 @@
 default:
     @just --list
 
+# Each service owns its justfile, so a per-unit pipeline running `just` in services/<svc> stays scoped to it.
 _forall recipe *args:
-    for d in services/*/; do if test -f "$d/package.json"; then (cd "$d" && bun run {{recipe}} {{args}}) || exit 1; fi; done
+    for d in services/*/; do if test -f "$d/justfile"; then just -f "$d/justfile" -d "$d" {{recipe}} {{args}} || exit 1; fi; done
 
-install:
-    for d in services/*/; do if test -f "$d/package.json"; then (cd "$d" && bun install) || exit 1; fi; done
+install: (_forall "install")
 
-ci:
-    for d in services/*/; do if test -f "$d/package.json"; then (cd "$d" && rm -rf node_modules && bun install --frozen-lockfile) || exit 1; fi; done
+ci: (_forall "ci")
 
 lint: (_forall "lint")
 

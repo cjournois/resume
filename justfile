@@ -34,9 +34,9 @@ linkedin-export *args:
 test-e2e:
     just -d e2e -f e2e/justfile test
 
-# Install the Playwright harness + browsers.
+# Install the Playwright harness (frozen to e2e/bun.lock) + browsers.
 e2e-install:
-    just -d e2e -f e2e/justfile install
+    just -d e2e -f e2e/justfile ci
 
 # Full stack on an ephemeral kind cluster, driven by e2e/stack.json; tears it down on exit.
 e2e-full:

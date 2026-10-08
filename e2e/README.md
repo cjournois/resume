@@ -6,7 +6,7 @@ static site through headless Chromium and confirms it builds and serves.
 ## One-time setup
 
 ```bash
-just e2e-install   # bun install + a Chromium build for Playwright
+just e2e-install   # bun install --frozen-lockfile + a Chromium build for Playwright
 ```
 
 ## Run the suite

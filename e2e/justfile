@@ -1,8 +1,13 @@
 default:
 	@just --list
 
-install:
+install: && _browsers
 	bun install
+
+ci: && _browsers
+	bun install --frozen-lockfile
+
+_browsers:
 	bunx playwright install --with-deps chromium
 
 test:

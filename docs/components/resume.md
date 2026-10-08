@@ -47,6 +47,8 @@ Run via the root justfile (`just lint`, `just test`, `just build` — each itera
 
 Single nginx process serving `dist/` on port 8080. No env vars consumed at runtime. Healthcheck path is `/` (used by the Helm probe).
 
+Caching: Vite's hashed output lives in `dist/static/` and is served `immutable` for a year. Everything else (`index.html`, `data/*.json`, `assets/` logos) is `no-cache`, so browsers revalidate by ETag and pick up a redeploy on the next load. Keep unhashed files out of `static/`.
+
 ## Adding a locale
 
 1. Create `public/data/<code>/resume.json`.

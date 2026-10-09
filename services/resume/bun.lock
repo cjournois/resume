@@ -16,7 +16,7 @@
       "devDependencies": {
         "@biomejs/biome": "2.5.15",
         "@cjournois/biome-config-ts": "^0.1.1",
-        "@cjournois/eslint-config-ts": "^0.2.0",
+        "@cjournois/eslint-config-ts": "^0.3.0",
         "@eslint/js": "9.39.5",
         "@playwright/test": "1.64.0",
         "@tailwindcss/postcss": "^4.3.3",
@@ -108,7 +108,7 @@
 
     "@cjournois/biome-config-ts": ["@cjournois/biome-config-ts@0.1.1", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fbiome-config-ts/-/0.1.1/biome-config-ts-0.1.1.tgz", { "peerDependencies": { "@biomejs/biome": "^2" } }, "sha512-qRkLJxKxi9KFVRKHNY+9YGOsNZYT2GB6/Sb4Cd1zn551727tDAPv1Z0aUoMTEA9hY7Q64fXZnpbGBBjoekwmbA=="],
 
-    "@cjournois/eslint-config-ts": ["@cjournois/eslint-config-ts@0.2.3", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Feslint-config-ts/-/0.2.3/eslint-config-ts-0.2.3.tgz", { "peerDependencies": { "@eslint/js": "^9 || ^10", "eslint": "^9 || ^10", "eslint-plugin-import": "^2", "eslint-plugin-react": "^7", "eslint-plugin-react-hooks": "^7", "eslint-plugin-react-refresh": "^0.5", "globals": "^17", "typescript-eslint": "^8" } }, "sha512-9Oc98yv27NpI9S5g1/FE7rcZ7G4SfxsY0HB7PhCKGkZGre2Xx6ZN0j7QtjMa6IQnLdACjd51iW3shT6yU2nvjQ=="],
+    "@cjournois/eslint-config-ts": ["@cjournois/eslint-config-ts@0.3.1", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Feslint-config-ts/-/0.3.1/eslint-config-ts-0.3.1.tgz", { "peerDependencies": { "@eslint/js": "^9 || ^10", "eslint": "^9 || ^10", "eslint-plugin-import": "^2", "eslint-plugin-react": "^7", "eslint-plugin-react-hooks": "^7", "eslint-plugin-react-refresh": "^0.5", "globals": "^17", "typescript-eslint": "^8" } }, "sha512-7Jl20kJf+oPEi+fjk6HhKGPgKErpFwsIuYL2FAIjP0WADpwqhfW53voAgKY7AtBeGJAiUprwghPD1XeJGndHXQ=="],
 
     "@cjournois/ui-components": ["@cjournois/ui-components@1.8.1", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fui-components/-/1.8.1/ui-components-1.8.1.tgz", { "dependencies": { "@base-ui/react": "1.8.0" }, "peerDependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" } }, "sha512-+BTzxX7OrDRLVSGpz7JyIXp3J/e6eTx2XWxiEUNXYHPH7GtxRxmaMJ3H8baoGySDhhUHcx/Lq8QrjM27tzo3OQ=="],
 

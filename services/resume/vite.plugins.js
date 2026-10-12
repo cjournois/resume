@@ -8,8 +8,8 @@ const RESOLVED_VIRTUAL_ID = `\0${VIRTUAL_ID}`;
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
-function collectResumeLocales() {
-	const dataDir = path.join(projectRoot, 'public/data');
+function collectResumeLocales(root) {
+	const dataDir = path.join(root, 'public/data');
 	const locales = [];
 
 	if (fs.existsSync(dataDir)) {
@@ -60,7 +60,7 @@ Sitemap: ${sitemapUrl}
 `;
 }
 
-function copyPublicStaticToDist() {
+function copyPublicStaticToDist(root) {
 	return {
 		name: 'copy-public-static-to-dist',
 
@@ -69,12 +69,12 @@ function copyPublicStaticToDist() {
 				return;
 			}
 
-			const distDir = path.join(projectRoot, 'dist');
+			const distDir = path.join(root, 'dist');
 			if (!fs.existsSync(distDir)) {
 				return;
 			}
 
-			const publicRoot = path.join(projectRoot, 'public');
+			const publicRoot = path.join(root, 'public');
 			const copyTree = (relativePath) => {
 				const src = path.join(publicRoot, relativePath);
 				const dest = path.join(distDir, relativePath);
@@ -95,7 +95,7 @@ function copyPublicStaticToDist() {
 	};
 }
 
-function resumeLocalesPlugin(siteUrl) {
+function resumeLocalesPlugin(siteUrl, root) {
 	return {
 		name: 'resume-locales',
 
@@ -111,7 +111,7 @@ function resumeLocalesPlugin(siteUrl) {
 				return undefined;
 			}
 
-			const locales = collectResumeLocales();
+			const locales = collectResumeLocales(root);
 			return `export const RESUME_LOCALES = ${JSON.stringify(locales)};`;
 		},
 
@@ -121,12 +121,12 @@ function resumeLocalesPlugin(siteUrl) {
 				return;
 			}
 
-			const distDir = path.join(projectRoot, 'dist');
+			const distDir = path.join(root, 'dist');
 			if (!fs.existsSync(distDir)) {
 				return;
 			}
 
-			const locales = collectResumeLocales();
+			const locales = collectResumeLocales(root);
 			if (locales.length === 0) {
 				return;
 			}
@@ -137,7 +137,8 @@ function resumeLocalesPlugin(siteUrl) {
 	};
 }
 
+/** `root` is the package directory holding public/ and dist/; tests point it at a scratch tree. */
 export function resumeVitePlugins(options = {}) {
-	const { siteUrl } = options;
-	return [react(), copyPublicStaticToDist(), resumeLocalesPlugin(siteUrl)];
+	const { siteUrl, root = projectRoot } = options;
+	return [react(), copyPublicStaticToDist(root), resumeLocalesPlugin(siteUrl, root)];
 }

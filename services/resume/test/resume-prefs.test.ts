@@ -10,6 +10,9 @@ import {
 	writeStoredBoolean,
 } from '@/util/prefs/resume-prefs';
 
+// JSDOM Storage maps own-property writes to stored items, so a spy must sit on the prototype to intercept calls.
+const storageProto = Object.getPrototypeOf(globalThis.localStorage) as Storage;
+
 describe('readLocalStorageString / writeLocalStorageString', () => {
 	afterEach(() => {
 		localStorage.clear();
@@ -22,19 +25,22 @@ describe('readLocalStorageString / writeLocalStorageString', () => {
 	});
 
 	it('should return null when getItem throws', () => {
-		vi.spyOn(globalThis.localStorage, 'getItem').mockImplementation(() => {
+		localStorage.setItem('k', 'v');
+		const getItem = vi.spyOn(storageProto, 'getItem').mockImplementation(() => {
 			throw new Error('blocked');
 		});
 		expect(readLocalStorageString('k')).toBeNull();
+		expect(getItem).toHaveBeenCalledTimes(1);
 	});
 
 	it('should ignore setItem failures', () => {
-		vi.spyOn(globalThis.localStorage, 'setItem').mockImplementation(() => {
+		const setItem = vi.spyOn(storageProto, 'setItem').mockImplementation(() => {
 			throw new Error('quota');
 		});
 		expect(() => {
 			writeLocalStorageString('k', 'v');
 		}).not.toThrow();
+		expect(setItem).toHaveBeenCalledTimes(1);
 	});
 });
 
@@ -127,9 +133,11 @@ describe('readStoredBoolean / writeStoredBoolean', () => {
 	});
 
 	it('should return null when getItem throws', () => {
-		vi.spyOn(globalThis.localStorage, 'getItem').mockImplementation(() => {
+		localStorage.setItem('x', 'true');
+		const getItem = vi.spyOn(storageProto, 'getItem').mockImplementation(() => {
 			throw new Error('blocked');
 		});
 		expect(readStoredBoolean('x')).toBeNull();
+		expect(getItem).toHaveBeenCalledTimes(1);
 	});
 });

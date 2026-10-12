@@ -1,18 +1,7 @@
-import { beforeEach, describe, expect, it, mock } from 'bun:test';
+import { afterAll, beforeEach, describe, expect, it } from 'bun:test';
+import { applyResumeSeo } from '@/util/seo/index';
 import type { ResumeData } from '@/util/types';
 import { mockResumeUi } from './mock-resume-ui';
-
-const siteUrlState = { value: 'https://resume.example.com' };
-
-await Promise.resolve(
-	mock.module(import.meta.resolve('../src/util/env/public-env.ts'), () => ({
-		getViteSiteUrl(): string | undefined {
-			return siteUrlState.value;
-		},
-	})),
-);
-
-const { applyResumeSeo } = await import('@/util/seo/index');
 
 const resumeData: ResumeData = {
 	name: 'Corentin Journois',
@@ -55,10 +44,20 @@ const baseSeoOptions = {
 } as const;
 
 describe('applyResumeSeo', () => {
+	const originalSiteUrl = process.env.VITE_SITE_URL;
+
 	beforeEach(() => {
-		siteUrlState.value = 'https://resume.example.com';
+		process.env.VITE_SITE_URL = 'https://resume.example.com';
 		document.head.innerHTML = '';
 		document.title = '';
+	});
+
+	afterAll(() => {
+		if (originalSiteUrl === undefined) {
+			delete process.env.VITE_SITE_URL;
+		} else {
+			process.env.VITE_SITE_URL = originalSiteUrl;
+		}
 	});
 
 	it('should set document title, description, Open Graph, Twitter, and canonical tags', () => {

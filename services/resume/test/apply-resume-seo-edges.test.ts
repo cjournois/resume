@@ -1,15 +1,8 @@
-import { beforeEach, describe, expect, it, mock } from 'bun:test';
+import { afterEach, beforeEach, describe, expect, it, mock, spyOn } from 'bun:test';
+import { applyResumeSeo } from '@/util/seo/apply-resume-seo';
+import * as canonical from '@/util/seo/canonical-url';
 import type { ResumeData } from '@/util/types';
 import { mockResumeUi } from './mock-resume-ui';
-
-/** Forces `new URL(canonical)` to fail so OG image resolution uses `personalWebsiteUrl` and `absoluteUrlFromBase` error paths. */
-await mock.module(import.meta.resolve('../src/util/seo/canonical-url.ts'), () => ({
-	buildResumeCanonicalUrl(): string {
-		return '::not-a-valid-canonical::';
-	},
-}));
-
-const { applyResumeSeo } = await import('@/util/seo/apply-resume-seo');
 
 const resumeData: ResumeData = {
 	name: 'Corentin Journois',
@@ -55,6 +48,13 @@ describe('applyResumeSeo edge cases', () => {
 	beforeEach(() => {
 		document.head.innerHTML = '';
 		document.title = '';
+		// A spy, not mock.module: module mocks are process-wide and would leak into other test files.
+		// Forces `new URL(canonical)` to fail so OG image resolution uses `personalWebsiteUrl` and `absoluteUrlFromBase` error paths.
+		spyOn(canonical, 'buildResumeCanonicalUrl').mockReturnValue('::not-a-valid-canonical::');
+	});
+
+	afterEach(() => {
+		mock.restore();
 	});
 
 	it('should omit og:image and twitter:image when favicon URL cannot be resolved', () => {

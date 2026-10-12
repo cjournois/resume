@@ -74,8 +74,11 @@ await (async (): Promise<void> => {
 		try {
 			await import(pathToFileURL(path.join(src, f)).href);
 		} catch (err) {
-			// eslint-disable-next-line no-console -- surfaced only when a src module fails coverage preload import
-			console.warn(`[bun-preload] coverage preload skipped ${n}:`, err);
+			// The Vite entry mounts on import and must refuse a page without #root; every other failure is a bug.
+			if (n === 'main.tsx' && err instanceof Error && err.message === 'Missing #root element') {
+				continue;
+			}
+			throw new Error(`[bun-preload] cannot import src/${n}`, { cause: err });
 		}
 	}
 })();

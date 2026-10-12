@@ -19,14 +19,5 @@ export default defineConfig(({ mode }) => {
 				'@': path.resolve(__dirname, './src'),
 			},
 		},
-		test: {
-			root: path.resolve(__dirname),
-			environment: 'jsdom',
-			globals: true,
-			coverage: {
-				reporter: ['text', 'text-summary'],
-				exclude: ['src/**/index.ts', '**/*.d.ts', 'test/**', 'public/**', '**/virtual-resume-locales*'],
-			},
-		},
 	};
 });

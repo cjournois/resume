@@ -2,6 +2,59 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [linkedin-export-0.2.0](https://git.journois.com/cjournois/resume/compare/0.1.1...linkedin-export-0.2.0) — 2026-10-12
+
+**Bug Fixes**
+* Add test-coverage script for CI ([88ceddf](https://git.journois.com/cjournois/resume/commit/88ceddfb647c7864bec31c89a79f8883e48a767b))
+* Include eslint.config.js in TS project for stable lint ([bd4f6fd](https://git.journois.com/cjournois/resume/commit/bd4f6fd78ec1807d41d7a7b448134e2a2ac78889))
+* Update dependency @biomejs/biome to v2.5.3 ([0d98393](https://git.journois.com/cjournois/resume/commit/0d98393219ec316691bd24ab505225a3f6ef5503))
+* Update dependency @biomejs/biome to v2.5.4 ([12a2244](https://git.journois.com/cjournois/resume/commit/12a22444ed5ef4b2a797bd64e87356156de4bc3c))
+* Update dependency @biomejs/biome to v2.5.5 ([c8227d8](https://git.journois.com/cjournois/resume/commit/c8227d8c532d74974cd2e8965423c2a9bac91f21))
+* Clear bun audit in resume services ([7a921fe](https://git.journois.com/cjournois/resume/commit/7a921fe59001fe8ec6d7aae04b429d5fbc9417c7))
+* Update dependency @biomejs/biome to v2.5.6 ([edfe26c](https://git.journois.com/cjournois/resume/commit/edfe26cfaed995b7842ecf4e0f6df874dae6a53c))
+* Update dependency @biomejs/biome to v2.5.7 ([73c2fa6](https://git.journois.com/cjournois/resume/commit/73c2fa62f07005fed7ffb49e24012734222ce4a5))
+* Update dependency @biomejs/biome to v2.5.8 ([46dede6](https://git.journois.com/cjournois/resume/commit/46dede6f45ece8f0195a1f4775265cc6756e1174))
+* Update dependency @biomejs/biome to v2.5.11 ([37322e8](https://git.journois.com/cjournois/resume/commit/37322e8b09264f3b85cd048244640c3acec18a91))
+* Update dependency bun to v1.4.0 ([5c636f1](https://git.journois.com/cjournois/resume/commit/5c636f12b4e3fea29115ba15f6c5c58e579affae))
+* Update dependency @biomejs/biome to v2.5.14 ([86e0ff4](https://git.journois.com/cjournois/resume/commit/86e0ff4bb6a8b8b671d7ca46070b28feebdc2c25))
+* Update dependency bun to v1.4.2 ([cc8683d](https://git.journois.com/cjournois/resume/commit/cc8683db16c8f15e98256a8ef4ec48f023eacc11))
+* Update dependency @biomejs/biome to v2.5.15 ([e4f93d0](https://git.journois.com/cjournois/resume/commit/e4f93d0f9ee0487c03e6efdcec8497c6480465b0))
+* Update dependency @cjournois/eslint-config-ts to ^0.2.0 ([5b21267](https://git.journois.com/cjournois/resume/commit/5b21267ee7e7913bffa402aacced471d4e34b61c))
+* Regenerate bun.lock for @cjournois/eslint-config-ts 0.2 ([124181f](https://git.journois.com/cjournois/resume/commit/124181fe685df7963d42b58bf63e0ff0fa230466))
+* Update dependency @cjournois/eslint-config-ts to ^0.3.0 ([df005f0](https://git.journois.com/cjournois/resume/commit/df005f0a4b92478c27a60844902d7599fd3cab24))
+
+**Features**
+* Add linkedin export + new title/project under resume ([297680d](https://git.journois.com/cjournois/resume/commit/297680d0506bdb767e683b0ad75dde252ea275db))
+* Add project section in export ([f9fd464](https://git.journois.com/cjournois/resume/commit/f9fd4642861682eaa3770beb5a5f2e2842688043))
+
+**Maintenance**
+* Scope each service's pipeline to its own justfile ([ed25cad](https://git.journois.com/cjournois/resume/commit/ed25cadfa380e06f26991ccd0fb41689179730b1))
+
+**Refactors**
+* Update to last org structure ([ef8c710](https://git.journois.com/cjournois/resume/commit/ef8c710c309192ee554dea066e4143cf090dd103))
+
+## [resume-helm-0.2.4](https://git.journois.com/cjournois/resume/compare/resume-helm-0.2.3...resume-helm-0.2.4) — 2026-10-12
+
+**Performance**
+* Gate probes on a startupProbe instead of fixed delays ([2209092](https://git.journois.com/cjournois/resume/commit/22090925ce1e83f58e557400b14a684dafc24a37))
+
+## [resume-0.9.0](https://git.journois.com/cjournois/resume/compare/resume-0.8.0...resume-0.9.0) — 2026-10-12
+
+**Bug Fixes**
+* Update dependency @cjournois/eslint-config-ts to ^0.2.0 ([5b21267](https://git.journois.com/cjournois/resume/commit/5b21267ee7e7913bffa402aacced471d4e34b61c))
+* Regenerate bun.lock for @cjournois/eslint-config-ts 0.2 ([124181f](https://git.journois.com/cjournois/resume/commit/124181fe685df7963d42b58bf63e0ff0fa230466))
+* Regenerate bun.lock for @cjournois/ui-components 1.8 ([9c4d092](https://git.journois.com/cjournois/resume/commit/9c4d0927021c48e013048ce3f540d5c4fd223572))
+* Revalidate resume data and index.html on every load ([9593b5d](https://git.journois.com/cjournois/resume/commit/9593b5d78970f4f114f959e9418a7e227f79b0fe))
+* Update dependency @playwright/test to v1.64.0 ([c63b90f](https://git.journois.com/cjournois/resume/commit/c63b90fd971081853f03ac0e889ef2a33c5810ee))
+* Update dependency @cjournois/eslint-config-ts to ^0.3.0 ([df005f0](https://git.journois.com/cjournois/resume/commit/df005f0a4b92478c27a60844902d7599fd3cab24))
+* Update oven/bun:1-alpine docker digest to 629e174 ([168d46f](https://git.journois.com/cjournois/resume/commit/168d46f6c2273033c6e33598463c4a06a2fa2b71))
+
+**Features**
+* Update dependency @cjournois/ui-components to v1 ([b54d61d](https://git.journois.com/cjournois/resume/commit/b54d61d02f09f23cc2c49d6f38da44c3923b4f76))
+
+**Maintenance**
+* Scope each service's pipeline to its own justfile ([ed25cad](https://git.journois.com/cjournois/resume/commit/ed25cadfa380e06f26991ccd0fb41689179730b1))
+
 ## [resume-0.8.0](https://git.journois.com/cjournois/resume/compare/resume-0.7.7...resume-0.8.0) — 2026-10-05
 
 **Bug Fixes**

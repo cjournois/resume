@@ -1,0 +1,4 @@
+# The helm unit's CI job installs from here (setup-mise stops at the nearest mise.toml); the e2e job uses the root one.
+[tools]
+helm = "3.19.0"
+shellcheck = "0.11.0"

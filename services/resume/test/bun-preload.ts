@@ -1,51 +1,9 @@
 import { mock } from 'bun:test';
-import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { JSDOM } from 'jsdom';
 
 void mock.module('virtual:resume-locales', () => ({ RESUME_LOCALES: ['en', 'fr'] as const }));
-
-function bunfigTestSectionSetsCoverageTrue(packageRoot: string): boolean {
-	let dir = path.resolve(packageRoot);
-	for (let i = 0; i < 16; i++) {
-		const file = path.join(dir, 'bunfig.toml');
-		if (existsSync(file)) {
-			let inTest = false;
-			for (const rawLine of readFileSync(file, 'utf8').split(/\r?\n/)) {
-				const t = rawLine.replace(/#.*/, '').trim();
-				if (t.startsWith('[')) {
-					inTest = /^\[\s*test\s*\]$/i.test(t);
-					continue;
-				}
-				if (inTest && /^coverage\s*=\s*true\b/i.test(t)) {
-					return true;
-				}
-			}
-		}
-		const parent = path.dirname(dir);
-		if (parent === dir) {
-			break;
-		}
-		dir = parent;
-	}
-	return false;
-}
-
-function shouldPreloadSrcForCoverage(packageRoot: string): boolean {
-	if ((process.env.npm_lifecycle_script ?? '').includes('--coverage')) {
-		return true;
-	}
-	if (process.env.BUN_TEST_PRELOAD_SRC === '1') {
-		return true;
-	}
-	for (const a of process.argv) {
-		if (a === '--coverage' || /^--coverage(?:=|$)/.test(a)) {
-			return true;
-		}
-	}
-	return bunfigTestSectionSetsCoverageTrue(packageRoot);
-}
 
 const w = new JSDOM('<!DOCTYPE html><html><head></head><body></body></html>', {
 	url: 'https://resume.example.com/en',
@@ -60,11 +18,8 @@ globalThis.Element = w.Element;
 globalThis.HTMLElement = w.HTMLElement;
 globalThis.Node = w.Node;
 
+// Every src file is imported up front so one never exercised by a test still shows in coverage as 0%.
 await (async (): Promise<void> => {
-	const packageRoot = path.join(import.meta.dirname, '..');
-	if (!shouldPreloadSrcForCoverage(packageRoot)) {
-		return;
-	}
 	const src = path.join(import.meta.dirname, '../src');
 	for (const f of new Bun.Glob('**/*.{ts,tsx}').scanSync(src)) {
 		const n = f.replaceAll('\\', '/');

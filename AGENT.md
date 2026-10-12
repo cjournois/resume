@@ -29,7 +29,7 @@ docs/
 
 ## Commands
 
-All commands use `just` from project root. Each service has its own justfile; the root one runs a recipe in every `services/*/justfile`.
+All commands use `just` from project root. Each unit has its own justfile; the root one runs a recipe in every `services/*/justfile` and `packages/*/justfile` that defines it.
 
 | Recipe | What |
 |---|---|

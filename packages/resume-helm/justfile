@@ -9,6 +9,7 @@ ci:
 
 lint:
 	helm lint resume
+	shellcheck test/render.sh
 
 test:
 	./test/render.sh

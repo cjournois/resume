@@ -1,9 +1,10 @@
 default:
     @just --list
 
-# Each service owns its justfile, so a per-unit pipeline running `just` in services/<svc> stays scoped to it.
+# Each unit owns its justfile, so a per-unit pipeline running `just` in services/<svc> or packages/<pkg> stays scoped to it.
+# A unit without the recipe (resume-helm has no coverage) is reported, not silently passed over.
 _forall recipe *args:
-    for d in services/*/; do if test -f "$d/justfile"; then just -f "$d/justfile" -d "$d" {{recipe}} {{args}} || exit 1; fi; done
+    for d in services/*/ packages/*/; do if test -f "$d/justfile"; then if just -f "$d/justfile" --summary | tr ' ' '\n' | grep -qx '{{recipe}}'; then just -f "$d/justfile" -d "$d" {{recipe}} {{args}} || exit 1; else echo "$d: no '{{recipe}}' recipe"; fi; fi; done
 
 install: (_forall "install")
 

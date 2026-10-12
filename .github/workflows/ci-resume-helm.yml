@@ -29,7 +29,8 @@ jobs:
       registry: ${{ vars.REGISTRY }}
       registry_username: cjournois
       package_owner: "cjournois"
-      skip_test: true
+      # test/render.sh asserts on rendered manifests; a chart has no line-coverage number to gate.
+      min_coverage: 0
       # For the e2e job's private-registry auth; the helm profile validates neither input.
       language: "bun"
       private_scopes: "@cjournois"

@@ -11,7 +11,7 @@ lint:
 	helm lint resume
 
 test:
-	helm template resume resume --debug > /dev/null
+	./test/render.sh
 
 build version=env_var_or_default("VERSION", ""):
 	helm package {{ if version != "" { "--version " + version } else { "" } }} resume

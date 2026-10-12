@@ -3,7 +3,7 @@
 import { parseArgs } from 'node:util';
 import { buildDesired } from './model.ts';
 import { render, SECTIONS, type Section } from './render.ts';
-import { type Locale, loadResume } from './resume.ts';
+import { type Locale, loadResume, type ResumeFile } from './resume.ts';
 
 const HELP = `linkedin-export — print resume data as paste-ready LinkedIn blocks
 
@@ -34,29 +34,57 @@ function parseSections(value: string): readonly Section[] {
 	throw new Error(`--section must be one of: all, ${SECTIONS.join(', ')} (got "${value}")`);
 }
 
-async function main(): Promise<void> {
-	const { values } = parseArgs({
-		options: {
-			locale: { type: 'string', default: 'en' },
-			section: { type: 'string', default: 'all' },
-			help: { type: 'boolean', default: false },
-		},
-	});
-
-	if (values.help) {
-		console.log(HELP);
-		return;
-	}
-
-	const locale = parseLocale(values.locale);
-	const sections = parseSections(values.section);
-
-	const resume = await loadResume(locale);
-	const desired = buildDesired(resume, locale);
-	console.log(render(sections, desired));
+export interface CliIo {
+	out: (text: string) => void;
+	err: (text: string) => void;
 }
 
-main().catch((err: unknown) => {
-	console.error(`Error: ${(err as Error).message}`);
-	process.exit(1);
-});
+export interface CliDeps {
+	io?: CliIo;
+	load?: (locale: Locale) => Promise<ResumeFile>;
+}
+
+const consoleIo: CliIo = {
+	out: (text) => {
+		console.log(text);
+	},
+	err: (text) => {
+		console.error(text);
+	},
+};
+
+/** Returns the process exit code; never throws. */
+export async function run(
+	argv: readonly string[],
+	{ io = consoleIo, load = loadResume }: CliDeps = {},
+): Promise<number> {
+	try {
+		const { values } = parseArgs({
+			args: [...argv],
+			options: {
+				locale: { type: 'string', default: 'en' },
+				section: { type: 'string', default: 'all' },
+				help: { type: 'boolean', default: false },
+			},
+		});
+
+		if (values.help) {
+			io.out(HELP);
+			return 0;
+		}
+
+		const locale = parseLocale(values.locale);
+		const sections = parseSections(values.section);
+
+		const resume = await load(locale);
+		io.out(render(sections, buildDesired(resume, locale)));
+		return 0;
+	} catch (err) {
+		io.err(`Error: ${(err as Error).message}`);
+		return 1;
+	}
+}
+
+if (import.meta.main) {
+	process.exitCode = await run(process.argv.slice(2));
+}

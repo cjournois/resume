@@ -1,4 +1,7 @@
-import { describe, expect, it } from 'bun:test';
+import { afterAll, describe, expect, it } from 'bun:test';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { buildDesired } from '../src/model.ts';
 import { render, SECTIONS } from '../src/render.ts';
 import { loadResume } from '../src/resume.ts';
@@ -14,6 +17,30 @@ describe('loadResume', () => {
 		const resume = await loadResume('fr');
 		expect(resume.about.length).toBeGreaterThan(0);
 		expect(resume.education.length).toBeGreaterThan(0);
+	});
+
+	describe('with an invalid file', () => {
+		const dir = mkdtempSync(path.join(tmpdir(), 'linkedin-export-'));
+		afterAll(() => {
+			rmSync(dir, { recursive: true, force: true });
+		});
+
+		it('should reject when the file does not exist', async () => {
+			// Arrange
+			const missing = path.join(dir, 'missing.json');
+
+			// Act + Assert
+			await expect(loadResume('en', missing)).rejects.toThrow(`Resume data not found at ${missing}`);
+		});
+
+		it('should reject when a required field is missing', async () => {
+			// Arrange
+			const file = path.join(dir, 'no-summary.json');
+			writeFileSync(file, JSON.stringify({ about: 'x', work: [], education: [], skills: [], sideProjects: [] }));
+
+			// Act + Assert
+			await expect(loadResume('fr', file)).rejects.toThrow('Invalid resume data: fr/resume.json: missing "summary"');
+		});
 	});
 });
 

@@ -1,0 +1,4 @@
+[test]
+preload = ["./test/bun-preload.ts"]
+# Mirrors min_coverage in .github/workflows/ci-linkedin-export.yml.
+coverageThreshold = { lines = 0.95, functions = 0.95 }

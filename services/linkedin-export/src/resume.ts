@@ -86,8 +86,7 @@ function validate(data: unknown, source: string): ResumeFile {
 	return d as unknown as ResumeFile;
 }
 
-export async function loadResume(locale: Locale): Promise<ResumeFile> {
-	const path = resumeDataPath(locale);
+export async function loadResume(locale: Locale, path = resumeDataPath(locale)): Promise<ResumeFile> {
 	const file = Bun.file(path);
 	if (!(await file.exists())) {
 		throw new Error(`Resume data not found at ${path}`);

@@ -23,7 +23,7 @@ bun run format --locale en
 bun run format --locale en --section about | pbcopy
 ```
 
-Options: `--locale en|fr`, `--section all|headline|about|experience|education|skills`,
+Options: `--locale en|fr`, `--section all|headline|about|experience|education|skills|projects`,
 `--help`.
 
 ## What maps where

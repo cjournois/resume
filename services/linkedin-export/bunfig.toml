@@ -1,4 +1,4 @@
 [test]
 preload = ["./test/bun-preload.ts"]
-# Mirrors min_coverage in .github/workflows/ci-linkedin-export.yml.
+# Per file, owned by this repo: a well-covered total must not hide an untested file. CI gates the total at 95.
 coverageThreshold = { lines = 0.95, functions = 0.95 }

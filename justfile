@@ -1,10 +1,10 @@
 default:
     @just --list
 
-# Each unit owns its justfile, so a per-unit pipeline running `just` in services/<svc> or packages/<pkg> stays scoped to it.
-# A unit without the recipe (resume-helm has no coverage) is reported, not silently passed over.
+# Runs a recipe in every unit that defines it. A unit without the recipe is skipped; a justfile that does
+# not parse fails, and so does a unit whose recipe fails.
 _forall recipe *args:
-    for d in services/*/ packages/*/; do if test -f "$d/justfile"; then if just -f "$d/justfile" --summary | tr ' ' '\n' | grep -qx '{{recipe}}'; then just -f "$d/justfile" -d "$d" {{recipe}} {{args}} || exit 1; else echo "$d: no '{{recipe}}' recipe"; fi; fi; done
+    for d in packages/*/ services/*/; do [ -f "$d/justfile" ] || continue; summary=$(just -f "$d/justfile" --summary) || { echo "$d/justfile does not parse" >&2; exit 1; }; if printf '%s\n' $summary | grep -qx -- '{{recipe}}'; then just -f "$d/justfile" -d "$d" {{recipe}} {{args}} || exit 1; fi; done
 
 install: (_forall "install")
 

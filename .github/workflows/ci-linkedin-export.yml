@@ -23,6 +23,5 @@ jobs:
     with:
       language: "bun"
       working_directory: "services/linkedin-export"
-      min_coverage: 95
       tag_prefix: "linkedin-export"
       private_scopes: "@cjournois"

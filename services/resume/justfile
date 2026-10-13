@@ -13,14 +13,17 @@ lint:
 lint-fix:
 	bun run lint-fix
 
-test:
+# Every suite: the browser tier rides along, so `just test` stays the whole local gate.
+test: && e2e-ui
 	bun run test
 
+# The same non-browser suites with the per-file floor; CI runs `e2e-ui` as its own step.
 test-coverage:
 	bun run test-coverage
 
-build:
-	bun run build
-
+# The ui e2e tier, run by CI's "Run UI e2e" step.
 e2e-ui:
 	bun run e2e-ui
+
+build:
+	bun run build

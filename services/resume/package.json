@@ -7,8 +7,8 @@
     "start": "vite",
     "lint": "biome check . && eslint .",
     "lint-fix": "biome check --write . && eslint . --fix",
-    "test": "bun test --parallel=1 && bun run e2e-ui",
-    "test-coverage": "bun test --parallel=1 --coverage --coverage-reporter=text && bun run e2e-ui",
+    "test": "bun test --parallel=1",
+    "test-coverage": "bun test --parallel=1 --coverage --coverage-reporter=text",
     "e2e-ui": "playwright test",
     "build": "rm -rf dist && tsc -b && vite build"
   },

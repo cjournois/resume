@@ -19,7 +19,7 @@ jobs:
   pipeline:
     name: CI Pipeline
     runs-on: ci-runner
-    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/unit.yml@4.6.1
+    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/unit.yml@5.0.0
     with:
       language: "bun"
       working_directory: "services/linkedin-export"

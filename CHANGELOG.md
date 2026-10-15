@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [linkedin-export-0.2.1](https://git.journois.com/cjournois/resume/compare/linkedin-export-0.2.0...linkedin-export-0.2.1) — 2026-10-15
+
+**Bug Fixes**
+* Update dependency @types/bun to v1.4.3 ([daea1d6](https://git.journois.com/cjournois/resume/commit/daea1d640c27cf85b8486524c685e4725777d66f))
+
+## [resume-helm-0.3.0](https://git.journois.com/cjournois/resume/compare/resume-helm-0.2.4...resume-helm-0.3.0) — 2026-10-15
+
+**Bug Fixes**
+* Update dependency helm to v3.22.0 ([9e83bb0](https://git.journois.com/cjournois/resume/commit/9e83bb092369e4cf2cd413bb5897c6e41c2405a1))
+
+**Features**
+* Update dependency helm to v4 ([371ead7](https://git.journois.com/cjournois/resume/commit/371ead7e857e09aa3763e9e981289d5171d14c91))
+
+## [resume-0.9.1](https://git.journois.com/cjournois/resume/compare/resume-0.9.0...resume-0.9.1) — 2026-10-15
+
+**Bug Fixes**
+* Update dependency @types/bun to v1.4.3 ([daea1d6](https://git.journois.com/cjournois/resume/commit/daea1d640c27cf85b8486524c685e4725777d66f))
+
 ## [linkedin-export-0.2.0](https://git.journois.com/cjournois/resume/compare/0.1.1...linkedin-export-0.2.0) — 2026-10-12
 
 **Bug Fixes**

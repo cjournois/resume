@@ -1,10 +1,10 @@
 # `window_days` must track the cron interval, or a week of changes goes unmutated.
-# The off-round minute is deliberate: simultaneous crons queue on the shared runners.
+# Cron slot: docs/components/ci-schedules.md in cjournois/workspace (two runner slots forge-wide).
 
 name: "quality"
 on:
   schedule:
-    - cron: "20 0 * * 1"
+    - cron: "20 6 * * 2"
   workflow_dispatch:
     inputs:
       units:

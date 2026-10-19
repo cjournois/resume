@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-helm-0.3.1](https://git.journois.com/cjournois/resume/compare/resume-helm-0.3.0...resume-helm-0.3.1) — 2026-10-19
+
+**Bug Fixes**
+* Update dependency helm to v4.3.1 ([8d6f468](https://git.journois.com/cjournois/resume/commit/8d6f4680d98bd9c4dccaca1d5551717cd90810dc))
+
+## [resume-0.9.2](https://git.journois.com/cjournois/resume/compare/resume-0.9.1...resume-0.9.2) — 2026-10-19
+
+**Bug Fixes**
+* Update nginx:stable-alpine docker digest to ed84151 ([6ba4b34](https://git.journois.com/cjournois/resume/commit/6ba4b3465f2b28428a78bf2a554aa15481551e2c))
+* Update dependency @playwright/test to v1.64.1 ([6f3f27e](https://git.journois.com/cjournois/resume/commit/6f3f27ed7a3c9b7e7be79b1a538b5646f2a0edd6))
+* Update nginx:stable-alpine docker digest to 9703642 ([8b8c938](https://git.journois.com/cjournois/resume/commit/8b8c9381e838e3fd5ed73618920fe21f229d8b05))
+
 ## [linkedin-export-0.2.1](https://git.journois.com/cjournois/resume/compare/linkedin-export-0.2.0...linkedin-export-0.2.1) — 2026-10-15
 
 **Bug Fixes**

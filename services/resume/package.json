@@ -13,7 +13,7 @@
     "build": "rm -rf dist && tsc -b && vite build"
   },
   "dependencies": {
-    "@cjournois/ui-components": "^1.0.0",
+    "@cjournois/ui-components": "^2.0.0",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "lucide-react": "^1.7.0",
@@ -23,8 +23,8 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.2",
-    "@cjournois/biome-config-ts": "^0.1.1",
-    "@cjournois/eslint-config-ts": "^1.0.0",
+    "@cjournois/biome-config-ts": "^1.0.0",
+    "@cjournois/eslint-config-ts": "^1.0.2",
     "@eslint-react/eslint-plugin": "^5.28.2",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.64.1",

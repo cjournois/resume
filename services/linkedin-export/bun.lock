@@ -6,8 +6,8 @@
       "name": "@cjournois/linkedin-export",
       "devDependencies": {
         "@biomejs/biome": "2.6.2",
-        "@cjournois/biome-config-ts": "^0.1.1",
-        "@cjournois/eslint-config-ts": "^1.0.0",
+        "@cjournois/biome-config-ts": "^1.0.0",
+        "@cjournois/eslint-config-ts": "^1.0.2",
         "@types/bun": "1.4.3",
         "eslint": "^10.13.0",
         "typescript": "~6.0.0",
@@ -73,9 +73,9 @@
 
     "@cacheable/utils": ["@cacheable/utils@2.5.0", "", { "dependencies": { "hashery": "^1.5.1", "keyv": "^5.6.0" } }, "sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA=="],
 
-    "@cjournois/biome-config-ts": ["@cjournois/biome-config-ts@0.1.1", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fbiome-config-ts/-/0.1.1/biome-config-ts-0.1.1.tgz", { "peerDependencies": { "@biomejs/biome": "^2" } }, "sha512-qRkLJxKxi9KFVRKHNY+9YGOsNZYT2GB6/Sb4Cd1zn551727tDAPv1Z0aUoMTEA9hY7Q64fXZnpbGBBjoekwmbA=="],
+    "@cjournois/biome-config-ts": ["@cjournois/biome-config-ts@1.0.0", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fbiome-config-ts/-/1.0.0/biome-config-ts-1.0.0.tgz", { "peerDependencies": { "@biomejs/biome": "^2.6.0" } }, "sha512-7lHtJJJozzjxHQVc8/Foag23yVeXuFe1x+/LC/wPicV6vd0suseakrL0P+4vaxlyDO/cI8rBXj79nphSZ40MjA=="],
 
-    "@cjournois/eslint-config-ts": ["@cjournois/eslint-config-ts@1.0.0", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Feslint-config-ts/-/1.0.0/eslint-config-ts-1.0.0.tgz", { "peerDependencies": { "@eslint-react/eslint-plugin": "^5", "@eslint/js": "^9 || ^10", "eslint": "^9 || ^10", "eslint-plugin-import-x": "^4", "eslint-plugin-react-hooks": "^7", "eslint-plugin-react-refresh": "^0.5", "globals": "^17", "typescript-eslint": "^8" } }, "sha512-OmjGYLcFRr9CulBiv4Fxj+5chky5bkoZHoR+b6FXwlsB8UFkl0dCAEVvws1NmzGreehjqZYgKEA4Zf7mqEMplQ=="],
+    "@cjournois/eslint-config-ts": ["@cjournois/eslint-config-ts@1.0.2", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Feslint-config-ts/-/1.0.2/eslint-config-ts-1.0.2.tgz", { "peerDependencies": { "@eslint-react/eslint-plugin": "^5", "@eslint/js": "^9 || ^10", "eslint": "^9 || ^10", "eslint-plugin-import-x": "^4", "eslint-plugin-react-hooks": "^7", "eslint-plugin-react-refresh": "^0.5", "globals": "^17", "typescript-eslint": "^8" } }, "sha512-MnLqmnQGkxx0wG1pQMUMpnudh7GxaWekUX9KAFRnWYInbAEvxbtoRqSIcOPEGSftzHecMW4Z+a9hrO+bZwl+lQ=="],
 
     "@emnapi/core": ["@emnapi/core@1.10.0", "", { "dependencies": { "@emnapi/wasi-threads": "1.2.1", "tslib": "^2.4.0" } }, "sha512-yq6OkJ4p82CAfPl0u9mQebQHKPJkY7WrIuk205cTYnYe+k2Z8YBh11FrbRG/H6ihirqcacOgl2BIO8oyMQLeXw=="],
 

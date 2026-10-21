@@ -28,14 +28,14 @@ Options: `--locale en|fr`, `--section all|headline|about|experience|education|sk
 
 ## What maps where
 
-| LinkedIn field | Source |
-|---|---|
-| Headline | `about` |
-| About | `summary` |
-| Experience (per role) | `work[]` — title, company, dates, description + achievements, skills |
-| Education | `education[]` — degree, school, dates |
-| Skills | `skills[]` + each role's `work[].skills` (deduped) |
-| Projects | `sideProjects[]` — name, dates, description, skills, url (hidden ones excluded) |
+| LinkedIn field        | Source                                                                          |
+| --------------------- | ------------------------------------------------------------------------------- |
+| Headline              | `about`                                                                         |
+| About                 | `summary`                                                                       |
+| Experience (per role) | `work[]` — title, company, dates, description + achievements, skills            |
+| Education             | `education[]` — degree, school, dates                                           |
+| Skills                | `skills[]` + each role's `work[].skills` (deduped)                              |
+| Projects              | `sideProjects[]` — name, dates, description, skills, url (hidden ones excluded) |
 
 ## Locale note
 

@@ -2,6 +2,34 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [linkedin-export-0.3.0](https://git.journois.com/cjournois/resume/compare/linkedin-export-0.2.1...linkedin-export-0.3.0) — 2026-10-22
+
+**Bug Fixes**
+* Update dependency @biomejs/biome to v2.6.2 ([62b6f65](https://git.journois.com/cjournois/resume/commit/62b6f653567b2a71b7d10a0594e422096d082946))
+* Drop baseUrl for TypeScript 6 ([aae49b8](https://git.journois.com/cjournois/resume/commit/aae49b83ca9bf6563c8ed54f7602c2e46a582145))
+
+**Features**
+* Update dependency typescript to v6 ([1a1a4ab](https://git.journois.com/cjournois/resume/commit/1a1a4abf32a6ba0661a06aa3891cfb2df4c4d899))
+
+**Maintenance**
+* Move eslint to 10 in linkedin-export ([c49fe63](https://git.journois.com/cjournois/resume/commit/c49fe6398c0460b9eae2c6627b36c22f587b2684))
+* Adopt eslint-config-ts 1.0.0 and eslint 10 ([5599086](https://git.journois.com/cjournois/resume/commit/55990866fb0a35004c9785fd0d754de9fb3f6549))
+* Adopt the library 2026-10-21 releases ([aae6972](https://git.journois.com/cjournois/resume/commit/aae6972e02871560308627dc9bda2fcc0af4e738))
+
+## [resume-0.10.0](https://git.journois.com/cjournois/resume/compare/resume-0.9.2...resume-0.10.0) — 2026-10-22
+
+**Bug Fixes**
+* Update dependency @biomejs/biome to v2.6.2 ([62b6f65](https://git.journois.com/cjournois/resume/commit/62b6f653567b2a71b7d10a0594e422096d082946))
+* Drop baseUrl for TypeScript 6 ([aae49b8](https://git.journois.com/cjournois/resume/commit/aae49b83ca9bf6563c8ed54f7602c2e46a582145))
+* Update nginx:stable-alpine docker digest to c59d1f8 ([38abc07](https://git.journois.com/cjournois/resume/commit/38abc07d732d3ddf2078bc4d92f9278d5a905392))
+
+**Features**
+* Update dependency typescript to v6 ([1a1a4ab](https://git.journois.com/cjournois/resume/commit/1a1a4abf32a6ba0661a06aa3891cfb2df4c4d899))
+
+**Maintenance**
+* Adopt eslint-config-ts 1.0.0 and eslint 10 ([5599086](https://git.journois.com/cjournois/resume/commit/55990866fb0a35004c9785fd0d754de9fb3f6549))
+* Adopt the library 2026-10-21 releases ([aae6972](https://git.journois.com/cjournois/resume/commit/aae6972e02871560308627dc9bda2fcc0af4e738))
+
 ## [resume-helm-0.3.1](https://git.journois.com/cjournois/resume/compare/resume-helm-0.3.0...resume-helm-0.3.1) — 2026-10-19
 
 **Bug Fixes**

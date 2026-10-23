@@ -27,19 +27,8 @@ export default defineConfig(
 		},
 	},
 	{
-		// Context files co-locate the Provider component and the consumer hook.
-		files: ['src/context/**/*.tsx'],
-		rules: {
-			'react-refresh/only-export-components': 'off',
-		},
-	},
-	{
 		files: ['test/**/*.ts', 'test/**/*.tsx'],
 		rules: {
-			'import/no-extraneous-dependencies': [
-				'error',
-				{ devDependencies: ['**/*.test.ts', '**/*.test.tsx', 'test/**/*.ts', 'test/**/*.tsx'] },
-			],
 			// Tests feed malformed values to validators and swap window prototype methods on purpose.
 			'@typescript-eslint/no-unnecessary-type-assertion': 'off',
 			'@typescript-eslint/unbound-method': 'off',

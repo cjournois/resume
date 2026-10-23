@@ -13,8 +13,8 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.2",
-    "@cjournois/biome-config-ts": "^1.0.0",
-    "@cjournois/eslint-config-ts": "^1.0.2",
+    "@cjournois/biome-config-ts": "^2.0.0",
+    "@cjournois/eslint-config-ts": "^2.0.0",
     "@types/bun": "1.4.4",
     "eslint": "^10.13.0",
     "typescript": "~6.0.0"

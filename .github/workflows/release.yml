@@ -13,7 +13,7 @@ jobs:
   release:
     name: Release
     runs-on: ci-runner
-    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/release.yml@5.0.0
+    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/release.yml@5.1.0
     with:
       release_username: cjournois
       units: ${{ inputs.units }}

@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [linkedin-export-0.3.1](https://git.journois.com/cjournois/resume/compare/linkedin-export-0.3.0...linkedin-export-0.3.1) — 2026-10-28
+
+**Bug Fixes**
+* Keep test helpers out of coverage ([9d2cdf0](https://git.journois.com/cjournois/resume/commit/9d2cdf0d9409c94343e8414ca855d3fd3bd112b6))
+* Update dependency @types/bun to v1.4.4 ([9cdc56a](https://git.journois.com/cjournois/resume/commit/9cdc56a3b7693f5bf4f95ee65973a1e54f98ee81))
+* Update dependency @biomejs/biome to v2.6.3 ([101d32e](https://git.journois.com/cjournois/resume/commit/101d32e5960e63289236a996c48608a2d1d3d8e9))
+
+**Maintenance**
+* Drop the ESLint plugins the 2.0 shared configs replaced ([7628009](https://git.journois.com/cjournois/resume/commit/76280097a521e3ee9f97d7c4120704b2d2d11c73))
+
+## [resume-0.10.1](https://git.journois.com/cjournois/resume/compare/resume-0.10.0...resume-0.10.1) — 2026-10-28
+
+**Bug Fixes**
+* Update oven/bun:1-alpine docker digest to 4cf82f5 ([3a8c5d8](https://git.journois.com/cjournois/resume/commit/3a8c5d88f24034b1c3bc431be5badf392008745c))
+* Update nginx:stable-alpine docker digest to 47928bf ([65fd215](https://git.journois.com/cjournois/resume/commit/65fd2151f047e81f5bf959db03ae2a708f6dbb8b))
+* Update dependency @types/bun to v1.4.4 ([9cdc56a](https://git.journois.com/cjournois/resume/commit/9cdc56a3b7693f5bf4f95ee65973a1e54f98ee81))
+* Update dependency @biomejs/biome to v2.6.3 ([101d32e](https://git.journois.com/cjournois/resume/commit/101d32e5960e63289236a996c48608a2d1d3d8e9))
+
+**Maintenance**
+* Drop the ESLint plugins the 2.0 shared configs replaced ([7628009](https://git.journois.com/cjournois/resume/commit/76280097a521e3ee9f97d7c4120704b2d2d11c73))
+
 ## [linkedin-export-0.3.0](https://git.journois.com/cjournois/resume/compare/linkedin-export-0.2.1...linkedin-export-0.3.0) — 2026-10-22
 
 **Bug Fixes**

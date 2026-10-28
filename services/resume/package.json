@@ -13,13 +13,10 @@
     "build": "rm -rf dist && tsc -b && vite build"
   },
   "dependencies": {
-    "@cjournois/ui-components": "^2.0.0",
-    "clsx": "^2.1.1",
-    "cmdk": "^1.1.1",
-    "lucide-react": "^1.7.0",
+    "@cjournois/ui-components": "^2.1.0",
+    "iconoir-react": "^7.11.1",
     "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "tailwind-merge": "^3.0.0"
+    "react-dom": "^19.2.4"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.3",

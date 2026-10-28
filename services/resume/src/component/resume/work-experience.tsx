@@ -1,8 +1,7 @@
 import { Badge, Card } from '@cjournois/ui-components';
-import { ExternalLink } from 'lucide-react';
+import { OpenNewWindow } from 'iconoir-react';
 import { Section } from '@/component/ui/section';
 import type { ResumeData, ResumeUiWorkStrings } from '@/util/types';
-import { cn } from '@/util/utils';
 
 type WorkExperienceItem = ResumeData['work'][number];
 type WorkBadges = readonly string[];
@@ -19,7 +18,7 @@ const BadgeList = ({ ariaLabel, className, badges }: BadgeListProps) => {
 	}
 
 	return (
-		<ul aria-label={ariaLabel} className={cn('inline-flex list-none gap-x-1 p-0', className)}>
+		<ul aria-label={ariaLabel} className={`list-none p-0 ${className}`}>
 			{badges.map((badge) => (
 				<li key={badge}>
 					<Badge className="align-middle text-[11px] print:px-1 print:py-0.5 print:text-[8px] print:leading-tight">
@@ -57,7 +56,7 @@ const CompanyLink = ({ company, url, websiteAriaTemplate }: CompanyLinkProps) =>
 		target="_blank"
 	>
 		{company}
-		<ExternalLink aria-hidden="true" className="ml-1 size-3" />
+		<OpenNewWindow aria-hidden="true" className="ml-1 size-3" />
 	</a>
 );
 
@@ -102,7 +101,7 @@ const WorkExperienceCard = ({ ariaTechnologies, showDetails = false, uiWork, wor
 					) : null}
 				</div>
 				<div className="mt-2">
-					<BadgeList ariaLabel={ariaTechnologies} badges={badges} className="flex-wrap gap-1 sm:hidden" />
+					<BadgeList ariaLabel={ariaTechnologies} badges={badges} className="flex flex-wrap gap-1 sm:hidden" />
 				</div>
 				{showDetails && skills && skills.length > 0 ? (
 					<ul aria-label={ariaTechnologies} className="mt-3 flex list-none flex-wrap gap-1 p-0">

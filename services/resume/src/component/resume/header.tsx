@@ -1,5 +1,5 @@
 import { Avatar, Button } from '@cjournois/ui-components';
-import { GlobeIcon, MailIcon, MapPinIcon, PhoneIcon } from 'lucide-react';
+import { Globe, Mail, MapPin, Phone } from 'iconoir-react';
 import type React from 'react';
 import { ForgejoIcon } from '@/component/icons/forgejo-icon';
 import { GitHubIcon } from '@/component/icons/github-icon';
@@ -10,9 +10,9 @@ const ICON_MAP: Record<IconType, React.ComponentType<React.SVGProps<SVGSVGElemen
 	github: GitHubIcon,
 	linkedin: LinkedInIcon,
 	forgejo: ForgejoIcon,
-	globe: GlobeIcon,
-	mail: MailIcon,
-	phone: PhoneIcon,
+	globe: Globe,
+	mail: Mail,
+	phone: Phone,
 } as const;
 
 function isIconType(value: string): value is IconType {
@@ -33,7 +33,7 @@ const LocationLink = ({ location, locationLink }: LocationLinkProps) => (
 			rel="noopener noreferrer"
 			target="_blank"
 		>
-			<MapPinIcon aria-hidden="true" className="size-3" />
+			<MapPin aria-hidden="true" className="size-3" />
 			{location}
 		</a>
 	</p>

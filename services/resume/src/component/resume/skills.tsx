@@ -1,7 +1,6 @@
 import { Badge } from '@cjournois/ui-components';
 import { Section } from '@/component/ui/section';
 import type { ResumeData } from '@/util/types';
-import { cn } from '@/util/utils';
 
 type SkillsList = ResumeData['skills'];
 
@@ -16,7 +15,10 @@ interface SkillsGridProps extends SkillsListProps {
 }
 
 const SkillsGrid = ({ ariaSkillsBySection, skills, className, showDetails = false }: SkillsGridProps) => (
-	<div aria-label={ariaSkillsBySection} className={cn('grid grid-cols-1 gap-2 md:grid-cols-2', className)}>
+	<div
+		aria-label={ariaSkillsBySection}
+		className={['grid grid-cols-1 gap-2 md:grid-cols-2', className].filter(Boolean).join(' ')}
+	>
 		{skills.map((skillSection) => (
 			<article key={skillSection.section} className="p-2 print:break-inside-avoid print:p-1">
 				<h3 className="mb-2 text-sm font-semibold tracking-tight text-foreground/90">{skillSection.section}</h3>

@@ -1,8 +1,7 @@
 import { Badge, Card } from '@cjournois/ui-components';
-import { ExternalLink } from 'lucide-react';
+import { OpenNewWindow } from 'iconoir-react';
 import { Section } from '@/component/ui/section';
 import type { ResumeData, ResumeUiStrings } from '@/util/types';
-import { cn } from '@/util/utils';
 
 interface ProjectLinkProps {
 	readonly linkOpensNewTab: string;
@@ -25,7 +24,7 @@ const ProjectLink = ({ linkOpensNewTab, title, url }: ProjectLinkProps) => {
 				target="_blank"
 			>
 				{title}
-				<ExternalLink aria-hidden="true" className="ml-1 size-3" />
+				<OpenNewWindow aria-hidden="true" className="ml-1 size-3" />
 			</a>
 			<div aria-hidden="true" className="hidden font-mono text-xs underline print:visible">
 				{url.replace('https://', '').replace('www.', '').replace('/', '')}
@@ -46,7 +45,10 @@ const ProjectBadgeList = ({ ariaProjectTags, badges, className }: ProjectBadgeLi
 	}
 
 	return (
-		<ul aria-label={ariaProjectTags} className={cn('inline-flex list-none flex-wrap gap-x-1 gap-y-1 p-0', className)}>
+		<ul
+			aria-label={ariaProjectTags}
+			className={['inline-flex list-none flex-wrap gap-x-1 gap-y-1 p-0', className].filter(Boolean).join(' ')}
+		>
 			{badges.map((badge) => (
 				<li key={badge}>
 					<Badge className="align-middle text-[11px] print:px-1 print:py-0.5 print:text-[8px] print:leading-tight">

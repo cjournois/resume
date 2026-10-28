@@ -15,11 +15,13 @@ export function installCommandPaletteDomStubs(): void {
 			}
 		} as unknown as typeof ResizeObserver;
 	}
-	// Base UI and cmdk schedule work through the bare globals, which Bun only has on the JSDOM window.
+	// Base UI schedules work through the bare globals, which Bun only has on the JSDOM window.
 	if (typeof globalThis.requestAnimationFrame === 'undefined') {
 		globalThis.requestAnimationFrame = window.requestAnimationFrame.bind(window);
 		globalThis.cancelAnimationFrame = window.cancelAnimationFrame.bind(window);
 	}
+	// Base UI's list walks focusable nodes with a TreeWalker, which reads the bare `NodeFilter`.
+	globalThis.NodeFilter ??= window.NodeFilter;
 	window.HTMLElement.prototype.scrollIntoView ??= () => {
 		/* stub */
 	};

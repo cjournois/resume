@@ -1,14 +1,6 @@
-import { IconButton } from '@cjournois/ui-components';
-import { CommandIcon, X } from 'lucide-react';
+import { type CommandItem, CommandPalette, IconButton } from '@cjournois/ui-components';
+import { KeyCommand } from 'iconoir-react';
 import * as React from 'react';
-import {
-	CommandDialog,
-	CommandEmpty,
-	CommandGroup,
-	CommandInput,
-	CommandItem,
-	CommandList,
-} from '@/component/ui/command';
 import {
 	readLocalStorageString,
 	resolveInitialThemeMode,
@@ -49,7 +41,6 @@ export const CommandMenu = ({
 	const [open, setOpen] = React.useState(false);
 	const [isMac, setIsMac] = React.useState(false);
 	const [themeMode, setThemeMode] = React.useState<UiThemeMode>('system');
-	const searchInputRef = React.useRef<HTMLInputElement>(null);
 
 	React.useEffect(() => {
 		setIsMac(window.navigator.userAgent.includes('Mac'));
@@ -96,21 +87,65 @@ export const CommandMenu = ({
 		setThemeMode(nextMode);
 	}, []);
 
-	const closeMenu = React.useCallback(() => {
-		setOpen(false);
-	}, []);
-
-	React.useEffect(() => {
-		if (!open) {
-			return undefined;
+	const items: CommandItem[] = [
+		{
+			id: 'print',
+			label: commandStrings.print,
+			group: commandStrings.groupActions,
+			keywords: commandKeywords.print,
+			onSelect: () => {
+				window.print();
+			},
+		},
+		...links.map(({ url, title }) => ({
+			id: `link-${url}`,
+			label: title,
+			group: commandStrings.groupLinks,
+			keywords: [url.replace(/^https?:\/\//, '')],
+			onSelect: () => {
+				window.open(url, '_blank');
+			},
+		})),
+	];
+	if (settings.length > 0 || locales.length > 0) {
+		const group = commandStrings.groupSettings;
+		for (const { mode, label, keywords } of [
+			{ mode: 'light' as const, label: commandStrings.themeLight, keywords: commandKeywords.themeLight },
+			{ mode: 'dark' as const, label: commandStrings.themeDark, keywords: commandKeywords.themeDark },
+		]) {
+			items.push({
+				id: `theme-${mode}`,
+				label: `${label}${themeMode === mode ? commandStrings.currentSuffix : ''}`,
+				group,
+				keywords: [...keywords, mode],
+				onSelect: () => {
+					applyThemeMode(mode);
+				},
+			});
 		}
-		const id = window.requestAnimationFrame(() => {
-			searchInputRef.current?.focus();
-		});
-		return () => {
-			window.cancelAnimationFrame(id);
-		};
-	}, [open]);
+		for (const { code, label } of locales) {
+			items.push({
+				id: `lang-${code}`,
+				label: `${commandStrings.languagePrefix}${label}${code === currentLocale ? commandStrings.currentSuffix : ''}`,
+				group,
+				keywords: ['language', 'locale', 'lang', code],
+				onSelect: () => {
+					if (onSelectLocale && code !== currentLocale) {
+						onSelectLocale(code);
+					}
+				},
+			});
+		}
+		for (const setting of settings) {
+			items.push({
+				id: `setting-${setting.title}`,
+				label: setting.title,
+				group,
+				keywords: ['toggle', 'skill'],
+				onSelect: setting.onSelect,
+			});
+		}
+	}
 
 	return (
 		<>
@@ -125,7 +160,7 @@ export const CommandMenu = ({
 
 			<IconButton
 				className="fixed bottom-4 right-4 rounded-full shadow-2xl xl:hidden print:hidden"
-				icon={<CommandIcon className="my-6 size-6" />}
+				icon={<KeyCommand className="my-6 size-6" />}
 				label={commandStrings.openMenuAria}
 				variant="secondary"
 				onClick={() => {
@@ -133,104 +168,17 @@ export const CommandMenu = ({
 				}}
 			/>
 
-			<CommandDialog label={commandStrings.openMenuAria} open={open} onOpenChange={setOpen}>
-				<div className="flex items-center gap-2 px-3 pb-1 pt-3 sm:px-4 sm:pt-4">
-					<CommandInput ref={searchInputRef} placeholder={commandStrings.searchPlaceholder} />
-					<IconButton
-						className="shrink-0"
-						icon={<X className="size-4" />}
-						label={closeDialogAria}
-						size="sm"
-						variant="ghost"
-						onClick={closeMenu}
-					/>
-				</div>
-
-				<CommandList>
-					<CommandEmpty>{commandStrings.empty}</CommandEmpty>
-
-					<CommandGroup heading={commandStrings.groupActions}>
-						<CommandItem
-							keywords={[...commandKeywords.print]}
-							value="print"
-							onSelect={() => {
-								closeMenu();
-								window.print();
-							}}
-						>
-							{commandStrings.print}
-						</CommandItem>
-					</CommandGroup>
-
-					<CommandGroup heading={commandStrings.groupLinks}>
-						{links.map(({ url, title }) => (
-							<CommandItem
-								key={url}
-								keywords={[title, url.replace(/^https?:\/\//, '')]}
-								value={url}
-								onSelect={() => {
-									closeMenu();
-									window.open(url, '_blank');
-								}}
-							>
-								{title}
-							</CommandItem>
-						))}
-					</CommandGroup>
-
-					{settings.length > 0 || locales.length > 0 ? (
-						<CommandGroup heading={commandStrings.groupSettings}>
-							{[
-								{ mode: 'light' as const, label: commandStrings.themeLight, keywords: commandKeywords.themeLight },
-								{ mode: 'dark' as const, label: commandStrings.themeDark, keywords: commandKeywords.themeDark },
-							].map(({ mode, label, keywords }) => (
-								<CommandItem
-									key={mode}
-									keywords={[...keywords, mode]}
-									value={`theme-${mode}`}
-									onSelect={() => {
-										applyThemeMode(mode);
-										closeMenu();
-									}}
-								>
-									{label}
-									{themeMode === mode ? commandStrings.currentSuffix : ''}
-								</CommandItem>
-							))}
-							{locales.map(({ code, label }) => (
-								<CommandItem
-									key={code}
-									keywords={['language', 'locale', 'lang', code, label]}
-									value={`lang-${code}`}
-									onSelect={() => {
-										if (onSelectLocale && code !== currentLocale) {
-											onSelectLocale(code);
-										}
-										closeMenu();
-									}}
-								>
-									{commandStrings.languagePrefix}
-									{label}
-									{code === currentLocale ? commandStrings.currentSuffix : ''}
-								</CommandItem>
-							))}
-							{settings.map((setting) => (
-								<CommandItem
-									key={setting.title}
-									keywords={[setting.title, 'toggle', 'skill']}
-									value={setting.title}
-									onSelect={() => {
-										closeMenu();
-										setting.onSelect();
-									}}
-								>
-									{setting.title}
-								</CommandItem>
-							))}
-						</CommandGroup>
-					) : null}
-				</CommandList>
-			</CommandDialog>
+			<CommandPalette
+				closeLabel={closeDialogAria}
+				emptyLabel={commandStrings.empty}
+				items={items}
+				label={commandStrings.openMenuAria}
+				open={open}
+				placeholder={commandStrings.searchPlaceholder}
+				onClose={() => {
+					setOpen(false);
+				}}
+			/>
 		</>
 	);
 };

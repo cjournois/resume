@@ -15,12 +15,28 @@
     <meta name="twitter:card" content="summary_large_image" />
     <!-- RT_SEO_INJECT -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script
-      defer
-      src="https://umami.journois.com/script.js"
-      data-website-id="34058b9e-ff8f-4d0f-b171-5b6dd08a88cd"
-      data-domains="cjournois.com"
-    ></script>
+    <script>
+      // The document load is already in Traefik's access log; this reports
+      // client-side route changes as GET /_pv/<route>, which Grafana counts.
+      (() => {
+        let last = location.pathname + location.search;
+        const report = () => {
+          const page = location.pathname + location.search;
+          if (page === last) return;
+          last = page;
+          fetch("/_pv" + page, { keepalive: true, credentials: "omit" }).catch(() => {});
+        };
+        for (const method of ["pushState", "replaceState"]) {
+          const original = history[method];
+          history[method] = function (...args) {
+            const result = original.apply(this, args);
+            report();
+            return result;
+          };
+        }
+        addEventListener("popstate", report);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

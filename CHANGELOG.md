@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.10.2](https://git.journois.com/cjournois/resume/compare/resume-0.10.1...resume-0.10.2) — 2026-10-29
+
+**Bug Fixes**
+* Pin the bun image to the mise version ([d7abcac](https://git.journois.com/cjournois/resume/commit/d7abcac93e0b66792e9faccdad05c4051ae8c3c9))
+
+**Refactors**
+* Use the library's CommandPalette and iconoir, drop cmdk, lucide, clsx and tailwind-merge ([3e416b1](https://git.journois.com/cjournois/resume/commit/3e416b1707c142647a02fd04b2228d60bd53dbdb))
+
 ## [linkedin-export-0.3.1](https://git.journois.com/cjournois/resume/compare/linkedin-export-0.3.0...linkedin-export-0.3.1) — 2026-10-28
 
 **Bug Fixes**

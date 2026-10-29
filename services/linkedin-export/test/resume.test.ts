@@ -58,6 +58,19 @@ describe('buildDesired', () => {
 		expect(desired.experience.length).toBe(resume.work.length);
 	});
 
+	it('should fold achievements into the role description as bullets', async () => {
+		const resume = await loadResume('en');
+		const role = resume.work[0];
+		const work = [
+			{ ...role, description: 'Ran ops.', achievements: ['Cut costs', 'Shipped X'] },
+			{ ...role, description: 'Ran ops.', achievements: [] },
+		];
+
+		const desired = buildDesired({ ...resume, work }, 'en');
+
+		expect(desired.experience.map((e) => e.description)).toEqual(['Ran ops.\n\n• Cut costs\n• Shipped X', 'Ran ops.']);
+	});
+
 	it('should dedupe skills across top-level and per-role lists', async () => {
 		const resume = await loadResume('en');
 		const desired = buildDesired(resume, 'en');

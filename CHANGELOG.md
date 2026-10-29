@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [linkedin-export-0.3.2](https://git.journois.com/cjournois/resume/compare/linkedin-export-0.3.1...linkedin-export-0.3.2) — 2026-10-29
+
+**Bug Fixes**
+* Update dependency @biomejs/biome to v2.6.4 ([8689558](https://git.journois.com/cjournois/resume/commit/8689558d6313bb2a22d050215af54433e35d16ac))
+
+## [resume-0.11.0](https://git.journois.com/cjournois/resume/compare/resume-0.10.2...resume-0.11.0) — 2026-10-29
+
+**Bug Fixes**
+* Update nginx:stable-alpine docker digest to 0e52bd0 ([6945f66](https://git.journois.com/cjournois/resume/commit/6945f66a35b58c7e4d2ecaa80a4ca16ff1a672a4))
+* Update dependency @biomejs/biome to v2.6.4 ([8689558](https://git.journois.com/cjournois/resume/commit/8689558d6313bb2a22d050215af54433e35d16ac))
+
+**Features**
+* Report page views to Traefik instead of Umami ([6689797](https://git.journois.com/cjournois/resume/commit/668979728e79941d6f6ed27f2228a56013afc457))
+
 ## [resume-0.10.2](https://git.journois.com/cjournois/resume/compare/resume-0.10.1...resume-0.10.2) — 2026-10-29
 
 **Bug Fixes**

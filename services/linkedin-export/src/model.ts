@@ -37,7 +37,6 @@ function dateRange(start: string, end: string | null, present: string): string {
 	return `${start} – ${end ?? present}`;
 }
 
-/** LinkedIn has one description box per role; fold our achievements into it as bullets. */
 function workDescription(w: WorkEntry): string {
 	const parts = [w.description];
 	if (w.achievements.length > 0) {
@@ -78,7 +77,6 @@ export function buildDesired(resume: ResumeFile, locale: Locale): DesiredProfile
 			dateRange: dateRange(e.start, e.end, present),
 		})),
 		skills: unique([...resume.skills, ...resume.work.flatMap((w) => w.skills ?? [])]),
-		// Hidden projects are kept off the public resume, so keep them out of the export too.
 		projects: resume.sideProjects.filter((p) => !p.hidden).map((p) => project(p, present)),
 	};
 }

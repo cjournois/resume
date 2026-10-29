@@ -10,7 +10,6 @@ import {
 	writeStoredBoolean,
 } from '@/util/prefs/resume-prefs';
 
-// JSDOM Storage maps own-property writes to stored items, so a spy must sit on the prototype to intercept calls.
 const storageProto = Object.getPrototypeOf(globalThis.localStorage) as Storage;
 
 describe('readLocalStorageString / writeLocalStorageString', () => {

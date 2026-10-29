@@ -10,7 +10,6 @@ export default defineConfig(({ mode }) => {
 		build: {
 			outDir: path.resolve(__dirname, 'dist'),
 			emptyOutDir: true,
-			// Kept apart from public/assets so only hashed files are cached as immutable.
 			assetsDir: 'static',
 		},
 		plugins: resumeVitePlugins({ siteUrl: env.VITE_SITE_URL }),

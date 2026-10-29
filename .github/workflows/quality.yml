@@ -1,5 +1,3 @@
-# `window_days` must track the cron interval, or a week of changes goes unmutated.
-# Cron slot: docs/components/ci-schedules.md in cjournois/workspace (two runner slots forge-wide).
 
 name: "quality"
 on:

@@ -7,7 +7,6 @@ export default defineConfig(
 	},
 	...config,
 	{
-		// CLI entrypoint: stdout/stderr is the program's output channel, not debug noise.
 		files: ['src/index.ts'],
 		rules: {
 			'no-console': 'off',

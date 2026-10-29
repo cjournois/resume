@@ -3,7 +3,6 @@ import { EN, FR, s, sectionTitles } from './fixtures/strings';
 
 const PLACEHOLDER = s(EN, 'command.searchPlaceholder');
 
-// WARN: the shortcut toggles, so a retry must re-check visibility — a blind second press closes the dialog.
 async function openMenu(page: Page): Promise<void> {
 	const search = page.getByPlaceholder(PLACEHOLDER);
 	await expect(async () => {

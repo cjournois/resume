@@ -72,7 +72,6 @@ export const CommandMenu = ({
 		const apply = () => {
 			const nextResolvedTheme = themeMode === 'system' ? (media.matches ? 'dark' : 'light') : themeMode;
 			document.documentElement.classList.toggle('dark', nextResolvedTheme === 'dark');
-			// The library reads `data-cj-theme`, not the `dark` class; both must move together.
 			document.documentElement.dataset.cjTheme = nextResolvedTheme;
 		};
 		apply();

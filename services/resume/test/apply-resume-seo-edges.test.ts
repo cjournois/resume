@@ -48,8 +48,6 @@ describe('applyResumeSeo edge cases', () => {
 	beforeEach(() => {
 		document.head.innerHTML = '';
 		document.title = '';
-		// A spy, not mock.module: module mocks are process-wide and would leak into other test files.
-		// Forces `new URL(canonical)` to fail so OG image resolution uses `personalWebsiteUrl` and `absoluteUrlFromBase` error paths.
 		spyOn(canonical, 'buildResumeCanonicalUrl').mockReturnValue('::not-a-valid-canonical::');
 	});
 

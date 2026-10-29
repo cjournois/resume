@@ -87,7 +87,6 @@ describe('Header', () => {
 		expect(container.querySelector(`a[href="${href}"]`)).not.toBeNull();
 	});
 
-	// Avatar mounts its <img> only after load, which jsdom never fires, so initials show.
 	it('should render avatar initials while the image is unloaded', () => {
 		const { container } = render(<Header resumeData={baseResumeData} />);
 		expect(container.querySelector('.cj-avatar__fallback')?.textContent).toBe('JD');

@@ -1,4 +1,3 @@
-// Read from the shipped ui.json so a wording tweak doesn't break specs that prove nothing about rendering.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,7 +16,6 @@ function load(locale: string): Record<string, unknown> {
 	return parsed;
 }
 
-/** Throws on a missing key: Playwright reads `{ name: undefined }` as no filter, so a typo would match anything. */
 export function s(locale: string, path: string): string {
 	let node: unknown = load(locale);
 	for (const key of path.split('.')) {

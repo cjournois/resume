@@ -19,7 +19,6 @@ afterEach(() => {
 	}
 });
 
-/** A package tree with resume data for `locales`, and a dist/ the build already wrote. */
 function packageRoot(locales: string[], { dist = true } = {}): string {
 	const root = mkdtempSync(join(tmpdir(), 'resume-plugins-'));
 	roots.push(root);
@@ -27,7 +26,6 @@ function packageRoot(locales: string[], { dist = true } = {}): string {
 		mkdirSync(join(root, 'public/data', locale), { recursive: true });
 		writeFileSync(join(root, 'public/data', locale, 'resume.json'), '{}');
 	}
-	// A directory without resume.json is not a locale.
 	mkdirSync(join(root, 'public/data/drafts'), { recursive: true });
 	if (dist) {
 		mkdirSync(join(root, 'dist'));

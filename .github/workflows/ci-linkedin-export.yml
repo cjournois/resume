@@ -1,5 +1,4 @@
 name: "ci: linkedin-export"
-# A check unit: no registry_username or image_name, so it is linted and tested but never published.
 on:
   push:
     branches: [main]

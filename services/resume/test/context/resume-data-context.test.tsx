@@ -44,9 +44,7 @@ afterEach(() => {
 
 describe('useResumeDataContext', () => {
 	it('should throw when used outside ResumeDataProvider', () => {
-		spyOn(console, 'error').mockImplementation(() => {
-			/* React reports the render error; the assertion is on the throw. */
-		});
+		spyOn(console, 'error').mockImplementation(() => {});
 
 		expect(() => render(<LocaleProbe />)).toThrow('useResumeDataContext must be used within ResumeDataProvider');
 	});

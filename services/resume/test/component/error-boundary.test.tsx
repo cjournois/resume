@@ -4,9 +4,7 @@ import { fireEvent, render } from '../testing-library';
 
 let consoleErrorSpy: ReturnType<typeof spyOn>;
 beforeAll(() => {
-	consoleErrorSpy = spyOn(console, 'error').mockImplementation(() => {
-		/* stub */
-	});
+	consoleErrorSpy = spyOn(console, 'error').mockImplementation(() => {});
 });
 afterAll(() => {
 	(consoleErrorSpy as { mockRestore: () => void }).mockRestore();

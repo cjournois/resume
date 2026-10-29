@@ -137,7 +137,6 @@ function resumeLocalesPlugin(siteUrl, root) {
 	};
 }
 
-/** `root` is the package directory holding public/ and dist/; tests point it at a scratch tree. */
 export function resumeVitePlugins(options = {}) {
 	const { siteUrl, root = projectRoot } = options;
 	return [react(), copyPublicStaticToDist(root), resumeLocalesPlugin(siteUrl, root)];

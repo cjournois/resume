@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Renders the chart with default and overridden values and asserts on the manifests.
 set -euo pipefail
 
 chart="$(cd "$(dirname "$0")/../resume" && pwd)"
@@ -9,7 +8,6 @@ render() {
 	helm template resume "$chart" --namespace web "$@"
 }
 
-# expect <label> <manifest> <line that must appear verbatim>
 expect() {
 	if grep -qxF -- "$3" <<<"$2"; then
 		echo "ok   $1"

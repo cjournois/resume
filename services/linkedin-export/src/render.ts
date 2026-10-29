@@ -34,7 +34,6 @@ function projectBlock(p: DesiredProject): string {
 	return lines.join('\n');
 }
 
-// Keyed by Section, so adding a section without a renderer is a type error.
 const RENDERERS: Record<Section, (p: DesiredProfile) => string> = {
 	headline: (p) => `${header('HEADLINE')}\n${p.headline}`,
 	about: (p) => `${header('ABOUT')}\n${p.about}`,

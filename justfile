@@ -1,8 +1,7 @@
 default:
     @just --list
 
-# Runs a recipe in every unit that defines it. A unit without the recipe is skipped; a justfile that does
-# not parse fails, and so does a unit whose recipe fails.
+# Runs a recipe in every unit that defines it; fails on a justfile that does not parse or a failing recipe.
 _forall recipe *args:
     for d in packages/*/ services/*/; do [ -f "$d/justfile" ] || continue; summary=$(just -f "$d/justfile" --summary) || { echo "$d/justfile does not parse" >&2; exit 1; }; if printf '%s\n' $summary | grep -qx -- '{{recipe}}'; then just -f "$d/justfile" -d "$d" {{recipe}} {{args}} || exit 1; fi; done
 

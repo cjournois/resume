@@ -26,19 +26,15 @@ describe('loadResume', () => {
 		});
 
 		it('should reject when the file does not exist', async () => {
-			// Arrange
 			const missing = path.join(dir, 'missing.json');
 
-			// Act + Assert
 			await expect(loadResume('en', missing)).rejects.toThrow(`Resume data not found at ${missing}`);
 		});
 
 		it('should reject when a required field is missing', async () => {
-			// Arrange
 			const file = path.join(dir, 'no-summary.json');
 			writeFileSync(file, JSON.stringify({ about: 'x', work: [], education: [], skills: [], sideProjects: [] }));
 
-			// Act + Assert
 			await expect(loadResume('fr', file)).rejects.toThrow('Invalid resume data: fr/resume.json: missing "summary"');
 		});
 	});

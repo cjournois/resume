@@ -3,7 +3,6 @@ import enUi from '../public/data/en/ui.json';
 import { installCommandPaletteDomStubs } from './dom-stubs';
 import { findByText } from './testing-library';
 
-// main.tsx renders on import, so each case loads a fresh instance through a distinct query string.
 function loadEntrypoint(instance: string): Promise<unknown> {
 	return import(`../src/main.tsx?${instance}`);
 }

@@ -1,6 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
 
-/** Dedicated port so the ui tier never collides with a dev server or the full tier's forward. */
 const E2E_PORT = 4311;
 
 export default defineConfig({
@@ -15,7 +14,6 @@ export default defineConfig({
 		trace: 'on-first-retry',
 	},
 	projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
-	// No API to mock: the resume reads /data/<locale>/*.json out of public/, which vite serves.
 	webServer: {
 		command: `bunx vite --port ${E2E_PORT} --strictPort`,
 		url: `http://localhost:${E2E_PORT}`,

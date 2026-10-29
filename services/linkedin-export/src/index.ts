@@ -1,5 +1,3 @@
-// LinkedIn has no self-serve API to write profile sections, so this formats for manual paste.
-
 import { parseArgs } from 'node:util';
 import { buildDesired } from './model.ts';
 import { render, SECTIONS, type Section } from './render.ts';
@@ -53,7 +51,6 @@ const consoleIo: CliIo = {
 	},
 };
 
-/** Returns the process exit code; never throws. */
 export async function run(
 	argv: readonly string[],
 	{ io = consoleIo, load = loadResume }: CliDeps = {},

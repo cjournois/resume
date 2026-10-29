@@ -1,5 +1,3 @@
-// Mirrors the raw file, not the app's `ResumeData`, which merges ui/masterdata and renames `description` to `summary`.
-
 import { join } from 'node:path';
 
 export type Locale = 'en' | 'fr';
@@ -56,7 +54,6 @@ function assert(condition: unknown, message: string): asserts condition {
 	}
 }
 
-/** Deliberately narrow: a missing `summary` must fail here, not surface as an empty LinkedIn field. */
 function validate(data: unknown, source: string): ResumeFile {
 	assert(data && typeof data === 'object', `${source} is not an object`);
 	const d = data as Record<string, unknown>;

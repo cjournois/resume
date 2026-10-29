@@ -13,12 +13,10 @@ globalThis.window = w;
 globalThis.document = w.document;
 globalThis.navigator = w.navigator;
 globalThis.localStorage = w.localStorage;
-// The library uses bare `instanceof Element`, and Bun's global scope has no DOM constructors.
 globalThis.Element = w.Element;
 globalThis.HTMLElement = w.HTMLElement;
 globalThis.Node = w.Node;
 
-// Every src file is imported up front so one never exercised by a test still shows in coverage as 0%.
 await (async (): Promise<void> => {
 	const src = path.join(import.meta.dirname, '../src');
 	for (const f of new Bun.Glob('**/*.{ts,tsx}').scanSync(src)) {
@@ -29,7 +27,6 @@ await (async (): Promise<void> => {
 		try {
 			await import(pathToFileURL(path.join(src, f)).href);
 		} catch (err) {
-			// The Vite entry mounts on import and must refuse a page without #root; every other failure is a bug.
 			if (n === 'main.tsx' && err instanceof Error && err.message === 'Missing #root element') {
 				continue;
 			}

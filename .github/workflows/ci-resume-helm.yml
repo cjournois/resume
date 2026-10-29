@@ -1,6 +1,4 @@
 name: "ci: resume-helm"
-# Runs on PRs: its e2e job is the only one that builds the image and deploys the chart, so it is
-# the real check for the chart, Containerfile and e2e/. Publishing still needs a tag or `[publish]`.
 on:
   push:
     branches: [main]
@@ -31,7 +29,6 @@ jobs:
       package_owner: "cjournois"
       # test/render.sh asserts on rendered manifests; a chart has no line-coverage number to gate.
       min_coverage: 0
-      # For the e2e job's private-registry auth; the helm profile validates neither input.
       language: "bun"
       private_scopes: "@cjournois"
     secrets:

@@ -10,7 +10,6 @@ import { act, cleanup, fireEvent, render, waitFor } from './testing-library';
 
 const publicDir = path.join(import.meta.dirname, '../public');
 
-/** Serves the real `public/data` files, failing any path listed in `failing`. */
 function servePublicData(failing: readonly string[] = []) {
 	return vi.spyOn(globalThis, 'fetch').mockImplementation(((input: RequestInfo | URL) => {
 		const url = typeof input === 'string' ? input : input instanceof URL ? input.pathname : input.url;

@@ -241,7 +241,7 @@
         "k3s",
         "Helm"
       ],
-      "description": "Plateforme auto-hébergée d'agents LLM autonomes sur des modèles Ollama locaux. Les agents poursuivent des objectifs en texte libre dans des sandboxes isolés, et un juge promeut les compétences vérifiées dans une bibliothèque partagée. Un proxy de sortie Rust injecte les identifiants en transit et garde les secrets hors des agents. Une mémoire à récupération hybride est partagée entre Claude Code et Cursor. Un poste Claude Code permanent dans le cluster et un agent événement-vers-PR relisent, corrigent et ouvrent des pull requests.",
+      "description": "Plateforme auto-hébergée d'agents LLM autonomes sur des modèles Ollama locaux. Les agents poursuivent des objectifs en texte libre dans des sandboxes isolés, et un juge promeut les compétences vérifiées dans une bibliothèque partagée. Un proxy de sortie Rust injecte les identifiants en transit et garde les secrets hors des agents. Une mémoire à récupération hybride est partagée entre toutes les sessions Claude Code. Un poste Claude Code permanent dans le cluster et un agent événement-vers-PR relisent, corrigent et ouvrent des pull requests.",
       "url": null,
       "start": "2026",
       "end": null

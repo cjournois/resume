@@ -241,7 +241,7 @@
         "k3s",
         "Helm"
       ],
-      "description": "Self-hosted platform for autonomous LLM agents on local Ollama models. Agents pursue plain-text goals in isolated sandboxes, and a judge promotes verified skills into a shared library. A credential-injecting Rust egress proxy keeps secrets out of agents. Shared hybrid-retrieval memory spans Claude Code and Cursor. An always-on in-cluster Claude Code workstation and an event-to-PR agent review, fix and open pull requests.",
+      "description": "Self-hosted platform for autonomous LLM agents on local Ollama models. Agents pursue plain-text goals in isolated sandboxes, and a judge promotes verified skills into a shared library. A credential-injecting Rust egress proxy keeps secrets out of agents. Shared hybrid-retrieval memory spans every Claude Code session. An always-on in-cluster Claude Code workstation and an event-to-PR agent review, fix and open pull requests.",
       "url": null,
       "start": "2026",
       "end": null

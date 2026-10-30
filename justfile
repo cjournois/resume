@@ -26,10 +26,6 @@ up:
 down:
     docker compose down
 
-# Print resume data as paste-ready LinkedIn blocks (e.g. --locale fr --section about).
-linkedin-export *args:
-    cd services/linkedin-export && bun run format {{args}}
-
 # Run the Playwright smoke test against an already-running site (kind via `just e2e-full`).
 test-e2e:
     just -d e2e -f e2e/justfile test

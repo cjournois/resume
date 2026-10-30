@@ -24,7 +24,6 @@ packages/
 docs/
   architecture.md          # Component map
   components/              # One doc per buildable unit
-  users/                   # Career-positioning content (job offers, letters) — agents skip
 ```
 
 ## Commands
@@ -56,6 +55,6 @@ Locales are read at build time from `services/resume/public/data/*/resume.json` 
 - Proprietary license (SPDX `UNLICENSED`)
 - Helm chart is published as an OCI artifact to `registry.journois.com` per the meta-repo's per-unit semver tag convention (`resume-<version>`, `resume-helm-<version>`)
 
-## Job offers live in the workspace
+## Public face of `cjournois/career`
 
-Offers, application letters and the employer registry are in the workspace at `docs/offers/`, with the `analyze-job-offer` and `create-job-offer-letter` skills that write them. This repo holds the resume only; those skills read `services/resume/public/data/` from here.
+This repo is the public face: the resume at cjournois.com. `cjournois/career` is the private face, with job applications, letters, the employer registry and public tenders, plus the skills that write them. Career reads `services/resume/public/data/{fr,en}/resume.json` from here as its single source of truth; nothing from career (employers, salaries, letters, tenders) is ever written back into this repo.

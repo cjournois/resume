@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-helm-0.3.2](https://git.journois.com/cjournois/resume/compare/resume-helm-0.3.1...resume-helm-0.3.2) — 2026-11-02
+
+**Refactors**
+* Strip comments ([b7c84d5](https://git.journois.com/cjournois/resume/commit/b7c84d5a4598aeb23ecd680054223bce3d42796f))
+
+## [resume-0.11.1](https://git.journois.com/cjournois/resume/compare/resume-0.11.0...resume-0.11.1) — 2026-11-02
+
+**Bug Fixes**
+* Drop Cursor from the memory line ([eed217b](https://git.journois.com/cjournois/resume/commit/eed217b8544b324a5eca718b1fefb33cd8d56a5c))
+* Upgrade Alpine packages in the runtime image ([b236bfa](https://git.journois.com/cjournois/resume/commit/b236bfa2d8df95ff8e864bb9ddebd8c48e7b4a99))
+
+**Refactors**
+* Strip comments ([b7c84d5](https://git.journois.com/cjournois/resume/commit/b7c84d5a4598aeb23ecd680054223bce3d42796f))
+
 ## [linkedin-export-0.3.2](https://git.journois.com/cjournois/resume/compare/linkedin-export-0.3.1...linkedin-export-0.3.2) — 2026-10-29
 
 **Bug Fixes**

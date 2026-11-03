@@ -4,7 +4,7 @@
   "location": "Rouen, France",
   "locationLink": "https://www.google.com/maps/place/rouen",
   "about": "Architecte Technique",
-  "summary": "Architecte technique depuis 2023, 7 ans dans l'industrie (pharmaceutique, verrerie, portuaire). Conçoit des architectures qui relient des systèmes existants (machines legacy, OPC UA, MES) à des plateformes modernes, et les fait adopter par les équipes : standards, templates, CI/CD. Référent technique d'une équipe de 10 personnes sur 3 à 4 clients grands comptes, en relation directe avec les clients sur environ la moitié des missions. A industrialisé en interne une plateforme LLM avec mémoire et serveur MCP. Basé à Rouen, ouvert au full remote.",
+  "summary": "Architecte technique depuis 2023, 7 ans dans l'industrie (pharmaceutique, verrerie, portuaire). Conçoit des architectures qui relient des systèmes existants (machines legacy, OPC UA, MES) à des plateformes modernes, et les fait adopter par les équipes : standards, templates, CI/CD. Référent technique d'une équipe de 10 personnes sur 3 à 4 clients grands comptes, en relation directe avec les clients sur environ la moitié des missions. A industrialisé en interne une plateforme LLM avec mémoire et serveur MCP, et conçoit l'infrastructure interne sur OVHcloud (bare metal, Public Cloud). Basé à Rouen, ouvert au full remote.",
   "avatarUrl": "https://avatars.githubusercontent.com/u/44445341?v=4",
   "personalWebsiteUrl": "https://cjournois.com/en",
   "contact": {
@@ -57,7 +57,8 @@
         "Définition des standards d'architecture, des templates réutilisables et des pipelines CI/CD, adoptés par toute l'équipe.",
         "Arbitrage des choix techniques sur 3 à 4 clients simultanés, et leur traduction en enjeux métier auprès des clients.",
         "Industrialisation d'une plateforme d'IA générative (LLM, RAG) avec mémoire long et court terme sur PostgreSQL/pgvector et serveur MCP personnalisé — initiative R&D interne pour réduire la perte de connaissance et accélérer l'accès à l'information.",
-        "Conception et chiffrage de la migration de l'infrastructure interne, d'un serveur OVH unique vers un cluster k3s dynamique sur OVHcloud (nœuds créés à la demande via OpenTofu, haute disponibilité).",
+        "Conception et chiffrage de la migration de l'infrastructure interne, d'un serveur bare metal OVHcloud unique vers un cluster k3s dynamique sur OVHcloud Public Cloud (nœuds créés à la demande via OpenTofu, haute disponibilité).",
+        "Renforcement en cours de la sécurité réseau de l'entreprise : accès distant par VPN et filtrage DNS.",
         "Définition des critères d'évaluation et conduite des entretiens techniques et professionnels.",
         "Refonte des workflows de livraison de l'équipe pour tenir compte de l'évolution du rôle de développeur."
       ],
@@ -79,6 +80,9 @@
         "OIDC",
         "Kubernetes",
         "OVHcloud",
+        "OpenTofu",
+        "VPN",
+        "Filtrage DNS",
         "Docker",
         "REST",
         "OpenAPI",

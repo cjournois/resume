@@ -4,7 +4,7 @@
   "location": "Rouen, France",
   "locationLink": "https://www.google.com/maps/place/rouen",
   "about": "Technical Architect",
-  "summary": "Technical architect since 2023, with 7 years in industry (pharma, glass manufacturing, port operations). Designs architectures that connect existing systems (legacy machines, OPC UA, MES) to modern platforms, and gets teams to adopt them through standards, templates and CI/CD. Technical lead for a team of 10 across 3 to 4 enterprise clients, in direct contact with clients on roughly half of engagements. Industrialized an internal LLM platform with memory and an MCP server. Based in Rouen, open to fully remote.",
+  "summary": "Technical architect since 2023, with 7 years in industry (pharma, glass manufacturing, port operations). Designs architectures that connect existing systems (legacy machines, OPC UA, MES) to modern platforms, and gets teams to adopt them through standards, templates and CI/CD. Technical lead for a team of 10 across 3 to 4 enterprise clients, in direct contact with clients on roughly half of engagements. Industrialized an internal LLM platform with memory and an MCP server, and designs internal infrastructure on OVHcloud (bare metal, Public Cloud). Based in Rouen, open to fully remote.",
   "avatarUrl": "https://avatars.githubusercontent.com/u/44445341?v=4",
   "personalWebsiteUrl": "https://cjournois.com/en",
   "contact": {
@@ -57,7 +57,8 @@
         "Defined architecture standards, reusable templates and CI/CD pipelines, adopted team-wide.",
         "Made technical trade-offs across 3 to 4 concurrent clients and translated them into business terms for client stakeholders.",
         "Industrialized a Generative AI platform (LLM, RAG) with long- and short-term memory on PostgreSQL/pgvector and a custom MCP server — internal R&D initiative to reduce knowledge loss and accelerate time-to-information.",
-        "Designed and costed the migration of internal infrastructure from a single OVH server to a dynamic k3s cluster on OVHcloud (on-demand nodes via OpenTofu, high availability).",
+        "Designed and costed the migration of internal infrastructure from a single OVHcloud bare-metal server to a dynamic k3s cluster on OVHcloud Public Cloud (on-demand nodes via OpenTofu, high availability).",
+        "Hardening the company's network security, in progress: VPN remote access and DNS filtering.",
         "Defined evaluation criteria and conducted technical and professional interviews.",
         "Redesigned the team's delivery workflows to account for the developer's evolving role."
       ],
@@ -79,6 +80,9 @@
         "OIDC",
         "Kubernetes",
         "OVHcloud",
+        "OpenTofu",
+        "VPN",
+        "DNS filtering",
         "Docker",
         "REST",
         "OpenAPI",

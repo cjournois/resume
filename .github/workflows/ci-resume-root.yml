@@ -1,0 +1,21 @@
+name: "ci: resume-root"
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "services/**"
+      - "packages/**"
+  pull_request:
+    paths-ignore:
+      - "services/**"
+      - "packages/**"
+  workflow_dispatch:
+
+jobs:
+  pipeline:
+    name: CI Pipeline
+    uses: cjournois/reusable-pipeline/.github/workflows/unit.yml@7.0.3
+    with:
+      working_directory: "."
+      min_coverage: 0 # the root's own checks; each unit gates its coverage in its own caller
+    secrets: inherit

@@ -1,3 +1,4 @@
+# WARN: `window_days` must track the cron interval, or a week of changes goes unmutated.
 
 name: "quality"
 on:
@@ -5,26 +6,35 @@ on:
     - cron: "20 6 * * 2"
   workflow_dispatch:
     inputs:
+      scope:
+        description: "window (the last window_days of commits) or full (every mutant, split into shards)"
+        type: choice
+        options: [window, full]
+        default: window
       units:
-        description: "Components to check (comma-separated working_directory paths or tag prefixes). Empty = all."
+        description: "Units to check, comma-separated directory names. Empty = all."
         type: string
         default: ""
-      scope:
-        description: "window (the last window_days of commits) or full (everything -- expect large units to time out)"
-        type: string
-        default: "window"
 
 jobs:
-  quality:
-    name: Quality
-    runs-on: ci-runner
-    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/quality.yml@5.4.0
+  resume:
+    if: ${{ !inputs.units || contains(format(',{0},', inputs.units), ',resume,') }}
+    uses: cjournois/reusable-pipeline/.github/workflows/quality.yml@7.0.3
     with:
-      units: ${{ inputs.units }}
+      working_directory: services/resume
       scope: ${{ inputs.scope || 'window' }}
       window_days: 7
-      registry: ${{ vars.REGISTRY }}
       registry_username: cjournois
       private_scopes: "@cjournois"
-    secrets:
-      registry_token: ${{ secrets.BOT_REGISTRY_TOKEN }}
+    secrets: inherit
+
+  resume-helm:
+    if: ${{ !inputs.units || contains(format(',{0},', inputs.units), ',resume-helm,') }}
+    uses: cjournois/reusable-pipeline/.github/workflows/quality.yml@7.0.3
+    with:
+      working_directory: packages/resume-helm
+      scope: ${{ inputs.scope || 'window' }}
+      window_days: 7
+      registry_username: cjournois
+      private_scopes: "@cjournois"
+    secrets: inherit

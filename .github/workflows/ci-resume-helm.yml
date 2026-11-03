@@ -2,7 +2,7 @@ name: "ci: resume-helm"
 on:
   push:
     branches: [main]
-    tags: ["resume-helm-*"]
+    tags: ["resume-helm-[0-9]*"]
     paths:
       - "packages/resume-helm/**"
       - "services/resume/**"
@@ -19,18 +19,9 @@ on:
 jobs:
   pipeline:
     name: CI Pipeline
-    runs-on: ci-runner
-    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/unit.yml@5.4.0
+    uses: cjournois/reusable-pipeline/.github/workflows/unit.yml@7.0.3
     with:
       working_directory: "packages/resume-helm"
-      tag_prefix: "resume-helm"
-      registry: ${{ vars.REGISTRY }}
       registry_username: cjournois
-      package_owner: "cjournois"
-      # test/render.sh asserts on rendered manifests; a chart has no line-coverage number to gate.
-      min_coverage: 0
-      language: "bun"
       private_scopes: "@cjournois"
-    secrets:
-      registry_token: ${{ secrets.PERSONAL_FORGEJO_TOKEN }}
-      release_token: ${{ secrets.PERSONAL_FORGEJO_TOKEN }}
+    secrets: inherit

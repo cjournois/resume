@@ -12,10 +12,8 @@ on:
 jobs:
   release:
     name: Release
-    runs-on: ci-runner
-    uses: https://git.journois.com/cjournois/reusable-pipeline/.github/workflows/release.yml@5.4.0
+    uses: cjournois/reusable-pipeline/.github/workflows/release.yml@7.0.3
     with:
       release_username: cjournois
       units: ${{ inputs.units }}
-    secrets:
-      release_token: ${{ secrets.PERSONAL_FORGEJO_TOKEN }}
+    secrets: inherit

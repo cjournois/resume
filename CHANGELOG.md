@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.12.0](https://git.journois.com/cjournois/resume/compare/resume-0.11.1...resume-0.12.0) — 2026-11-04
+
+**Bug Fixes**
+* State the English level as B2 ([228ffba](https://git.journois.com/cjournois/resume/commit/228ffbaff6a961f5c1624a42599e101f65f80367))
+
+**Features**
+* Show the OVHcloud stack and the network security work ([fbcd515](https://git.journois.com/cjournois/resume/commit/fbcd51573753789f6e2e78562519391245d64739))
+* Serve each locale its own HTML head and a sitemap ([11cbee0](https://git.journois.com/cjournois/resume/commit/11cbee0de58409c636c6e42b118f3e7ef3e6fd38))
+
 ## [resume-helm-0.3.2](https://git.journois.com/cjournois/resume/compare/resume-helm-0.3.1...resume-helm-0.3.2) — 2026-11-02
 
 **Refactors**

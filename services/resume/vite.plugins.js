@@ -2,6 +2,7 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { buildResumeHead, resumeHeadToHtml } from './src/util/seo/resume-head.ts';
 
 const VIRTUAL_ID = 'virtual:resume-locales';
 const RESOLVED_VIRTUAL_ID = `\0${VIRTUAL_ID}`;
@@ -58,6 +59,49 @@ Allow: /
 
 Sitemap: ${sitemapUrl}
 `;
+}
+
+const MANAGED_HEAD_LINE =
+	/^[ \t]*<(?:title>.*<\/title>|meta name="(?:description|author|twitter:(?:title|description|image))"[^>]*>|meta property="og:(?:title|description|url|locale|locale:alternate|image|image:alt)"[^>]*>|link rel="(?:canonical|alternate)"[^>]*>)\r?\n/gm;
+
+function readJson(file) {
+	return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
+
+function hreflangDefaultLocale(root, locales) {
+	const masterdataPath = path.join(root, 'public/data/masterdata.json');
+	const fromMasterdata = fs.existsSync(masterdataPath) ? readJson(masterdataPath)?.default?.locale : undefined;
+	return [fromMasterdata, 'en'].find((code) => locales.includes(code)) ?? locales[0];
+}
+
+function renderLocaleIndexHtml(template, head) {
+	const viewport = /^[ \t]*<meta name="viewport"[^>]*>\r?\n/m;
+	if (!viewport.test(template)) {
+		throw new Error('index.html has no viewport meta to anchor the locale head after');
+	}
+
+	return template
+		.replace(MANAGED_HEAD_LINE, '')
+		.replace(/<html lang="[^"]*">/, `<html lang="${head.lang}">`)
+		.replace(viewport, (line) => `${line}${resumeHeadToHtml(head)}\n`);
+}
+
+function writeLocaleIndexHtml(root, distDir, siteUrl, locales) {
+	const templatePath = path.join(distDir, 'index.html');
+	if (!fs.existsSync(templatePath)) {
+		return;
+	}
+
+	const template = fs.readFileSync(templatePath, 'utf8');
+	const origin = siteOrigin(siteUrl);
+	const defaultLocale = hreflangDefaultLocale(root, locales);
+
+	for (const locale of locales) {
+		const resume = readJson(path.join(root, 'public/data', locale, 'resume.json'));
+		const head = buildResumeHead(resume, { origin, locale, locales, defaultLocale });
+		fs.mkdirSync(path.join(distDir, locale), { recursive: true });
+		fs.writeFileSync(path.join(distDir, locale, 'index.html'), renderLocaleIndexHtml(template, head), 'utf8');
+	}
 }
 
 function copyPublicStaticToDist(root) {
@@ -133,6 +177,7 @@ function resumeLocalesPlugin(siteUrl, root) {
 
 			fs.writeFileSync(path.join(distDir, 'sitemap.xml'), buildSitemapXml(trimmed, locales), 'utf8');
 			fs.writeFileSync(path.join(distDir, 'robots.txt'), buildRobotsTxt(trimmed), 'utf8');
+			writeLocaleIndexHtml(root, distDir, trimmed, locales);
 		},
 	};
 }

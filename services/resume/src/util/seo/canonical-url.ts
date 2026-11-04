@@ -1,21 +1,20 @@
 import { getViteSiteUrl } from '@/util/env/public-env';
+import { resumePageUrl } from './resume-head';
 
-export function buildResumeCanonicalUrl(locale: string): string {
+export function resolveSiteOrigin(): string {
 	const raw = getViteSiteUrl();
-	const localePath = `/${locale}`;
 
 	if (raw) {
 		try {
-			const u = new URL(raw);
-			return `${u.origin}${localePath}`;
+			return new URL(raw).origin;
 		} catch {
 			void 0;
 		}
 	}
 
-	const u = new URL(window.location.href);
-	u.pathname = localePath;
-	u.search = '';
-	u.hash = '';
-	return u.toString();
+	return window.location.origin;
+}
+
+export function buildResumeCanonicalUrl(locale: string): string {
+	return resumePageUrl(resolveSiteOrigin(), locale);
 }

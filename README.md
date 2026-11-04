@@ -32,8 +32,8 @@ packages/
 > Run the dev server locally, or build static assets for deployment. Locales are discovered at build time from `public/data/*/resume.json` (exposed to the app via `virtual:resume-locales`).
 
 - **Development:** `cd services/resume && bun start` — Vite dev server (hot reload).
-- **Production build:** `just build` — TypeScript project references, then Vite build into `dist/`. With `VITE_SITE_URL` set, the Vite plugins also emit `sitemap.xml` and `robots.txt` in `dist/`, and copy `public/data`, `public/assets`, and optional `public/robots.txt` into `dist/`.
-- **Docker:** `just up` — builds the image from `Containerfile` and serves it detached on [http://localhost:8080](http://localhost:8080); `just down` stops it. Compose sets `VITE_SITE_URL` for the build stage so sitemap URLs match the published origin.
+- **Production build:** `just build` — TypeScript project references, then Vite build into `dist/`. With `VITE_SITE_URL` set, the Vite plugins also emit `sitemap.xml`, `robots.txt` and one `<locale>/index.html` per locale (its own lang, title, description, canonical, hreflang and Open Graph tags) in `dist/`, and copy `public/data`, `public/assets`, and optional `public/robots.txt` into `dist/`.
+- **Docker:** `just up` — builds the image from `Containerfile` and serves it detached on [http://localhost:8080](http://localhost:8080); `just down` stops it. The `Containerfile` defaults the `VITE_SITE_URL` build arg to `https://cjournois.com`, so every image bakes the production origin.
 
 ---
 
@@ -64,5 +64,5 @@ Optional: create a `.env` or `.env.production` with `VITE_SITE_URL=https://your.
 
 > Notes for maintainers, issues, or to-do items
 
-- **Empty sitemap in `dist/`:** `VITE_SITE_URL` must be non-empty at build time; ensure it is set in CI, Docker `ARG`/`ENV`, or env files that Vite loads for the active mode.
+- **No sitemap or locale pages in `dist/`:** `VITE_SITE_URL` must be non-empty at build time; the image build defaults it, local builds read it from env files that Vite loads for the active mode.
 - **Locales missing in the app:** Each locale needs `public/data/<code>/resume.json`; the virtual module lists only those folders.

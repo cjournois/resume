@@ -63,21 +63,19 @@ describe('applyResumeSeo', () => {
 	it('should set document title, description, Open Graph, Twitter, and canonical tags', () => {
 		applyResumeSeo(resumeData, baseSeoOptions);
 
-		expect(document.title).toBe('C. Journois | Portfolio');
+		expect(document.title).toBe('Corentin Journois | Technical Architect');
 		expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toContain(
 			'Technical Architect focused on DevOps',
 		);
 		expect(document.querySelector('meta[name="author"]')?.getAttribute('content')).toBe('Corentin Journois');
-		expect(document.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe(
-			'C. Journois | Portfolio',
-		);
-		expect(document.querySelector('meta[name="twitter:title"]')?.getAttribute('content')).toBe(
-			'C. Journois | Portfolio',
-		);
+		expect(document.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe(document.title);
+		expect(document.querySelector('meta[name="twitter:title"]')?.getAttribute('content')).toBe(document.title);
 		expect(document.querySelector('meta[property="og:url"]')?.getAttribute('content')).toBe(
 			'https://resume.example.com/en',
 		);
-		expect(document.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBe(resumeData.avatarUrl);
+		expect(document.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBe(
+			'https://resume.example.com/assets/og-image.png',
+		);
 		expect(document.querySelector('meta[property="og:locale"]')?.getAttribute('content')).toBe('en_US');
 		expect(document.querySelector('meta[name="twitter:card"]')?.getAttribute('content')).toBe('summary_large_image');
 		expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://resume.example.com/en');
@@ -108,11 +106,13 @@ describe('applyResumeSeo', () => {
 		expect(document.querySelector('script#webpage-structured-data')).not.toBeNull();
 	});
 
-	it('should use the site favicon for og:image when the avatar URL is relative', () => {
+	it('should point og:image and twitter:image at the shared card, not the avatar', () => {
 		applyResumeSeo({ ...resumeData, avatarUrl: '/avatar.png' }, baseSeoOptions);
-		expect(document.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBe(
-			'https://resume.example.com/favicon.svg',
-		);
+		for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+			expect(document.querySelector(selector)?.getAttribute('content')).toBe(
+				'https://resume.example.com/assets/og-image.png',
+			);
+		}
 	});
 
 	it('should emit og:locale:alternate for non-primary locales', () => {

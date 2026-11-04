@@ -43,7 +43,7 @@ Dev server: `cd services/resume && bun start`. There is no root `start` / `dev` 
 
 ## Build-time configuration
 
-`VITE_SITE_URL` (set in `.env`, CI, or `docker compose`) is required for the Vite plugins to emit `sitemap.xml` and `robots.txt` into `dist/`. Without it, those files are empty.
+`VITE_SITE_URL` is required for the Vite plugins to emit `sitemap.xml`, `robots.txt` and the per-locale `dist/<locale>/index.html` heads; without it they are skipped. The `Containerfile` defaults it to `https://cjournois.com`, since CI passes no build args; local builds read it from `.env`. The static heads and the client-side SEO both come from `src/util/seo/resume-head.ts`.
 
 Locales are read at build time from `services/resume/public/data/*/resume.json` — adding a folder under `public/data/<code>/` is the only step needed to expose a new locale.
 

@@ -16,7 +16,7 @@ public/data/<locale>/resume.json   ──┐
                                      │  (build-time via virtual:resume-locales)
 services/resume (Vite build)     ────┤──>  dist/   ──>  nginx (Containerfile)  ──>  Pod
                                      │
-VITE_SITE_URL  ──────────────────────┘  (drives sitemap.xml + robots.txt)
+VITE_SITE_URL  ──────────────────────┘  (drives sitemap.xml, robots.txt, <locale>/index.html)
 ```
 
 The app is fully static. No backend, no database, no runtime API. The Helm chart wraps the nginx image as a single Deployment + ClusterIP Service.

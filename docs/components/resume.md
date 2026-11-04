@@ -31,16 +31,16 @@ Run via the root justfile (`just lint`, `just test`, `just build` — each itera
 
 | Var | Effect |
 |---|---|
-| `VITE_SITE_URL` | Origin used by sitemap/robots emission. Empty value → empty sitemap. |
+| `VITE_SITE_URL` | Origin for sitemap/robots and the per-locale `index.html` heads. Defaults to `https://cjournois.com` in the `Containerfile`; empty → none emitted. |
 | `NODE_ENV` / Vite mode | Drives `.env` / `.env.production` loading |
 
-`docker compose up` from the project root builds the image with `VITE_SITE_URL` plumbed through as a build ARG.
+`docker compose up` from the project root builds the image with the `Containerfile`'s default `VITE_SITE_URL`.
 
 ## Output
 
 | Artifact | Where |
 |---|---|
-| `dist/` | Vite build output (includes `sitemap.xml`, `robots.txt`, `public/data/*`, assets) |
+| `dist/` | Vite build output (includes `sitemap.xml`, `robots.txt`, `<locale>/index.html`, `public/data/*`, assets) |
 | Container image | `registry.journois.com/cjournois/resume:latest` |
 
 ## Runtime shape

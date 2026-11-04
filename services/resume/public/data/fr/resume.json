@@ -6,7 +6,7 @@
   "about": "Architecte Technique",
   "summary": "Architecte technique depuis 2023, 7 ans dans l'industrie (pharmaceutique, verrerie, portuaire). Conçoit des architectures qui relient des systèmes existants (machines legacy, OPC UA, MES) à des plateformes modernes, et les fait adopter par les équipes : standards, templates, CI/CD. Référent technique d'une équipe de 10 personnes sur 3 à 4 clients grands comptes, en relation directe avec les clients sur environ la moitié des missions. A industrialisé en interne une plateforme LLM avec mémoire et serveur MCP, et conçoit l'infrastructure interne sur OVHcloud (bare metal, Public Cloud). Basé à Rouen, ouvert au full remote.",
   "avatarUrl": "https://avatars.githubusercontent.com/u/44445341?v=4",
-  "personalWebsiteUrl": "https://cjournois.com/en",
+  "personalWebsiteUrl": "https://cjournois.com/fr",
   "contact": {
     "email": "pro@cjournois.com",
     "tel": "+33768212580",

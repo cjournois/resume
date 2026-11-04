@@ -19,12 +19,12 @@ afterEach(() => {
 	}
 });
 
-function packageRoot(locales: string[], { dist = true } = {}): string {
+function packageRoot(locales: string[], { dist = true, resumes = {} as Record<string, object> } = {}): string {
 	const root = mkdtempSync(join(tmpdir(), 'resume-plugins-'));
 	roots.push(root);
 	for (const locale of locales) {
 		mkdirSync(join(root, 'public/data', locale), { recursive: true });
-		writeFileSync(join(root, 'public/data', locale, 'resume.json'), '{}');
+		writeFileSync(join(root, 'public/data', locale, 'resume.json'), JSON.stringify(resumes[locale] ?? {}));
 	}
 	mkdirSync(join(root, 'public/data/drafts'), { recursive: true });
 	if (dist) {
@@ -98,6 +98,118 @@ Sitemap: https://cv.example.org/sitemap.xml
 		const noLocale = packageRoot([]);
 		closeBundle(plugin('resume-locales', { siteUrl: 'https://cv.example.org', root: noLocale }));
 		expect(existsSync(join(noLocale, 'dist/sitemap.xml'))).toBe(false);
+	});
+});
+
+const TEMPLATE = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generic</title>
+    <meta name="description" content="Generic." />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Generic" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="module" src="/static/index.js"></script>
+  </head>
+  <body><div id="root"></div></body>
+</html>
+`;
+
+const RESUMES = {
+	en: { name: 'Jane Doe', about: 'Architect', summary: 'Builds "platforms" & teams.' },
+	fr: { name: 'Jane Doe', about: 'Architecte', summary: "Conçoit l'architecture." },
+};
+
+function localeBuild({ masterdataLocale }: { masterdataLocale?: string } = {}): string {
+	const root = packageRoot(['en', 'fr'], { resumes: RESUMES });
+	writeFileSync(join(root, 'dist/index.html'), TEMPLATE);
+	if (masterdataLocale) {
+		writeFileSync(join(root, 'public/data/masterdata.json'), JSON.stringify({ default: { locale: masterdataLocale } }));
+	}
+	closeBundle(plugin('resume-locales', { siteUrl: 'https://cv.example.org/', root }));
+	return root;
+}
+
+describe('resume-locales per-locale index.html', () => {
+	test('writes each locale its own head and keeps the rest of the template', () => {
+		const root = localeBuild();
+		const fr = readFileSync(join(root, 'dist/fr/index.html'), 'utf8');
+
+		expect(fr).toBe(`<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jane Doe | Architecte</title>
+    <meta name="description" content="Conçoit l&#39;architecture." />
+    <meta name="author" content="Jane Doe" />
+    <link rel="canonical" href="https://cv.example.org/fr" />
+    <link rel="alternate" hreflang="en" href="https://cv.example.org/en" />
+    <link rel="alternate" hreflang="fr" href="https://cv.example.org/fr" />
+    <link rel="alternate" hreflang="x-default" href="https://cv.example.org/en" />
+    <meta property="og:title" content="Jane Doe | Architecte" />
+    <meta property="og:description" content="Conçoit l&#39;architecture." />
+    <meta property="og:url" content="https://cv.example.org/fr" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image" content="https://cv.example.org/assets/og-image.png" />
+    <meta property="og:image:alt" content="Jane Doe — Architecte" />
+    <meta name="twitter:title" content="Jane Doe | Architecte" />
+    <meta name="twitter:description" content="Conçoit l&#39;architecture." />
+    <meta name="twitter:image" content="https://cv.example.org/assets/og-image.png" />
+    <meta property="og:type" content="profile" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="module" src="/static/index.js"></script>
+  </head>
+  <body><div id="root"></div></body>
+</html>
+`);
+		expect(readFileSync(join(root, 'dist/index.html'), 'utf8')).toBe(TEMPLATE);
+	});
+
+	test('escapes resume text in the English head', () => {
+		const en = readFileSync(join(localeBuild(), 'dist/en/index.html'), 'utf8');
+
+		expect(en).toContain('<html lang="en">');
+		expect(en).toContain('<meta name="description" content="Builds &quot;platforms&quot; &amp; teams." />');
+		expect(en).toContain('<link rel="canonical" href="https://cv.example.org/en" />');
+		expect(en).not.toContain('Generic');
+	});
+
+	test('points x-default at the masterdata default locale', () => {
+		const en = readFileSync(join(localeBuild({ masterdataLocale: 'fr' }), 'dist/en/index.html'), 'utf8');
+
+		expect(en).toContain('<link rel="alternate" hreflang="x-default" href="https://cv.example.org/fr" />');
+	});
+
+	test('falls back to the first locale for x-default when neither masterdata nor en has one', () => {
+		const root = packageRoot(['de', 'fr'], { resumes: { de: RESUMES.en, fr: RESUMES.fr } });
+		writeFileSync(join(root, 'dist/index.html'), TEMPLATE);
+		writeFileSync(join(root, 'public/data/masterdata.json'), JSON.stringify({ default: { locale: 'ko' } }));
+		closeBundle(plugin('resume-locales', { siteUrl: 'https://cv.example.org', root }));
+
+		expect(readFileSync(join(root, 'dist/fr/index.html'), 'utf8')).toContain(
+			'<link rel="alternate" hreflang="x-default" href="https://cv.example.org/de" />',
+		);
+	});
+
+	test('fails the build when the template has no viewport meta to anchor the head', () => {
+		const root = packageRoot(['en'], { resumes: { en: RESUMES.en } });
+		writeFileSync(join(root, 'dist/index.html'), '<html lang="en"><head></head></html>');
+
+		expect(() => closeBundle(plugin('resume-locales', { siteUrl: 'https://cv.example.org', root }))).toThrow(
+			'no viewport meta',
+		);
+	});
+
+	test('skips the locale pages when the build wrote no index.html', () => {
+		const root = packageRoot(['en'], { resumes: { en: RESUMES.en } });
+		closeBundle(plugin('resume-locales', { siteUrl: 'https://cv.example.org', root }));
+
+		expect(existsSync(join(root, 'dist/sitemap.xml'))).toBe(true);
+		expect(existsSync(join(root, 'dist/en'))).toBe(false);
 	});
 });
 

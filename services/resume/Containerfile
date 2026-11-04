@@ -6,7 +6,8 @@ COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 
 COPY . .
-ARG VITE_SITE_URL=
+# WARN: reusable-pipeline passes no build args, so this default is the production origin.
+ARG VITE_SITE_URL=https://cjournois.com
 ENV VITE_SITE_URL=$VITE_SITE_URL
 RUN bun run build
 
@@ -14,18 +15,14 @@ FROM nginx:stable-alpine@sha256:0e52bd054126cdc040b1276c0af347aeb02a41b9cfe305d6
 
 WORKDIR /usr/
 
-RUN apk upgrade --no-cache && apk add --no-cache gettext wget \
+RUN apk upgrade --no-cache && apk add --no-cache wget \
 	&& sed -i '/^user /d' /etc/nginx/nginx.conf \
 	&& sed -i 's|^pid[[:space:]].*|pid /tmp/nginx.pid;|' /etc/nginx/nginx.conf
-
-COPY build/docker/seo-inject.template /build/docker/seo-inject.template
-COPY build/docker/entrypoint.sh /build/docker/entrypoint.sh
-RUN chmod +x /build/docker/entrypoint.sh
 
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY build/nginx/default.conf /etc/nginx/conf.d/default.conf
 
-RUN chown -R nginx:nginx /usr/share/nginx/html /var/cache/nginx /var/log/nginx /etc/nginx/conf.d /build
+RUN chown -R nginx:nginx /usr/share/nginx/html /var/cache/nginx /var/log/nginx /etc/nginx/conf.d
 
 USER nginx
 
@@ -34,5 +31,4 @@ EXPOSE 8080
 HEALTHCHECK --start-period=5s --interval=30s --timeout=5s --retries=3 \
 	CMD wget -q --spider http://127.0.0.1:8080/-/healthcheck
 
-ENTRYPOINT ["/build/docker/entrypoint.sh"]
 CMD ["nginx", "-g", "daemon off;"]

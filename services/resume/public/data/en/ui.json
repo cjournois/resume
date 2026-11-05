@@ -1,7 +1,8 @@
 {
   "page": {
     "loadError": "Unable to load resume:",
-    "loading": "Loading resume..."
+    "loading": "Loading resume...",
+    "printTitle": "{name} - Resume"
   },
   "aria": {
     "resumeContent": "Resume content",
@@ -36,6 +37,12 @@
     "personalWebsite": "Personal Website",
     "skillsShowDetails": "Skills: Show details",
     "skillsHideDetails": "Skills: Hide details"
+  },
+  "summary": {
+    "sectionTitle": "About"
+  },
+  "period": {
+    "present": "Present"
   },
   "skills": {
     "sectionTitle": "Skills"

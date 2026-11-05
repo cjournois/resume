@@ -3,6 +3,7 @@ export type IconType = 'github' | 'linkedin' | 'forgejo' | 'globe' | 'mail' | 'p
 export interface ResumeUiPageStrings {
 	readonly loadError: string;
 	readonly loading: string;
+	readonly printTitle: string;
 }
 
 export interface ResumeUiAriaStrings {
@@ -53,6 +54,14 @@ export interface ResumeUiProjectsStrings {
 	readonly linkOpensNewTab: string;
 }
 
+export interface ResumeUiSummaryStrings {
+	readonly sectionTitle: string;
+}
+
+export interface ResumeUiPeriodStrings {
+	readonly present: string;
+}
+
 export interface ResumeUiSkillsStrings {
 	readonly sectionTitle: string;
 }
@@ -70,6 +79,8 @@ export interface ResumeUiStrings {
 	readonly page: ResumeUiPageStrings;
 	readonly aria: ResumeUiAriaStrings;
 	readonly header: ResumeUiHeaderStrings;
+	readonly summary: ResumeUiSummaryStrings;
+	readonly period: ResumeUiPeriodStrings;
 	readonly skills: ResumeUiSkillsStrings;
 	readonly education: ResumeUiEducationStrings;
 	readonly work: ResumeUiWorkStrings;

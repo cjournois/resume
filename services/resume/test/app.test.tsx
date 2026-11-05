@@ -75,6 +75,30 @@ describe('App', () => {
 		expect(document.documentElement.lang).toBe('fr');
 	});
 
+	it.each([
+		['en', enUi, 'C. Journois - Resume'],
+		['fr', frUi, 'C. Journois - CV'],
+	])('should name the %s printout after the short name and the locale label', async (locale, ui, printTitle) => {
+		localStorage.setItem('resume-locale', locale);
+		servePublicData();
+		const view = render(<App />);
+		await view.findByRole('button', { name: ui.command.openMenuAria });
+
+		window.dispatchEvent(new window.Event('beforeprint'));
+		expect(document.title).toBe(printTitle);
+		window.dispatchEvent(new window.Event('afterprint'));
+	});
+
+	it('should render the about heading in French', async () => {
+		localStorage.setItem('resume-locale', 'fr');
+		servePublicData();
+
+		const view = render(<App />);
+
+		await view.findByRole('button', { name: frUi.command.openMenuAria });
+		expect(view.getByRole('heading', { name: frUi.summary.sectionTitle })).not.toBeNull();
+	});
+
 	it('should show the load error when the resume data cannot be fetched', async () => {
 		servePublicData(['/en/resume.json']);
 

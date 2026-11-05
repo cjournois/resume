@@ -5,9 +5,11 @@ import type {
 	ResumeUiEducationStrings,
 	ResumeUiHeaderStrings,
 	ResumeUiPageStrings,
+	ResumeUiPeriodStrings,
 	ResumeUiProjectsStrings,
 	ResumeUiSkillsStrings,
 	ResumeUiStrings,
+	ResumeUiSummaryStrings,
 	ResumeUiWorkStrings,
 } from '@/util/types';
 
@@ -22,7 +24,7 @@ function requireUiRecord(raw: unknown, section: string): Record<string, unknown>
 	return raw;
 }
 
-function parseUiSectionTitleOnly(raw: unknown, section: 'skills' | 'education'): { sectionTitle: string } {
+function parseUiSectionTitleOnly(raw: unknown, section: 'summary' | 'skills' | 'education'): { sectionTitle: string } {
 	const record = requireUiRecord(raw, section);
 	return { sectionTitle: expectString(record, 'sectionTitle') };
 }
@@ -48,6 +50,7 @@ function parsePage(raw: unknown): ResumeUiPageStrings {
 	return {
 		loadError: expectString(record, 'loadError'),
 		loading: expectString(record, 'loading'),
+		printTitle: expectString(record, 'printTitle'),
 	};
 }
 
@@ -97,6 +100,15 @@ function parseCommand(raw: unknown): ResumeUiCommandStrings {
 	};
 }
 
+function parseSummary(raw: unknown): ResumeUiSummaryStrings {
+	return parseUiSectionTitleOnly(raw, 'summary');
+}
+
+function parsePeriod(raw: unknown): ResumeUiPeriodStrings {
+	const record = requireUiRecord(raw, 'period');
+	return { present: expectString(record, 'present') };
+}
+
 function parseSkills(raw: unknown): ResumeUiSkillsStrings {
 	return parseUiSectionTitleOnly(raw, 'skills');
 }
@@ -136,6 +148,8 @@ export function assertResumeUiPayload(raw: unknown): ResumeUiStrings {
 		page: parsePage(root.page),
 		aria: parseAria(root.aria),
 		header: parseHeader(root.header),
+		summary: parseSummary(root.summary),
+		period: parsePeriod(root.period),
 		skills: parseSkills(root.skills),
 		education: parseEducation(root.education),
 		work: parseWork(root.work),

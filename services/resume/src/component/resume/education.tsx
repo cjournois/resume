@@ -1,5 +1,4 @@
-import { Card } from '@cjournois/ui-components';
-
+import { ResumeCard } from '@/component/ui/resume-card';
 import { Section } from '@/component/ui/section';
 import type { ResumeData } from '@/util/types';
 
@@ -36,7 +35,7 @@ const EducationItemCard = ({ education }: EducationItemProps) => {
 	const entryId = educationEntryDomId(education);
 
 	return (
-		<Card className="print:border-none print:bg-transparent print:p-0" padding="sm">
+		<ResumeCard>
 			<div className="flex flex-col space-y-1">
 				<div className="flex items-center justify-between gap-x-2 text-base">
 					<h3 className="font-semibold leading-none" id={entryId}>
@@ -45,10 +44,13 @@ const EducationItemCard = ({ education }: EducationItemProps) => {
 					<EducationPeriod end={end} start={start} />
 				</div>
 			</div>
-			<div aria-labelledby={entryId} className="mt-2 text-sm leading-relaxed text-foreground/80 print:text-[12px]">
+			<div
+				aria-labelledby={entryId}
+				className="mt-2 text-sm leading-relaxed text-foreground/80 print:mt-1 print:text-[12px]"
+			>
 				{degree}
 			</div>
-		</Card>
+		</ResumeCard>
 	);
 };
 

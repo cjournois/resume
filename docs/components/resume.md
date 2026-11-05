@@ -49,7 +49,11 @@ Single nginx process serving `dist/` on port 8080. No env vars consumed at runti
 
 Caching: Vite's hashed output lives in `dist/static/` and is served `immutable` for a year. Everything else (`index.html`, `data/*.json`, `assets/` logos) is `no-cache`, so browsers revalidate by ETag and pick up a redeploy on the next load. Keep unhashed files out of `static/`.
 
+## Printing
+
+The print layout targets two A4 pages (`@page` in `src/globals.css`); cards flatten through `src/component/ui/resume-card.tsx`. On `beforeprint` the page title becomes `ui.json` `page.printTitle` with `{name}` as the short name (`C. Journois - Resume`), so the browser's suggested PDF file name follows the locale; `afterprint` restores the SEO title.
+
 ## Adding a locale
 
-1. Create `public/data/<code>/resume.json`.
+1. Create `public/data/<code>/resume.json`, `ui.json` and `skills-categories.json` (copy `en/` and translate; every `ui.json` key is required).
 2. Build — the `virtual:resume-locales` plugin picks it up automatically; no code change needed.

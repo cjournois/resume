@@ -22,13 +22,13 @@ describe('Section', () => {
 
 describe('Summary', () => {
 	it('should render the about heading and summary body', () => {
-		const { getByRole, getByText } = render(<Summary summary="Built platforms." />);
-		expect(getByRole('heading', { name: 'About' })).not.toBeNull();
+		const { getByRole, getByText } = render(<Summary sectionTitle="À propos" summary="Built platforms." />);
+		expect(getByRole('heading', { name: 'À propos' })).not.toBeNull();
 		expect(getByText('Built platforms.')).not.toBeNull();
 	});
 
 	it('should forward a custom section className', () => {
-		const { container } = render(<Summary className="custom-block" summary="Hi" />);
+		const { container } = render(<Summary className="custom-block" sectionTitle="About" summary="Hi" />);
 		const section = container.querySelector('section');
 		expect(section?.className).toContain('custom-block');
 	});

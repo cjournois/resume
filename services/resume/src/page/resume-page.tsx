@@ -10,6 +10,7 @@ import { useResumeDataContext } from '@/context/resume-data-context';
 import { fallbackResumeUiPage } from '@/util/locale/fallback-ui-en';
 import { localeDisplayLabel } from '@/util/locale/locales';
 import { readStoredBoolean, SKILLS_DETAILS_STORAGE_KEY, writeStoredBoolean } from '@/util/prefs/resume-prefs';
+import { installPrintTitle, shortName } from '@/util/print/print-title';
 import type { ResumeData, ResumeUiCommandStrings } from '@/util/types';
 
 function getCommandMenuLinks(resumeData: ResumeData, command: ResumeUiCommandStrings) {
@@ -38,6 +39,13 @@ export const ResumePage = () => {
 		setShowSkillsDetails(resumeData.masterdata?.default.showSkillsDetails ?? false);
 	}, [resumeData]);
 
+	useEffect(() => {
+		if (!resumeData) {
+			return;
+		}
+		return installPrintTitle(resumeData.ui.page.printTitle.replaceAll('{name}', shortName(resumeData.name)));
+	}, [resumeData]);
+
 	if (loadingError) {
 		return (
 			<main className="container relative mx-auto flex min-h-screen items-center justify-center p-4 md:p-16">
@@ -60,19 +68,20 @@ export const ResumePage = () => {
 
 	return (
 		<main
-			className="container relative mx-auto scroll-my-12 overflow-auto px-4 py-6 sm:px-6 sm:py-8 lg:px-10 print:p-10"
+			className="container relative mx-auto scroll-my-12 overflow-auto px-4 py-6 sm:px-6 sm:py-8 lg:px-10 print:p-0"
 			id="main-content"
 		>
 			<section
 				aria-label={ui.aria.resumeContent}
-				className="mx-auto w-full max-w-4xl space-y-7 p-4 sm:p-6 lg:space-y-8 lg:p-8 print:max-w-2xl print:space-y-4 print:p-0"
+				className="mx-auto w-full max-w-4xl space-y-7 p-4 sm:p-6 lg:space-y-8 lg:p-8 print:max-w-none print:space-y-3 print:p-0"
 			>
 				<Header resumeData={resumeData} />
 
-				<div className="space-y-7 print:space-y-4 lg:space-y-8">
-					<Summary summary={resumeData.summary} />
+				<div className="space-y-7 print:space-y-3 lg:space-y-8">
+					<Summary sectionTitle={ui.summary.sectionTitle} summary={resumeData.summary} />
 					<WorkExperience
 						ariaTechnologies={ui.aria.workTechnologies}
+						present={ui.period.present}
 						showDetails={showSkillsDetails}
 						uiWork={ui.work}
 						work={resumeData.work}

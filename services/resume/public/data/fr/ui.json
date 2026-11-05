@@ -1,7 +1,8 @@
 {
   "page": {
     "loadError": "Impossible de charger le CV :",
-    "loading": "Chargement du CV…"
+    "loading": "Chargement du CV…",
+    "printTitle": "{name} - CV"
   },
   "aria": {
     "resumeContent": "Contenu du CV",
@@ -36,6 +37,12 @@
     "personalWebsite": "Site personnel",
     "skillsShowDetails": "Compétences : afficher les détails",
     "skillsHideDetails": "Compétences : masquer les détails"
+  },
+  "summary": {
+    "sectionTitle": "À propos"
+  },
+  "period": {
+    "present": "Aujourd'hui"
   },
   "skills": {
     "sectionTitle": "Compétences"

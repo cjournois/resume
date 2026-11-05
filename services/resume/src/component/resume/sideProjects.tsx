@@ -1,5 +1,6 @@
-import { Badge, Card } from '@cjournois/ui-components';
+import { Badge } from '@cjournois/ui-components';
 import { OpenNewWindow } from 'iconoir-react';
+import { ResumeCard } from '@/component/ui/resume-card';
 import { Section } from '@/component/ui/section';
 import type { ResumeData, ResumeUiStrings } from '@/util/types';
 
@@ -15,21 +16,16 @@ const ProjectLink = ({ linkOpensNewTab, title, url }: ProjectLinkProps) => {
 	}
 
 	return (
-		<>
-			<a
-				aria-label={linkOpensNewTab.replaceAll('{title}', title)}
-				className="inline-flex items-center hover:underline"
-				href={url}
-				rel="noopener noreferrer"
-				target="_blank"
-			>
-				{title}
-				<OpenNewWindow aria-hidden="true" className="ml-1 size-3" />
-			</a>
-			<div aria-hidden="true" className="hidden font-mono text-xs underline print:visible">
-				{url.replace('https://', '').replace('www.', '').replace('/', '')}
-			</div>
-		</>
+		<a
+			aria-label={linkOpensNewTab.replaceAll('{title}', title)}
+			className="inline-flex items-center hover:underline"
+			href={url}
+			rel="noopener noreferrer"
+			target="_blank"
+		>
+			{title}
+			<OpenNewWindow aria-hidden="true" className="ml-1 size-3" />
+		</a>
 	);
 };
 
@@ -63,9 +59,10 @@ const ProjectBadgeList = ({ ariaProjectTags, badges, className }: ProjectBadgeLi
 interface ProjectPeriodProps {
 	readonly start?: string;
 	readonly end?: string | null;
+	readonly present: string;
 }
 
-const ProjectPeriod = ({ start, end }: ProjectPeriodProps) => {
+const ProjectPeriod = ({ start, end, present }: ProjectPeriodProps) => {
 	if (!start) {
 		return null;
 	}
@@ -73,9 +70,9 @@ const ProjectPeriod = ({ start, end }: ProjectPeriodProps) => {
 	return (
 		<div
 			className="shrink-0 whitespace-nowrap text-xs tabular-nums text-foreground/55 sm:ml-auto"
-			title={`Project period: ${start} to ${end ?? 'Present'}`}
+			title={`Project period: ${start} to ${end ?? present}`}
 		>
-			{start} - {end ?? 'Present'}
+			{start} - {end ?? present}
 		</div>
 	);
 };
@@ -87,6 +84,7 @@ interface ProjectCardProps {
 	readonly description: string;
 	readonly end?: string | null;
 	readonly linkOpensNewTab: string;
+	readonly present: string;
 	readonly showDetails?: boolean;
 	readonly skillNames?: readonly string[];
 	readonly start?: string;
@@ -101,13 +99,14 @@ const ProjectCard = ({
 	description,
 	end,
 	linkOpensNewTab,
+	present,
 	showDetails = false,
 	skillNames = [],
 	start,
 	title,
 	url,
 }: ProjectCardProps) => (
-	<Card className="flex h-full flex-col" padding="sm">
+	<ResumeCard className="flex h-full flex-col">
 		<div className="flex flex-col space-y-1">
 			<div className="space-y-1">
 				<div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-x-2">
@@ -117,11 +116,11 @@ const ProjectCard = ({
 						</h3>
 						<ProjectBadgeList ariaProjectTags={ariaProjectTags} badges={badges} />
 					</div>
-					<ProjectPeriod end={end} start={start} />
+					<ProjectPeriod end={end} present={present} start={start} />
 				</div>
 				<p
 					aria-label={ariaProjectDescription}
-					className="text-pretty text-sm leading-relaxed text-foreground/80 print:text-[10px]"
+					className="text-pretty text-sm leading-relaxed text-foreground/80 print:text-[10px] print:leading-snug"
 				>
 					{description}
 				</p>
@@ -136,7 +135,7 @@ const ProjectCard = ({
 				) : null}
 			</div>
 		</div>
-	</Card>
+	</ResumeCard>
 );
 
 interface ProjectsProps {
@@ -169,6 +168,7 @@ export const Projects = ({ sideProjects, showDetails = false, ui }: ProjectsProp
 							description={sideProject.description}
 							end={sideProject.end}
 							linkOpensNewTab={ui.sideProjects.linkOpensNewTab}
+							present={ui.period.present}
 							showDetails={showDetails}
 							skillNames={sideProject.skills}
 							start={sideProject.start}

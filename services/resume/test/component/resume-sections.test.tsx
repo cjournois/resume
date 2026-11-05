@@ -126,10 +126,11 @@ describe('Header', () => {
 describe('WorkExperience', () => {
 	const uiWork = ui.work;
 
-	function renderWork(opts: { work?: typeof baseResumeData.work; showDetails?: boolean } = {}) {
+	function renderWork(opts: { work?: typeof baseResumeData.work; showDetails?: boolean; present?: string } = {}) {
 		return render(
 			<WorkExperience
 				ariaTechnologies={ui.aria.workTechnologies}
+				present={opts.present ?? ui.period.present}
 				showDetails={opts.showDetails}
 				uiWork={uiWork}
 				work={opts.work ?? baseResumeData.work}
@@ -151,6 +152,12 @@ describe('WorkExperience', () => {
 		for (const text of expected) {
 			expect(container.textContent).toContain(text);
 		}
+	});
+
+	it('should label an open employment period with the locale present word', () => {
+		const { container } = renderWork({ present: "Aujourd'hui" });
+		expect(container.textContent).toContain("Jan 2020 - Aujourd'hui");
+		expect(container.textContent).not.toContain('Present');
 	});
 
 	it('should render company logo as picture element', () => {
@@ -271,6 +278,13 @@ describe('Projects', () => {
 	it('should render an open period as start to Present', () => {
 		const { container } = renderProjects();
 		expect(container.textContent).toContain('2024 - Present');
+	});
+
+	it('should label an open project period with the locale present word', () => {
+		const { container } = render(
+			<Projects sideProjects={baseResumeData.sideProjects} ui={{ ...ui, period: { present: "Aujourd'hui" } }} />,
+		);
+		expect(container.textContent).toContain("2024 - Aujourd'hui");
 	});
 
 	it('should render a closed period with its end year', () => {

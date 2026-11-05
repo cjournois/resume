@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.12.1](https://git.journois.com/cjournois/resume/compare/resume-0.12.0...resume-0.12.1) — 2026-11-05
+
+**Bug Fixes**
+* Print on two A4 pages under a readable file name ([6656ba6](https://git.journois.com/cjournois/resume/commit/6656ba642676c3ff428ecf410e51e978b37799f5))
+
 ## [resume-0.12.0](https://git.journois.com/cjournois/resume/compare/resume-0.11.1...resume-0.12.0) — 2026-11-04
 
 **Bug Fixes**

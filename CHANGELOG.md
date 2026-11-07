@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.13.0](https://git.journois.com/cjournois/resume/compare/resume-0.12.1...resume-0.13.0) — 2026-11-07
+
+**Bug Fixes**
+* Update dependency @biomejs/biome to v2.6.5 ([7c76ac5](https://git.journois.com/cjournois/resume/commit/7c76ac5bc57affd37c9fc0fc044a62b6c7a2b8e0))
+* Update nginx:stable-alpine docker digest to e9b2d76 ([ea508c0](https://git.journois.com/cjournois/resume/commit/ea508c07177f20cf2875ececfd10cc438456bb57))
+* Update nginx:stable-alpine docker digest to 583b7f2 ([729fbc6](https://git.journois.com/cjournois/resume/commit/729fbc6a567d3dbdc425e5c9bd988b6ca59ce7f2))
+* Update dependency postcss to ^8.5.32 [security] ([76cd4d1](https://git.journois.com/cjournois/resume/commit/76cd4d109f91c4223afa697f912246bf9926592a))
+* Update dependency vite to ^8.3.6 [security] ([0260b7f](https://git.journois.com/cjournois/resume/commit/0260b7f024cfae68a70559d4b2f4b0fff6f545fd))
+* Update dependency @testing-library/react to ^16.3.3 ([62bcc58](https://git.journois.com/cjournois/resume/commit/62bcc585136348982048a2cfc5bca78f04b9ba46))
+* Update dependency @cjournois/biome-config-ts to ^2.1.0 ([5ac44b1](https://git.journois.com/cjournois/resume/commit/5ac44b1e2ed9cc678f7dec6988aa28359222bf6d))
+* Update dependency typescript to ~6.0.3 ([e72e0cb](https://git.journois.com/cjournois/resume/commit/e72e0cb4ac407c9824c7f3d89c6b1cc61cff310d))
+* Update dependency @cjournois/ui-components to ^2.2.3 ([a6321a1](https://git.journois.com/cjournois/resume/commit/a6321a1dcec3e4c26b830c63f7bb8d64f124f134))
+* Update dependency @vitejs/plugin-react to ^6.2.1 ([9e180f5](https://git.journois.com/cjournois/resume/commit/9e180f511111a18a6759fb4c0b6f4ef0162cb564))
+* Pin dependencies ([ec79d02](https://git.journois.com/cjournois/resume/commit/ec79d02fe417fd87e2344ede12db5ea48aef164d))
+* Pin dependencies ([c89d931](https://git.journois.com/cjournois/resume/commit/c89d931e6eed50c0e1795fbf633b4bd86bed09a1))
+* Pin dependencies ([f1c9ebc](https://git.journois.com/cjournois/resume/commit/f1c9ebc7b76ec2ad24c89abe33b4a449c878e771))
+* Update dependency iconoir-react to ^7.12.2 ([4c6494f](https://git.journois.com/cjournois/resume/commit/4c6494fcfc64ede986866f37844473446d2e2809))
+* Update dependency @playwright/test to v1.65.0 ([64b8944](https://git.journois.com/cjournois/resume/commit/64b8944243417f1e81445b9c2a3475913013b42b))
+* Update dependency @biomejs/biome to v2.6.6 ([6a78fda](https://git.journois.com/cjournois/resume/commit/6a78fdac2e7d36220291ccf1f334b507ba1c10c0))
+
+**Features**
+* Update dependency jsdom to v31 ([13399f4](https://git.journois.com/cjournois/resume/commit/13399f40bdc015ca94a09f7947f3602c1293208e))
+
 ## [resume-0.12.1](https://git.journois.com/cjournois/resume/compare/resume-0.12.0...resume-0.12.1) — 2026-11-05
 
 **Bug Fixes**

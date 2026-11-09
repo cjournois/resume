@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.13.1](https://git.journois.com/cjournois/resume/compare/resume-0.13.0...resume-0.13.1) — 2026-11-09
+
+**Bug Fixes**
+* Update dependency @cjournois/biome-config-ts to v2.1.1 ([0c3af66](https://git.journois.com/cjournois/resume/commit/0c3af6633cba37129926add5867ca2e771f1afaf))
+* Update dependency @cjournois/ui-components to ^2.2.4 ([b3f2cb0](https://git.journois.com/cjournois/resume/commit/b3f2cb0a0123890da54fca02a93c91083be43ff2))
+* Update dependency @cjournois/eslint-config-ts to v2.1.1 ([e7dc648](https://git.journois.com/cjournois/resume/commit/e7dc648386cbeaf0846311d2fe2fe17c31edf910))
+
 ## [resume-0.13.0](https://git.journois.com/cjournois/resume/compare/resume-0.12.1...resume-0.13.0) — 2026-11-07
 
 **Bug Fixes**

@@ -19,7 +19,7 @@ on:
 jobs:
   pipeline:
     name: CI Pipeline
-    uses: cjournois/reusable-pipeline/.github/workflows/unit.yml@7.0.3
+    uses: cjournois/reusable-pipeline/.github/workflows/unit.yml@8.0.1
     with:
       working_directory: "packages/resume-helm"
       registry_username: cjournois

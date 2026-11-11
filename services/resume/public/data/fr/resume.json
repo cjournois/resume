@@ -3,8 +3,8 @@
   "initials": "CJ",
   "location": "Rouen, France",
   "locationLink": "https://www.google.com/maps/place/rouen",
-  "about": "Architecte Technique",
-  "summary": "Architecte technique depuis 2023, 7 ans dans l'industrie (pharmaceutique, verrerie, portuaire). Conçoit des architectures qui relient des systèmes existants (machines legacy, OPC UA, MES) à des plateformes modernes, et les fait adopter par les équipes : standards, templates, CI/CD. Référent technique d'une équipe de 10 personnes sur 3 à 4 clients grands comptes, en relation directe avec les clients sur environ la moitié des missions. A industrialisé en interne une plateforme LLM avec mémoire et serveur MCP, et conçoit l'infrastructure interne sur OVHcloud (bare metal, Public Cloud). Basé à Rouen, ouvert au full remote.",
+  "about": "Architecte IA & Solutions",
+  "summary": "Architecte technique depuis 2023, conçoit des systèmes LLM, RAG et agents depuis 2025, 7 ans dans l'industrie (pharmaceutique, verrerie, portuaire). A industrialisé la plateforme d'IA générative interne de l'entreprise (RAG, mémoire long et court terme, serveur MCP personnalisé) et opère une plateforme multi-agents auto-hébergée avec évaluation LLM-as-judge. Conçoit des architectures qui relient des systèmes existants (machines legacy, OPC UA, MES) à des plateformes modernes, et les fait adopter par les équipes : standards, templates, CI/CD. Référent technique d'une équipe de 10 personnes sur 3 à 4 clients grands comptes, en relation directe avec les clients sur environ la moitié des missions. Basé à Rouen, ouvert au full remote.",
   "avatarUrl": "https://avatars.githubusercontent.com/u/44445341?v=4",
   "personalWebsiteUrl": "https://cjournois.com/fr",
   "contact": {
@@ -54,9 +54,9 @@
       "end": null,
       "description": "Référent technique principal d'une équipe de 10 personnes sur 3 à 4 clients grands comptes simultanés (pharmaceutique, verrerie, industrie portuaire).",
       "achievements": [
+        "Passage de la plateforme d'IA générative de l'entreprise (LLM, RAG) d'une initiative R&D interne à un service industrialisé : mémoire long et court terme sur PostgreSQL/pgvector et serveur MCP personnalisé donnant aux modèles l'accès aux sources de connaissance internes, pour réduire la perte de connaissance et accélérer l'accès à l'information.",
         "Définition des standards d'architecture, des templates réutilisables et des pipelines CI/CD, adoptés par toute l'équipe.",
         "Arbitrage des choix techniques sur 3 à 4 clients simultanés, et leur traduction en enjeux métier auprès des clients.",
-        "Industrialisation d'une plateforme d'IA générative (LLM, RAG) avec mémoire long et court terme sur PostgreSQL/pgvector et serveur MCP personnalisé — initiative R&D interne pour réduire la perte de connaissance et accélérer l'accès à l'information.",
         "Conception et chiffrage de la migration de l'infrastructure interne, d'un serveur bare metal OVHcloud unique vers un cluster k3s dynamique sur OVHcloud Public Cloud (nœuds créés à la demande via OpenTofu, haute disponibilité).",
         "Renforcement en cours de la sécurité réseau de l'entreprise : accès distant par VPN et filtrage DNS.",
         "Définition des critères d'évaluation et conduite des entretiens techniques et professionnels.",
@@ -163,7 +163,8 @@
       "end": "Oct 2019",
       "description": "Différents postes durant les vacances scolaires — service client, mise en rayon.",
       "achievements": [],
-      "skills": []
+      "skills": [],
+      "printHidden": true
     },
     {
       "company": "Cegep de la Pocatière - CEC de Montmagny",
@@ -187,7 +188,8 @@
       "end": "Fév 2018",
       "description": "Développement d'un POC HoloLens affichant des données de capteurs IoT en temps réel depuis un Raspberry Pi (Windows IoT) transmises via Azure, avec intégration d'un robot NAO — combinant réalité mixte, IoT et robotique en un seul prototype.",
       "achievements": [],
-      "skills": ["Dotnet", "Python", "SQL"]
+      "skills": ["Dotnet", "Python", "SQL"],
+      "printHidden": true
     },
     {
       "company": "XEFI Rouen Sud",
@@ -199,7 +201,8 @@
       "end": "Juin 2017",
       "description": "Réparation de matériel informatique, développement JavaScript natif et création de sites WordPress.",
       "achievements": [],
-      "skills": ["JavaScript"]
+      "skills": ["JavaScript"],
+      "printHidden": true
     }
   ],
   "skills": [
@@ -221,7 +224,7 @@
     },
     {
       "language": "Anglais",
-      "level": "Professionnel (B2)"
+      "level": "Professionnel courant"
     }
   ],
   "sideProjects": [
@@ -245,7 +248,7 @@
         "k3s",
         "Helm"
       ],
-      "description": "Plateforme auto-hébergée d'agents LLM autonomes sur des modèles Ollama locaux. Les agents poursuivent des objectifs en texte libre dans des sandboxes isolés, et un juge promeut les compétences vérifiées dans une bibliothèque partagée. Un proxy de sortie Rust injecte les identifiants en transit et garde les secrets hors des agents. Une mémoire à récupération hybride est partagée entre toutes les sessions Claude Code. Un poste Claude Code permanent dans le cluster et un agent événement-vers-PR relisent, corrigent et ouvrent des pull requests.",
+      "description": "Plateforme auto-hébergée d'agents LLM autonomes sur des modèles Ollama locaux. Les agents poursuivent des objectifs en texte libre dans des sandboxes isolés, et un juge LLM-as-judge évalue chaque résultat avant de promouvoir la compétence dans une bibliothèque partagée. Un proxy de sortie Rust injecte les identifiants en transit et garde les secrets hors des agents. Une mémoire à récupération hybride est partagée entre toutes les sessions Claude Code. Un poste Claude Code permanent dans le cluster et un agent événement-vers-PR relisent, corrigent et ouvrent des pull requests.",
       "url": null,
       "start": "2026",
       "end": null

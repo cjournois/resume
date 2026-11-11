@@ -143,14 +143,17 @@ export const WorkExperience = ({
 }: WorkExperienceProps) => (
 	<Section>
 		<h2
-			className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground/60 print:break-after-avoid"
+			className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground/60 print:break-after-avoid print:tracking-normal"
 			id="work-experience"
 		>
 			{uiWork.sectionTitle}
 		</h2>
 		<div aria-labelledby="work-experience" className="space-y-3 print:space-y-2" role="feed">
 			{work.map((item) => (
-				<article key={`${item.company}-${item.start}`} className="print:break-inside-avoid">
+				<article
+					key={`${item.company}-${item.start}`}
+					className={item.printHidden ? 'print:hidden' : 'print:break-inside-avoid'}
+				>
 					<WorkExperienceCard
 						ariaTechnologies={ariaTechnologies}
 						present={present}

@@ -3,8 +3,8 @@
   "initials": "CJ",
   "location": "Rouen, France",
   "locationLink": "https://www.google.com/maps/place/rouen",
-  "about": "Technical Architect",
-  "summary": "Technical architect since 2023, with 7 years in industry (pharma, glass manufacturing, port operations). Designs architectures that connect existing systems (legacy machines, OPC UA, MES) to modern platforms, and gets teams to adopt them through standards, templates and CI/CD. Technical lead for a team of 10 across 3 to 4 enterprise clients, in direct contact with clients on roughly half of engagements. Industrialized an internal LLM platform with memory and an MCP server, and designs internal infrastructure on OVHcloud (bare metal, Public Cloud). Based in Rouen, open to fully remote.",
+  "about": "AI & Solutions Architect",
+  "summary": "Technical architect since 2023, building LLM, RAG and agent systems since 2025, with 7 years in industry (pharma, glass manufacturing, port operations). Industrialized the company's internal generative AI platform (RAG, long- and short-term memory, custom MCP server) and runs a self-hosted multi-agent platform with LLM-as-judge evaluation. Designs architectures that connect existing systems (legacy machines, OPC UA, MES) to modern platforms, and gets teams to adopt them through standards, templates and CI/CD. Technical lead for a team of 10 across 3 to 4 enterprise clients, in direct contact with clients on roughly half of engagements. Based in Rouen, open to fully remote.",
   "avatarUrl": "https://avatars.githubusercontent.com/u/44445341?v=4",
   "personalWebsiteUrl": "https://cjournois.com/en",
   "contact": {
@@ -47,16 +47,16 @@
     {
       "company": "Assist Evolution",
       "url": "https://assist-evolution.com",
-      "badges": ["Contract", "Hybrid"],
+      "badges": ["Permanent", "Hybrid"],
       "title": "Technical Architect",
       "logo": "/assets/assist-evolution.svg",
       "start": "Jan 2023",
       "end": null,
       "description": "Primary technical reference for a 10-person team across 3–4 concurrent enterprise clients (pharma, glass manufacturing, port industry).",
       "achievements": [
+        "Took the company's generative AI platform (LLM, RAG) from an internal R&D initiative to an industrialized service: long- and short-term memory on PostgreSQL/pgvector and a custom MCP server giving models access to internal knowledge sources, to reduce knowledge loss and speed up access to information.",
         "Defined architecture standards, reusable templates and CI/CD pipelines, adopted team-wide.",
         "Made technical trade-offs across 3 to 4 concurrent clients and translated them into business terms for client stakeholders.",
-        "Industrialized a Generative AI platform (LLM, RAG) with long- and short-term memory on PostgreSQL/pgvector and a custom MCP server — internal R&D initiative to reduce knowledge loss and accelerate time-to-information.",
         "Designed and costed the migration of internal infrastructure from a single OVHcloud bare-metal server to a dynamic k3s cluster on OVHcloud Public Cloud (on-demand nodes via OpenTofu, high availability).",
         "Hardening the company's network security, in progress: VPN remote access and DNS filtering.",
         "Defined evaluation criteria and conducted technical and professional interviews.",
@@ -163,7 +163,8 @@
       "end": "Oct 2019",
       "description": "Various roles during school breaks — customer service, shelf stocking.",
       "achievements": [],
-      "skills": []
+      "skills": [],
+      "printHidden": true
     },
     {
       "company": "Cegep de la Pocatiere - CEC de Montmagny",
@@ -175,7 +176,8 @@
       "end": "May 2019",
       "description": "Built an interactive wall using WPF with a touch module and Microsoft Kinect V2, displaying internship offers and student awards.",
       "achievements": [],
-      "skills": ["Dotnet", "JavaScript", "SQL"]
+      "skills": ["Dotnet", "JavaScript", "SQL"],
+      "printHidden": true
     },
     {
       "company": "SQLI",
@@ -187,7 +189,8 @@
       "end": "Feb 2018",
       "description": "Developed a HoloLens POC displaying live IoT sensor data from a Raspberry Pi (Windows IoT) streamed via Azure, with NAO robot integration — bridging mixed reality, IoT, and robotics in a single prototype.",
       "achievements": [],
-      "skills": ["Dotnet", "Python", "SQL"]
+      "skills": ["Dotnet", "Python", "SQL"],
+      "printHidden": true
     },
     {
       "company": "XEFI Rouen Sud",
@@ -199,7 +202,8 @@
       "end": "Jun 2017",
       "description": "Computer repairs, native JavaScript development, and WordPress sites.",
       "achievements": [],
-      "skills": ["JavaScript"]
+      "skills": ["JavaScript"],
+      "printHidden": true
     }
   ],
   "skills": [
@@ -221,7 +225,7 @@
     },
     {
       "language": "English",
-      "level": "Professional (B2)"
+      "level": "Professional working proficiency"
     }
   ],
   "sideProjects": [
@@ -245,7 +249,7 @@
         "k3s",
         "Helm"
       ],
-      "description": "Self-hosted platform for autonomous LLM agents on local Ollama models. Agents pursue plain-text goals in isolated sandboxes, and a judge promotes verified skills into a shared library. A credential-injecting Rust egress proxy keeps secrets out of agents. Shared hybrid-retrieval memory spans every Claude Code session. An always-on in-cluster Claude Code workstation and an event-to-PR agent review, fix and open pull requests.",
+      "description": "Self-hosted platform for autonomous LLM agents on local Ollama models. Agents pursue plain-text goals in isolated sandboxes, and an LLM-as-judge gate evaluates each result before promoting the skill into a shared library. A credential-injecting Rust egress proxy keeps secrets out of agents. Shared hybrid-retrieval memory spans every Claude Code session. An always-on in-cluster Claude Code workstation and an event-to-PR agent review, fix and open pull requests.",
       "url": null,
       "start": "2026",
       "end": null

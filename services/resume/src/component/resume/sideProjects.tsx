@@ -147,7 +147,7 @@ interface ProjectsProps {
 export const Projects = ({ sideProjects, showDetails = false, ui }: ProjectsProps) => (
 	<Section className="scroll-mb-16 print:space-y-4">
 		<h2
-			className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground/60 print:break-after-avoid"
+			className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground/60 print:break-after-avoid print:tracking-normal"
 			id="side-projects"
 		>
 			{ui.sideProjects.sectionTitle}

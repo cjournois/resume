@@ -9,7 +9,7 @@ interface SummaryProps {
 export const Summary = ({ sectionTitle, summary, className }: SummaryProps) => (
 	<Section className={className}>
 		<h2
-			className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground/60 print:break-after-avoid"
+			className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground/60 print:break-after-avoid print:tracking-normal"
 			id="about-section"
 		>
 			{sectionTitle}

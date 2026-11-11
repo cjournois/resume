@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { CommandMenu } from '@/component/command-menu';
 import { Education } from '@/component/resume/education';
 import { Header } from '@/component/resume/header';
+import { Languages } from '@/component/resume/languages';
 import { Projects } from '@/component/resume/sideProjects';
 import { Skills } from '@/component/resume/skills';
 import { Summary } from '@/component/resume/summary';
@@ -87,6 +88,9 @@ export const ResumePage = () => {
 						work={resumeData.work}
 					/>
 					<Education education={resumeData.education} sectionTitle={ui.education.sectionTitle} />
+					{resumeData.languages && resumeData.languages.length > 0 ? (
+						<Languages languages={resumeData.languages} sectionTitle={ui.languages.sectionTitle} />
+					) : null}
 					<Skills
 						ariaSkillsBySection={ui.aria.skillsBySection}
 						sectionTitle={ui.skills.sectionTitle}

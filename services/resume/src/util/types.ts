@@ -70,6 +70,10 @@ export interface ResumeUiEducationStrings {
 	readonly sectionTitle: string;
 }
 
+export interface ResumeUiLanguagesStrings {
+	readonly sectionTitle: string;
+}
+
 export interface ResumeUiWorkStrings {
 	readonly sectionTitle: string;
 	readonly companyWebsiteAria: string;
@@ -83,6 +87,7 @@ export interface ResumeUiStrings {
 	readonly period: ResumeUiPeriodStrings;
 	readonly skills: ResumeUiSkillsStrings;
 	readonly education: ResumeUiEducationStrings;
+	readonly languages: ResumeUiLanguagesStrings;
 	readonly work: ResumeUiWorkStrings;
 	readonly sideProjects: ResumeUiProjectsStrings;
 	readonly command: ResumeUiCommandStrings;
@@ -124,6 +129,7 @@ export interface ResumeData {
 		summary: string;
 		achievements: string[];
 		skills?: string[];
+		printHidden?: boolean;
 	}[];
 	skills: {
 		section: string;
@@ -135,6 +141,10 @@ export interface ResumeData {
 				score: number;
 			};
 		}[];
+	}[];
+	languages?: {
+		language: string;
+		level: string;
 	}[];
 	sideProjects: {
 		title: string;

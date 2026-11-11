@@ -34,6 +34,7 @@ export function sectionTitles(locale: string): string[] {
 	return [
 		s(locale, 'work.sectionTitle'),
 		s(locale, 'education.sectionTitle'),
+		s(locale, 'languages.sectionTitle'),
 		s(locale, 'skills.sectionTitle'),
 		s(locale, 'sideProjects.sectionTitle'),
 	];

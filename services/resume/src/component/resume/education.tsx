@@ -63,7 +63,7 @@ export const Education = ({ education, sectionTitle }: EducationListProps) => {
 	return (
 		<Section>
 			<h2
-				className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground/60 print:break-after-avoid"
+				className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground/60 print:break-after-avoid print:tracking-normal"
 				id="education-section"
 			>
 				{sectionTitle}

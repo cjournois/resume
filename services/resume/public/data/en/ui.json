@@ -50,6 +50,9 @@
   "education": {
     "sectionTitle": "Education"
   },
+  "languages": {
+    "sectionTitle": "Languages"
+  },
   "work": {
     "sectionTitle": "Work Experience",
     "companyWebsiteAria": "{company} company website"

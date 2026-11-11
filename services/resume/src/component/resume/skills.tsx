@@ -53,7 +53,7 @@ interface SkillsProps {
 export const Skills = ({ ariaSkillsBySection, skills, className, sectionTitle, showDetails = false }: SkillsProps) => (
 	<Section className={className}>
 		<h2
-			className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground/60 print:break-after-avoid"
+			className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground/60 print:break-after-avoid print:tracking-normal"
 			id="skills-section"
 		>
 			{sectionTitle}

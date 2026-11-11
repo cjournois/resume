@@ -64,6 +64,16 @@ describe('App', () => {
 		expect(localStorage.getItem('resume-locale')).toBe('en');
 	});
 
+	it('should list every language with its level', async () => {
+		servePublicData();
+
+		const view = await renderLoadedApp();
+
+		const list = view.getByRole('list', { name: enUi.languages.sectionTitle });
+		expect(list.textContent).toContain('French');
+		expect(list.textContent).toContain('English · Professional working proficiency');
+	});
+
 	it('should prefer the stored locale over the browser language', async () => {
 		localStorage.setItem('resume-locale', 'fr');
 		servePublicData();

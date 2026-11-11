@@ -19,6 +19,7 @@ describe('assertResumeUiPayload', () => {
 		['page.printTitle', { page: { loadError: 'x', loading: 'y' } }, 'ui.json: expected string at "printTitle"'],
 		['summary', { summary: undefined }, 'ui.json: summary must be an object'],
 		['period', { period: undefined }, 'ui.json: period must be an object'],
+		['languages', { languages: undefined }, 'ui.json: languages must be an object'],
 		['period.present', { period: {} }, 'ui.json: expected string at "present"'],
 	])('should reject ui.json missing %s', (_label, override, message) => {
 		expect(() => {

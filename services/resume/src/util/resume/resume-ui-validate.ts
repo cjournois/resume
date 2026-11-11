@@ -4,6 +4,7 @@ import type {
 	ResumeUiCommandStrings,
 	ResumeUiEducationStrings,
 	ResumeUiHeaderStrings,
+	ResumeUiLanguagesStrings,
 	ResumeUiPageStrings,
 	ResumeUiPeriodStrings,
 	ResumeUiProjectsStrings,
@@ -24,7 +25,10 @@ function requireUiRecord(raw: unknown, section: string): Record<string, unknown>
 	return raw;
 }
 
-function parseUiSectionTitleOnly(raw: unknown, section: 'summary' | 'skills' | 'education'): { sectionTitle: string } {
+function parseUiSectionTitleOnly(
+	raw: unknown,
+	section: 'summary' | 'skills' | 'education' | 'languages',
+): { sectionTitle: string } {
 	const record = requireUiRecord(raw, section);
 	return { sectionTitle: expectString(record, 'sectionTitle') };
 }
@@ -117,6 +121,10 @@ function parseEducation(raw: unknown): ResumeUiEducationStrings {
 	return parseUiSectionTitleOnly(raw, 'education');
 }
 
+function parseLanguages(raw: unknown): ResumeUiLanguagesStrings {
+	return parseUiSectionTitleOnly(raw, 'languages');
+}
+
 function parseWork(raw: unknown): ResumeUiWorkStrings {
 	const record = requireUiRecord(raw, 'work');
 	return {
@@ -152,6 +160,7 @@ export function assertResumeUiPayload(raw: unknown): ResumeUiStrings {
 		period: parsePeriod(root.period),
 		skills: parseSkills(root.skills),
 		education: parseEducation(root.education),
+		languages: parseLanguages(root.languages),
 		work: parseWork(root.work),
 		sideProjects: parseProjects(root.sideProjects),
 		command: parseCommand(root.command),

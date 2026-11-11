@@ -18,7 +18,7 @@ on:
 jobs:
   pipeline:
     name: CI Pipeline
-    uses: cjournois/reusable-pipeline/.github/workflows/unit.yml@8.0.4
+    uses: cjournois/reusable-pipeline/.github/workflows/unit.yml@8.1.0
     with:
       working_directory: "services/resume"
       registry_username: cjournois

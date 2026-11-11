@@ -4,7 +4,7 @@
   "location": "Rouen, France",
   "locationLink": "https://www.google.com/maps/place/rouen",
   "about": "Architecte IA & Solutions",
-  "summary": "Architecte technique depuis 2023, conçoit des systèmes LLM, RAG et agents depuis 2025, 7 ans dans l'industrie (pharmaceutique, verrerie, portuaire). A industrialisé la plateforme d'IA générative interne de l'entreprise (RAG, mémoire long et court terme, serveur MCP personnalisé) et opère une plateforme multi-agents auto-hébergée avec évaluation LLM-as-judge. Conçoit des architectures qui relient des systèmes existants (machines legacy, OPC UA, MES) à des plateformes modernes, et les fait adopter par les équipes : standards, templates, CI/CD. Référent technique d'une équipe de 10 personnes sur 3 à 4 clients grands comptes, en relation directe avec les clients sur environ la moitié des missions. Basé à Rouen, ouvert au full remote.",
+  "summary": "Architecte technique depuis 2023, conçoit des systèmes LLM, RAG et agents depuis 2025, 7 ans dans l'industrie (pharmaceutique, verrerie, portuaire). A industrialisé la plateforme d'IA générative interne de l'entreprise (RAG, mémoire long et court terme, serveur MCP personnalisé) et opère une plateforme multi-agents auto-hébergée avec évaluation LLM-as-judge. Conçoit des architectures qui relient des systèmes existants (machines legacy, OPC UA, MES) à des plateformes modernes, et les fait adopter par les équipes : standards, templates, CI/CD. Référent technique d'une équipe de 10 personnes sur 3 à 4 clients grands comptes, en relation directe avec les clients sur environ la moitié des missions. Basé à Rouen, ouvert au full remote ou à l'hybride à Paris.",
   "avatarUrl": "https://avatars.githubusercontent.com/u/44445341?v=4",
   "personalWebsiteUrl": "https://cjournois.com/fr",
   "contact": {
@@ -224,7 +224,7 @@
     },
     {
       "language": "Anglais",
-      "level": "Professionnel courant"
+      "level": "Usage professionnel"
     }
   ],
   "sideProjects": [

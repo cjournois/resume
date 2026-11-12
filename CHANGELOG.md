@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.14.0](https://git.journois.com/cjournois/resume/compare/resume-0.13.1...resume-0.14.0) — 2026-11-12
+
+**Bug Fixes**
+* Update dependency @cjournois/ui-components to ^2.2.5 ([d73ff72](https://git.journois.com/cjournois/resume/commit/d73ff72ae5da6b17c1a2ff4e7d73cf18742cff02))
+* Update dependency @vitejs/plugin-react to v6.3.0 ([c7b0f4b](https://git.journois.com/cjournois/resume/commit/c7b0f4bf4d5bf141b54b96b2fcef6a90e15d51df))
+* Update dependency vite to v8.3.7 ([d6a5ccc](https://git.journois.com/cjournois/resume/commit/d6a5ccc13b6fe2062d6e796c0ec0e4379abf21cf))
+* Update dependency typescript-eslint to v8.72.2 ([634a3ef](https://git.journois.com/cjournois/resume/commit/634a3efc886d33bef07edc6a61e004edb1e65253))
+* State the hybrid Paris option and a B2-true French English level ([834e282](https://git.journois.com/cjournois/resume/commit/834e282e3135f2880ee62d66061c6950c7c65d85))
+* Update dependency @cjournois/eslint-config-ts to v2.1.2 ([f0a0d1b](https://git.journois.com/cjournois/resume/commit/f0a0d1b6bd9859cd32eff41e7c0cf71439ab67d9))
+* Update dependency @cjournois/ui-components to ^2.2.7 ([7b10f86](https://git.journois.com/cjournois/resume/commit/7b10f86e2b5694a9fee504a9584ba55ebf1a7502))
+
+**Features**
+* Lead with AI & Solutions Architect and print the languages ([6e11515](https://git.journois.com/cjournois/resume/commit/6e11515c10024608bb0fea7c3348697b1a73a21e))
+
 ## [resume-0.13.1](https://git.journois.com/cjournois/resume/compare/resume-0.13.0...resume-0.13.1) — 2026-11-09
 
 **Bug Fixes**

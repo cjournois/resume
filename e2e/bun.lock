@@ -5,13 +5,13 @@
     "": {
       "name": "resume-e2e",
       "devDependencies": {
-        "@cjournois/e2e-kind": "1.0.6",
+        "@cjournois/e2e-kind": "1.0.7",
         "@playwright/test": "1.65.0",
       },
     },
   },
   "packages": {
-    "@cjournois/e2e-kind": ["@cjournois/e2e-kind@1.0.6", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fe2e-kind/-/1.0.6/e2e-kind-1.0.6.tgz", { "dependencies": { "commander": "^15.1.0", "zod": "^4.6.7" }, "bin": { "e2e-kind": "lib/cli.mjs" } }, "sha512-midNJC3jzfYTK18XzB9b/iVMmaof7PmLDq8CFjkQUsEhkd1RGChrCTKPqiVmJDNX+SrZhtI0cb9NF6U538UYfw=="],
+    "@cjournois/e2e-kind": ["@cjournois/e2e-kind@1.0.7", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fe2e-kind/-/1.0.7/e2e-kind-1.0.7.tgz", { "dependencies": { "commander": "^15.1.0", "zod": "^4.6.7" }, "bin": { "e2e-kind": "lib/cli.mjs" } }, "sha512-hyLCx+yk5ZAo59iv33GgM1O0aVLigBA/5tO2xEhC8zjCy+FViLNsITxfyrBFYRch/ur8i4Rg4NyEyRUyaqAPDQ=="],
 
     "@playwright/test": ["@playwright/test@1.65.0", "", { "dependencies": { "playwright": "1.65.0" }, "bin": { "playwright": "cli.js" } }, "sha512-iGURLGuKDLakSEl7Pgfv8h7f+XLT+V861Wfhz0zlEl5nyFuKUopdkFBPKqTllTUp06aOwPuH8iuUEb3yp3MpbQ=="],
 

@@ -4,7 +4,11 @@ image:
   tag: latest
   pullPolicy: Always
 
+replicas: 2
+
 port: 8080
+
+preStopSleepSeconds: 5
 
 resources:
   requests:

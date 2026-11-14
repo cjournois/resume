@@ -10,9 +10,12 @@ spec:
   selector:
     matchLabels:
       app.kubernetes.io/name: {{ .Release.Name }}
-  replicas: 1
+  replicas: {{ .Values.replicas }}
   strategy:
-    type: Recreate
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
   template:
     metadata:
       labels:
@@ -44,6 +47,10 @@ spec:
               port: tcp-http
             periodSeconds: 2
             failureThreshold: 30
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: {{ .Values.preStopSleepSeconds }}
           ports:
             - name: tcp-http
               containerPort: {{ .Values.port }}
@@ -54,4 +61,5 @@ spec:
               app.kubernetes.io/name: {{ .Release.Name }}
           maxSkew: 1
           topologyKey: kubernetes.io/hostname
-          whenUnsatisfiable: ScheduleAnyway
+          whenUnsatisfiable: DoNotSchedule
+          nodeTaintsPolicy: Honor

@@ -19,8 +19,8 @@ expect() {
 
 defaults="$(render)"
 kinds="$(grep -E '^kind: ' <<<"$defaults" | sort | paste -sd, -)"
-if [[ "$kinds" == "kind: Deployment,kind: Service" ]]; then
-	echo "ok   renders exactly one Deployment and one Service"
+if [[ "$kinds" == "kind: Deployment,kind: PodDisruptionBudget,kind: Service" ]]; then
+	echo "ok   renders one Deployment, one PodDisruptionBudget and one Service"
 else
 	echo "FAIL kinds: got '$kinds'" >&2
 	failures=$((failures + 1))
@@ -33,6 +33,20 @@ expect "default memory limit" "$defaults" '              memory: 32Mi'
 expect "release namespace" "$defaults" '  namespace: web'
 expect "service name" "$defaults" '  name: resume-tcp'
 expect "service targets the named port" "$defaults" '      targetPort: tcp-http'
+expect "two replicas by default" "$defaults" '  replicas: 2'
+expect "rolls out without taking a pod down first" "$defaults" '      maxUnavailable: 0'
+expect "surges one pod during a rollout" "$defaults" '      maxSurge: 1'
+expect "waits for endpoint removal before stopping" "$defaults" '                seconds: 5'
+expect "spreads replicas across nodes" "$defaults" '          whenUnsatisfiable: DoNotSchedule'
+expect "keeps one pod through a voluntary disruption" "$defaults" '  minAvailable: 1'
+
+single="$(render --set replicas=1)"
+if grep -qxF 'kind: PodDisruptionBudget' <<<"$single"; then
+	echo "FAIL single replica: a PodDisruptionBudget would block every node drain" >&2
+	failures=$((failures + 1))
+else
+	echo "ok   single replica renders no PodDisruptionBudget"
+fi
 
 overridden="$(render \
 	--set image.repository=example.org/resume \

@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-helm-0.4.0](https://git.journois.com/cjournois/resume/compare/resume-helm-0.3.2...resume-helm-0.4.0) — 2026-11-15
+
+**Bug Fixes**
+* Update dependency helm to v4.3.2 ([414018d](https://git.journois.com/cjournois/resume/commit/414018dc58379bb2bc07a1ee06cc036e5a28521e))
+
+**Features**
+* Roll out and drain without downtime ([67b7667](https://git.journois.com/cjournois/resume/commit/67b76677225f8c5f508168d33f0c89ef89f08888))
+
+## [resume-0.14.1](https://git.journois.com/cjournois/resume/compare/resume-0.14.0...resume-0.14.1) — 2026-11-15
+
+**Bug Fixes**
+* Update dependency vite to v8.3.8 ([a0ba5ab](https://git.journois.com/cjournois/resume/commit/a0ba5ab36fcb653f303c92d983d8532d70095ab0))
+* Update dependency @biomejs/biome to v2.6.7 ([e826e86](https://git.journois.com/cjournois/resume/commit/e826e86cb0058c926ef55299dfedd9ccbb3894a2))
+* Update nginx:stable-alpine docker digest to 901e593 ([d5b5821](https://git.journois.com/cjournois/resume/commit/d5b582140bcfbf46ce4c00ff4e63a0cd68f4508b))
+* Update dependency jsdom to v31.0.1 ([cb65c67](https://git.journois.com/cjournois/resume/commit/cb65c6731921598b7b8fae1c5fe57b6e8b7a05b3))
+* Update dependency @playwright/test to v1.65.1 ([f1127d6](https://git.journois.com/cjournois/resume/commit/f1127d60e7343f0499f9470cb4e0cf7bd7c9cea8))
+* Update dependency postcss to v8.5.33 ([8b398c8](https://git.journois.com/cjournois/resume/commit/8b398c85a0e9cae7c3bd9ce2a3b97ac83c959c1c))
+* Update dependency eslint to v10.15.0 ([389916f](https://git.journois.com/cjournois/resume/commit/389916fe4d1de53d5abb5f11cf511c6643e7a683))
+
 ## [resume-0.14.0](https://git.journois.com/cjournois/resume/compare/resume-0.13.1...resume-0.14.0) — 2026-11-12
 
 **Bug Fixes**

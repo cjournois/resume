@@ -24,7 +24,6 @@ jobs:
       working_directory: services/resume
       scope: ${{ inputs.scope || 'window' }}
       window_days: 7
-      registry_username: cjournois
       private_scopes: "@cjournois"
     secrets: inherit
 
@@ -35,6 +34,5 @@ jobs:
       working_directory: packages/resume-helm
       scope: ${{ inputs.scope || 'window' }}
       window_days: 7
-      registry_username: cjournois
       private_scopes: "@cjournois"
     secrets: inherit

@@ -22,6 +22,5 @@ jobs:
     uses: cjournois/reusable-pipeline/.github/workflows/unit.yml@8.1.1
     with:
       working_directory: "packages/resume-helm"
-      registry_username: cjournois
       private_scopes: "@cjournois"
     secrets: inherit

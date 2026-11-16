@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "devDependencies": {
-    "@cjournois/e2e-kind": "1.0.7",
+    "@cjournois/e2e-kind": "1.0.8",
     "@playwright/test": "1.65.1"
   }
 }

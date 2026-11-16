@@ -248,7 +248,7 @@
         "k3s",
         "Helm"
       ],
-      "description": "Plateforme auto-hébergée d'agents LLM autonomes sur des modèles Ollama locaux. Les agents poursuivent des objectifs en texte libre dans des sandboxes isolés, et un juge LLM-as-judge évalue chaque résultat avant de promouvoir la compétence dans une bibliothèque partagée. Un proxy de sortie Rust injecte les identifiants en transit et garde les secrets hors des agents. Une mémoire à récupération hybride est partagée entre toutes les sessions Claude Code. Un poste Claude Code permanent dans le cluster et un agent événement-vers-PR relisent, corrigent et ouvrent des pull requests.",
+      "description": "Plateforme auto-hébergée d'agents LLM autonomes sur des modèles Ollama locaux. Les agents poursuivent des objectifs en texte libre dans des sandboxes isolés, et un juge LLM teste chaque résultat avant de promouvoir la compétence dans une bibliothèque partagée. Un proxy de sortie Rust injecte les identifiants en transit et garde les secrets hors des agents. Une mémoire à récupération hybride est partagée entre toutes les sessions Claude Code. Un poste Claude Code permanent dans le cluster, piloté depuis sa propre console mobile, exécute des routines planifiées qui relisent, corrigent et ouvrent des pull requests.",
       "url": null,
       "start": "2026",
       "end": null
@@ -268,7 +268,7 @@
         "Excel",
         "Power Query"
       ],
-      "description": "Application de finances du foyer pour deux : transactions, épargne par enveloppes, répartition du budget besoins/épargne/loisirs, planification annuelle avec coûts partagés et estimation de l'impôt sur le revenu. Remplace un classeur Excel / Power Query qui avait grandi jusqu'à 12 feuilles et 30 tableaux croisés dynamiques.",
+      "description": "Application de finances du foyer pour deux : transactions, épargne par enveloppes, répartition du budget besoins/épargne/loisirs, planification annuelle avec coûts partagés et estimation de l'impôt sur le revenu. Remplace un classeur Excel / Power Query qui avait grandi jusqu'à 12 feuilles et 30 tableaux croisés dynamiques. PWA utilisable hors ligne ; les familles d'un même déploiement sont isolées par la sécurité au niveau des lignes (RLS) de PostgreSQL.",
       "url": null,
       "start": "2026",
       "end": null
@@ -280,6 +280,8 @@
         "k3s",
         "Raspberry Pi",
         "Debian",
+        "cloud-init",
+        "Ollama",
         "ZFS",
         "Kustomize",
         "Helm",
@@ -306,7 +308,7 @@
         "Vaultwarden",
         "Lens"
       ],
-      "description": "Homelab sur un rack Raspberry Pi imprimé en 3D avec NAS ZFS/NFS. Géré en GitOps sur 11 stacks — stockage, réseau, authority, forge, platform, monitoring, genai, home, media-center, media-pipeline et public — via un script dramble.sh personnalisé. Première version sous Kubernetes kubeadm (2019–2024), avec GitLab CE, Vaultwarden et Traefik, migrée vers k3s.",
+      "description": "Homelab sur un rack Raspberry Pi imprimé en 3D avec NAS ZFS/NFS, plus un nœud x86 Strix Halo qui sert des LLM locaux. Les nœuds démarrent sur des images OS personnalisées ; le cluster est géré en GitOps sur 12 stacks — stockage, réseau, authority, forge, platform, monitoring, genai, home, media-center, media-pipeline, public et tunnel — via un script dramble.sh personnalisé. Première version sous Kubernetes kubeadm (2019–2024), avec GitLab CE, Vaultwarden et Traefik, migrée vers k3s.",
       "url": null,
       "start": "2019",
       "end": null

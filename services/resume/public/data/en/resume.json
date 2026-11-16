@@ -249,7 +249,7 @@
         "k3s",
         "Helm"
       ],
-      "description": "Self-hosted platform for autonomous LLM agents on local Ollama models. Agents pursue plain-text goals in isolated sandboxes, and an LLM-as-judge gate evaluates each result before promoting the skill into a shared library. A credential-injecting Rust egress proxy keeps secrets out of agents. Shared hybrid-retrieval memory spans every Claude Code session. An always-on in-cluster Claude Code workstation and an event-to-PR agent review, fix and open pull requests.",
+      "description": "Self-hosted platform for autonomous LLM agents on local Ollama models. Agents pursue plain-text goals in isolated sandboxes, and an LLM-as-judge gate tests each result before promoting the skill into a shared library. A credential-injecting Rust egress proxy keeps secrets out of agents. Shared hybrid-retrieval memory spans every Claude Code session. An always-on in-cluster Claude Code workstation, driven from its own mobile console, runs scheduled routines that review, fix and open pull requests.",
       "url": null,
       "start": "2026",
       "end": null
@@ -269,7 +269,7 @@
         "Excel",
         "Power Query"
       ],
-      "description": "Household finance app for two: transactions, envelope savings, needs/savings/leisure budget split, yearly planning with shared costs, and a French income-tax estimate. Replaces an Excel / Power Query workbook that had grown to 12 sheets and 30 pivot tables.",
+      "description": "Household finance app for two: transactions, envelope savings, needs/savings/leisure budget split, yearly planning with shared costs, and a French income-tax estimate. Replaces an Excel / Power Query workbook that had grown to 12 sheets and 30 pivot tables. Offline-first PWA; families sharing one deployment are isolated by PostgreSQL row-level security.",
       "url": null,
       "start": "2026",
       "end": null
@@ -281,6 +281,8 @@
         "k3s",
         "Raspberry Pi",
         "Debian",
+        "cloud-init",
+        "Ollama",
         "ZFS",
         "Kustomize",
         "Helm",
@@ -307,7 +309,7 @@
         "Vaultwarden",
         "Lens"
       ],
-      "description": "Homelab on a 3D-printed Raspberry Pi rack with ZFS/NFS NAS. GitOps-managed across 11 stacks — storage, network, authority, forge, platform, monitoring, genai, home, media-center, media-pipeline, and public — via a custom dramble.sh script. First version ran Kubernetes via kubeadm (2019–2024) with GitLab CE, Vaultwarden and Traefik, then moved to k3s.",
+      "description": "Homelab on a 3D-printed Raspberry Pi rack with a ZFS/NFS NAS, plus an x86 Strix Halo node serving local LLMs. Nodes boot from custom OS images; the cluster is GitOps-managed across 12 stacks — storage, network, authority, forge, platform, monitoring, genai, home, media-center, media-pipeline, public and tunnel — via a custom dramble.sh script. First version ran Kubernetes via kubeadm (2019–2024) with GitLab CE, Vaultwarden and Traefik, then moved to k3s.",
       "url": null,
       "start": "2019",
       "end": null

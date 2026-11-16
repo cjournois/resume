@@ -2,6 +2,7 @@ import { afterEach, describe, expect, test } from 'bun:test';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { gunzipSync } from 'node:zlib';
 // @ts-expect-error -- plain JS build config, no declaration file
 import { resumeVitePlugins } from '../vite.plugins.js';
 
@@ -9,8 +10,10 @@ interface Hookable {
 	name: string;
 	resolveId?: (id: string) => string | undefined;
 	load?: (id: string) => string | undefined;
-	closeBundle?: (this: { meta: { watchMode: boolean } }) => void;
+	closeBundle?: CloseBundle | { order: string; sequential: boolean; handler: CloseBundle };
 }
+
+type CloseBundle = (this: { meta: { watchMode: boolean } }) => void;
 
 const roots: string[] = [];
 afterEach(() => {
@@ -42,7 +45,8 @@ function plugin(name: string, options: { siteUrl?: string; root: string }): Hook
 }
 
 function closeBundle(p: Hookable, watchMode = false): void {
-	p.closeBundle?.call({ meta: { watchMode } });
+	const hook = typeof p.closeBundle === 'object' ? p.closeBundle.handler : p.closeBundle;
+	hook?.call({ meta: { watchMode } });
 }
 
 describe('resume-locales', () => {
@@ -234,6 +238,46 @@ describe('copy-public-static-to-dist', () => {
 
 		const noDist = packageRoot(['en'], { dist: false });
 		closeBundle(plugin('copy-public-static-to-dist', { root: noDist }));
+		expect(existsSync(join(noDist, 'dist'))).toBe(false);
+	});
+});
+
+describe('precompress-dist', () => {
+	test('writes a gzip twin of every text file that compresses, and leaves the rest alone', () => {
+		const root = packageRoot([]);
+		const page = `<html>${'<p>resume</p>'.repeat(200)}</html>`;
+		mkdirSync(join(root, 'dist/static'), { recursive: true });
+		writeFileSync(join(root, 'dist/static/app.js'), 'export const a = 1;\n'.repeat(100));
+		writeFileSync(join(root, 'dist/en.html'), page);
+		writeFileSync(join(root, 'dist/robots.txt'), 'x');
+		writeFileSync(join(root, 'dist/static/font.woff2'), 'woff2'.repeat(100));
+
+		closeBundle(plugin('precompress-dist', { root }));
+
+		expect(gunzipSync(readFileSync(join(root, 'dist/static/app.js.gz'))).toString()).toBe(
+			'export const a = 1;\n'.repeat(100),
+		);
+		expect(gunzipSync(readFileSync(join(root, 'dist/en.html.gz'))).toString()).toBe(page);
+		expect(existsSync(join(root, 'dist/robots.txt.gz'))).toBe(false);
+		expect(existsSync(join(root, 'dist/static/font.woff2.gz'))).toBe(false);
+	});
+
+	test('runs after every other plugin so the locale pages it compresses are final', () => {
+		const p = plugin('precompress-dist', { root: packageRoot([]) });
+		const plugins = resumeVitePlugins({ root: packageRoot([]) }) as Hookable[];
+
+		expect(plugins.at(-1)?.name).toBe('precompress-dist');
+		expect(p.closeBundle).toMatchObject({ order: 'post', sequential: true });
+	});
+
+	test('does nothing in a watch build or without a dist', () => {
+		const watched = packageRoot([]);
+		writeFileSync(join(watched, 'dist/index.html'), '<html></html>'.repeat(50));
+		closeBundle(plugin('precompress-dist', { root: watched }), true);
+		expect(existsSync(join(watched, 'dist/index.html.gz'))).toBe(false);
+
+		const noDist = packageRoot([], { dist: false });
+		closeBundle(plugin('precompress-dist', { root: noDist }));
 		expect(existsSync(join(noDist, 'dist'))).toBe(false);
 	});
 });

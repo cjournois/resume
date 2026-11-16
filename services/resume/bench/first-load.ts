@@ -1,7 +1,3 @@
-// Serves a built dist through the production nginx image and conf, then measures a browser's
-// first load of the default locale: wire bytes, latency, nginx CPU and peak memory.
-// Build first with the production VITE_SITE_URL so the locale pages exist, as `just bench` does.
-// Usage: bun bench/first-load.ts [--dist <dir>] [--conf <file>] [--rounds <n>] [--json]
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -145,7 +141,9 @@ try {
 	for (let r = 0; r < rounds; r++) {
 		await Promise.all(
 			paths.map((p) =>
-				fetch(base + p, { headers: { 'Accept-Encoding': BROWSER_ACCEPT_ENCODING } }).then((res) => res.arrayBuffer()),
+				fetch(base + p, { headers: { 'Accept-Encoding': BROWSER_ACCEPT_ENCODING }, decompress: false }).then((res) =>
+					res.arrayBuffer(),
+				),
 			),
 		);
 	}

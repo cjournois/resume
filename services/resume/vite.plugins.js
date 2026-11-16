@@ -2,6 +2,7 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { gzipSync } from 'zlib';
 import { buildResumeHead, resumeHeadToHtml } from './src/util/seo/resume-head.ts';
 
 const VIRTUAL_ID = 'virtual:resume-locales';
@@ -182,7 +183,43 @@ function resumeLocalesPlugin(siteUrl, root) {
 	};
 }
 
+const PRECOMPRESSED_EXTENSIONS = new Set(['.html', '.js', '.css', '.json', '.svg', '.xml', '.txt']);
+
+function precompressDist(root) {
+	return {
+		name: 'precompress-dist',
+
+		closeBundle: {
+			order: 'post',
+			sequential: true,
+			handler() {
+				if (this.meta.watchMode) {
+					return;
+				}
+
+				const distDir = path.join(root, 'dist');
+				if (!fs.existsSync(distDir)) {
+					return;
+				}
+
+				for (const entry of fs.readdirSync(distDir, { recursive: true, withFileTypes: true })) {
+					if (!entry.isFile() || !PRECOMPRESSED_EXTENSIONS.has(path.extname(entry.name))) {
+						continue;
+					}
+
+					const file = path.join(entry.parentPath, entry.name);
+					const body = fs.readFileSync(file);
+					const gzipped = gzipSync(body, { level: 9 });
+					if (gzipped.length < body.length) {
+						fs.writeFileSync(`${file}.gz`, gzipped);
+					}
+				}
+			},
+		},
+	};
+}
+
 export function resumeVitePlugins(options = {}) {
 	const { siteUrl, root = projectRoot } = options;
-	return [react(), copyPublicStaticToDist(root), resumeLocalesPlugin(siteUrl, root)];
+	return [react(), copyPublicStaticToDist(root), resumeLocalesPlugin(siteUrl, root), precompressDist(root)];
 }

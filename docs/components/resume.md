@@ -25,7 +25,7 @@ React + Vite single-page résumé site. Multi-locale, fully static. Production i
 
 ## Commands
 
-Run via the root justfile (`just lint`, `just test`, `just build` — each iterates services), or from `services/resume` to run this service alone (what its CI does). Dev server is service-local: `cd services/resume && bun start`.
+Run via the root justfile (`just lint`, `just test`, `just build` — each iterates services), or from `services/resume` to run this service alone (what its CI does). Dev server is service-local: `cd services/resume && bun start`. `just bench` there builds with the production `VITE_SITE_URL` and measures a first load through the pinned nginx image and `build/nginx/default.conf` (wire bytes, latency, nginx CPU and memory); it needs Docker.
 
 ## Build-time inputs
 
@@ -40,7 +40,7 @@ Run via the root justfile (`just lint`, `just test`, `just build` — each itera
 
 | Artifact | Where |
 |---|---|
-| `dist/` | Vite build output (includes `sitemap.xml`, `robots.txt`, `<locale>/index.html`, `public/data/*`, assets) |
+| `dist/` | Vite build output (includes `sitemap.xml`, `robots.txt`, `<locale>/index.html`, `public/data/*`, assets, and a `.gz` twin of each text file) |
 | Container image | `registry.journois.com/cjournois/resume:latest` |
 
 ## Runtime shape
@@ -48,6 +48,8 @@ Run via the root justfile (`just lint`, `just test`, `just build` — each itera
 Single nginx process serving `dist/` on port 8080. No env vars consumed at runtime. Healthcheck path is `/` (used by the Helm probe).
 
 Caching: Vite's hashed output lives in `dist/static/` and is served `immutable` for a year. Everything else (`index.html`, `data/*.json`, `assets/` logos) is `no-cache`, so browsers revalidate by ETag and pick up a redeploy on the next load. Keep unhashed files out of `static/`.
+
+Compression: the build writes a gzip twin (`.gz`) beside every text file that shrinks, and nginx serves it through `gzip_static` with `Vary: Accept-Encoding`. Nothing compresses at request time, so a file added to `dist/` after the Vite build goes out uncompressed.
 
 ## Printing
 

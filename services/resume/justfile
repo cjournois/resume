@@ -27,3 +27,8 @@ e2e-ui:
 
 build:
 	bun run build
+
+# First load of the built site through the production nginx conf: wire bytes, latency, CPU, memory.
+bench:
+	VITE_SITE_URL=https://cjournois.com bun run build
+	bun bench/first-load.ts

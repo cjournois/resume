@@ -25,6 +25,7 @@
     "src",
     "test",
     "e2e",
+    "bench",
     "vite.config.js",
     "vite.plugins.js",
     "playwright.config.ts",

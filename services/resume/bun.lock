@@ -5,7 +5,7 @@
     "": {
       "name": "@cjournois/resume",
       "dependencies": {
-        "@cjournois/ui-components": "^2.2.8",
+        "@cjournois/ui-components": "^2.2.9",
         "iconoir-react": "^7.12.2",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
@@ -105,7 +105,7 @@
 
     "@cjournois/eslint-config-ts": ["@cjournois/eslint-config-ts@2.1.3", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Feslint-config-ts/-/2.1.3/eslint-config-ts-2.1.3.tgz", { "peerDependencies": { "@eslint/js": "^9 || ^10", "eslint": "^9 || ^10", "eslint-plugin-react-hooks": "^7", "typescript-eslint": "^8" } }, "sha512-qTYR59IAmscNBZfuHAtja42KfIkF6tKeZnWIaW9v8lwSEPeVu9nGWAoCZSw3L1awOP8bsJA3/QvguVWhba4p9w=="],
 
-    "@cjournois/ui-components": ["@cjournois/ui-components@2.2.8", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fui-components/-/2.2.8/ui-components-2.2.8.tgz", { "dependencies": { "@base-ui/react": "1.9.0" }, "peerDependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" } }, "sha512-2S7juyocvzMiL/TJgpn95Rvj8Ku7qz17SaQ0rdIbEXmgS8H06pFMcm5+/cvRmOtohcPEYVH13BQiO7BPKO9RQw=="],
+    "@cjournois/ui-components": ["@cjournois/ui-components@2.2.9", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fui-components/-/2.2.9/ui-components-2.2.9.tgz", { "dependencies": { "@base-ui/react": "1.9.0" }, "peerDependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" } }, "sha512-C1jC8BHKH20jfVai4Ak0lpsF/ekuWDQE3zIMybsBkvAsjUbGPMV8tXGbI5yxi1AE9BvWY8XrxEUh/h+GZqICfw=="],
 
     "@eslint-community/eslint-utils": ["@eslint-community/eslint-utils@4.10.1", "", { "dependencies": { "eslint-visitor-keys": "^3.4.3" }, "peerDependencies": { "eslint": "^6.0.0 || ^7.0.0 || >=8.0.0" } }, "sha512-cuadcxVFE8sDK6iWJbs8Sn0av2Nrh2QSGQhVlBW9AaAHqHwjWsZHT8LJ4hFGPh7ASBV2deFdM7H/DPjulmh8rg=="],
 

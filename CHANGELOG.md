@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.14.2](https://git.journois.com/cjournois/resume/compare/resume-0.14.1...resume-0.14.2) — 2026-11-19
+
+**Bug Fixes**
+* Update dependency @cjournois/biome-config-ts to v2.1.2 ([ed2d78a](https://git.journois.com/cjournois/resume/commit/ed2d78ae9d3ccad3e949d8c5f610eaeac3e4160d))
+* Update dependency @cjournois/eslint-config-ts to v2.1.3 ([cdab543](https://git.journois.com/cjournois/resume/commit/cdab5437bf86c356c84b21b59e95746f86a09566))
+* Update dependency @cjournois/ui-components to ^2.2.8 ([409880f](https://git.journois.com/cjournois/resume/commit/409880fdd9c5aefdacaf11676d4244a014fde793))
+* Update dependency @biomejs/biome to v2.6.8 ([62590ba](https://git.journois.com/cjournois/resume/commit/62590ba5cbd15d04497694604e69440d1ee5016c))
+* Update dependency @cjournois/biome-config-ts to v2.1.3 ([e7950f0](https://git.journois.com/cjournois/resume/commit/e7950f04009424a2433219e7b566b903bfec030e))
+* Update dependency @cjournois/ui-components to ^2.2.9 ([af0a1bd](https://git.journois.com/cjournois/resume/commit/af0a1bdfec28538b754c06439f4165f07156ffd3))
+* Update dependency typescript-eslint to v8.73.0 ([9dd73a7](https://git.journois.com/cjournois/resume/commit/9dd73a7f99debb791b115c55fb00b81513d4ba22))
+* Update nginx:stable-alpine docker digest to 9e596d2 ([dd8b58f](https://git.journois.com/cjournois/resume/commit/dd8b58f5c34b82ce2c35603f8d70db2e02a9672a))
+* Update nginx:stable-alpine docker digest to 3bc3836 ([74c3833](https://git.journois.com/cjournois/resume/commit/74c3833d9a484501eb001dc72281ff059d3e8a80))
+
+**Documentation**
+* Refresh the AI Agents, Dramble and Tabula side projects ([d0d313f](https://git.journois.com/cjournois/resume/commit/d0d313f7403cdc3312392efd59b6b8c9ffdf1ed5))
+
+**Maintenance**
+* Drop tsconfig options TypeScript 6 now defaults ([b881455](https://git.journois.com/cjournois/resume/commit/b881455b42ea48d9bd10498e27eaa91fd80fd967))
+
+**Performance**
+* Serve precompressed gzip twins of the text assets ([045f2d7](https://git.journois.com/cjournois/resume/commit/045f2d71ad757155cdfcc276d0008b1fa1a73638))
+
 ## [resume-helm-0.4.0](https://git.journois.com/cjournois/resume/compare/resume-helm-0.3.2...resume-helm-0.4.0) — 2026-11-15
 
 **Bug Fixes**

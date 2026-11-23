@@ -2,24 +2,17 @@ import type {
 	ResumeUiAriaStrings,
 	ResumeUiCommandKeywords,
 	ResumeUiCommandStrings,
-	ResumeUiEducationStrings,
 	ResumeUiHeaderStrings,
-	ResumeUiLanguagesStrings,
 	ResumeUiPageStrings,
 	ResumeUiPeriodStrings,
 	ResumeUiProjectsStrings,
-	ResumeUiSkillsStrings,
 	ResumeUiStrings,
-	ResumeUiSummaryStrings,
 	ResumeUiWorkStrings,
 } from '@/util/types';
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-	return typeof value === 'object' && value !== null;
-}
+import { isObject } from './resume-skills-validate';
 
 function requireUiRecord(raw: unknown, section: string): Record<string, unknown> {
-	if (!isRecord(raw)) {
+	if (!isObject(raw)) {
 		throw new Error(`ui.json: ${section} must be an object`);
 	}
 	return raw;
@@ -104,25 +97,9 @@ function parseCommand(raw: unknown): ResumeUiCommandStrings {
 	};
 }
 
-function parseSummary(raw: unknown): ResumeUiSummaryStrings {
-	return parseUiSectionTitleOnly(raw, 'summary');
-}
-
 function parsePeriod(raw: unknown): ResumeUiPeriodStrings {
 	const record = requireUiRecord(raw, 'period');
 	return { present: expectString(record, 'present') };
-}
-
-function parseSkills(raw: unknown): ResumeUiSkillsStrings {
-	return parseUiSectionTitleOnly(raw, 'skills');
-}
-
-function parseEducation(raw: unknown): ResumeUiEducationStrings {
-	return parseUiSectionTitleOnly(raw, 'education');
-}
-
-function parseLanguages(raw: unknown): ResumeUiLanguagesStrings {
-	return parseUiSectionTitleOnly(raw, 'languages');
 }
 
 function parseWork(raw: unknown): ResumeUiWorkStrings {
@@ -156,11 +133,11 @@ export function assertResumeUiPayload(raw: unknown): ResumeUiStrings {
 		page: parsePage(root.page),
 		aria: parseAria(root.aria),
 		header: parseHeader(root.header),
-		summary: parseSummary(root.summary),
+		summary: parseUiSectionTitleOnly(root.summary, 'summary'),
 		period: parsePeriod(root.period),
-		skills: parseSkills(root.skills),
-		education: parseEducation(root.education),
-		languages: parseLanguages(root.languages),
+		skills: parseUiSectionTitleOnly(root.skills, 'skills'),
+		education: parseUiSectionTitleOnly(root.education, 'education'),
+		languages: parseUiSectionTitleOnly(root.languages, 'languages'),
 		work: parseWork(root.work),
 		sideProjects: parseProjects(root.sideProjects),
 		command: parseCommand(root.command),

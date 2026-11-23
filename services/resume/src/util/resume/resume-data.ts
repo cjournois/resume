@@ -7,6 +7,7 @@ import {
 	mergeMasterdata,
 	type ResumeDataSource,
 } from './resume-data-skills';
+import { isObject } from './resume-skills-validate';
 import { assertResumeUiPayload } from './resume-ui-validate';
 
 const DEFAULT_LOCALE = 'en';
@@ -59,20 +60,8 @@ function getOrCreateResumeCachePromise(
 }
 
 function readDefaultLocaleFromPayload(payload: unknown): string | null {
-	if (typeof payload !== 'object' || payload === null) {
-		return null;
-	}
-	const record = payload as Record<string, unknown>;
-	const fromNested =
-		typeof record.default === 'object' &&
-		record.default !== null &&
-		typeof (record.default as { locale?: unknown }).locale === 'string'
-			? (record.default as { locale: string }).locale
-			: null;
-	if (fromNested && fromNested.length > 0) {
-		return fromNested;
-	}
-	return null;
+	const locale = isObject(payload) && isObject(payload.default) ? payload.default.locale : null;
+	return typeof locale === 'string' && locale.length > 0 ? locale : null;
 }
 
 export async function getMasterdataDefaultLocale(): Promise<string | null> {
@@ -84,34 +73,27 @@ export async function getMasterdataDefaultLocale(): Promise<string | null> {
 	}
 }
 
-async function fetchSkillsCategoryMapWithFallback(locale: string): Promise<SkillsCategoryMap[]> {
-	const primary = skillsCategoryMapUrl(locale);
-	const fallback = skillsCategoryMapUrl(DEFAULT_LOCALE);
+async function fetchLocaleJsonWithFallback(
+	locale: string,
+	urlFor: (locale: string) => string,
+	label: string,
+): Promise<unknown> {
+	const primary = urlFor(locale);
+	const fallback = urlFor(DEFAULT_LOCALE);
 	let response = await fetch(primary);
 	if (!response.ok && primary !== fallback) {
 		response = await fetch(fallback);
 	}
 	if (!response.ok) {
-		throw new Error(
-			`Failed to load skills category map from ${primary}${primary !== fallback ? ` or ${fallback}` : ''}`,
-		);
-	}
-	const skillsCategoryMapPayload: unknown = await response.json();
-	assertSkillsCategoryMapShape(skillsCategoryMapPayload);
-	return skillsCategoryMapPayload;
-}
-
-async function fetchUiStringsWithFallback(locale: string): Promise<unknown> {
-	const primary = uiStringsUrl(locale);
-	const fallback = uiStringsUrl(DEFAULT_LOCALE);
-	let response = await fetch(primary);
-	if (!response.ok && primary !== fallback) {
-		response = await fetch(fallback);
-	}
-	if (!response.ok) {
-		throw new Error(`Failed to load UI strings from ${primary}${primary !== fallback ? ` or ${fallback}` : ''}`);
+		throw new Error(`Failed to load ${label} from ${primary}${primary !== fallback ? ` or ${fallback}` : ''}`);
 	}
 	return response.json();
+}
+
+async function fetchSkillsCategoryMapWithFallback(locale: string): Promise<SkillsCategoryMap[]> {
+	const payload = await fetchLocaleJsonWithFallback(locale, skillsCategoryMapUrl, 'skills category map');
+	assertSkillsCategoryMapShape(payload);
+	return payload;
 }
 
 export async function loadResumeDataForLocale(locale: string): Promise<ResumeData> {
@@ -122,7 +104,7 @@ export async function loadResumeDataForLocale(locale: string): Promise<ResumeDat
 			fetch(resumeUrl),
 			fetchMasterdataPayload(DEFAULT_MASTERDATA_URL),
 			fetchSkillsCategoryMapWithFallback(locale),
-			fetchUiStringsWithFallback(locale),
+			fetchLocaleJsonWithFallback(locale, uiStringsUrl, 'UI strings'),
 		]);
 
 		if (!resumeResponse.ok) {

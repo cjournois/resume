@@ -20,11 +20,20 @@ describe('assertResumeUiPayload', () => {
 		['summary', { summary: undefined }, 'ui.json: summary must be an object'],
 		['period', { period: undefined }, 'ui.json: period must be an object'],
 		['languages', { languages: undefined }, 'ui.json: languages must be an object'],
+		['skills', { skills: undefined }, 'ui.json: skills must be an object'],
+		['education', { education: undefined }, 'ui.json: education must be an object'],
+		['sideProjects', { sideProjects: undefined }, 'ui.json: sideProjects must be an object'],
+		['skills.sectionTitle', { skills: {} }, 'ui.json: expected string at "sectionTitle"'],
 		['period.present', { period: {} }, 'ui.json: expected string at "present"'],
 	])('should reject ui.json missing %s', (_label, override, message) => {
 		expect(() => {
 			assertResumeUiPayload({ ...mockResumeUi, ...override });
 		}).toThrow(message);
+	});
+
+	it('should return exactly the known ui.json sections and keys', () => {
+		const result = assertResumeUiPayload({ ...mockResumeUi, extra: 'ignored', summary: { sectionTitle: 'S', x: 1 } });
+		expect(result).toEqual({ ...mockResumeUi, summary: { sectionTitle: 'S' } });
 	});
 
 	it('should reject commandKeywords entries that are not string arrays', () => {

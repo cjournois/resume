@@ -267,6 +267,9 @@ describe('loadResumeDataForLocale', () => {
 		['null when masterdata is not ok', { ok: false } as Response, null],
 		['the nested default locale', okJson({ default: { locale: 'fr' } }), 'fr'],
 		['null when masterdata has no usable default locale', okJson({ default: { locale: '' } }), null],
+		['null when masterdata is not an object', okJson(null), null],
+		['null when masterdata default is not an object', okJson({ default: 'fr' }), null],
+		['null when masterdata default locale is not a string', okJson({ default: { locale: 7 } }), null],
 	])('should return %s from getMasterdataDefaultLocale', async (_label, response, expected) => {
 		resetResumeDataLoadCaches();
 		vi.spyOn(globalThis, 'fetch').mockResolvedValue(response);
@@ -300,5 +303,44 @@ describe('loadResumeDataForLocale', () => {
 		}
 		expect(thrown).toBeInstanceOf(Error);
 		expect((thrown as Error).message).toMatch(expectedError);
+	});
+
+	it.each([
+		[
+			'skills category map',
+			'ko',
+			'skills-categories',
+			'Failed to load skills category map from /data/ko/skills-categories.json or /data/en/skills-categories.json',
+		],
+		[
+			'skills category map',
+			'en',
+			'skills-categories',
+			'Failed to load skills category map from /data/en/skills-categories.json',
+		],
+		['UI strings', 'ko', 'ui.json', 'Failed to load UI strings from /data/ko/ui.json or /data/en/ui.json'],
+		['UI strings', 'en', 'ui.json', 'Failed to load UI strings from /data/en/ui.json'],
+	])('should name every tried URL when %s for %s cannot be loaded', async (_label, locale, failPattern, message) => {
+		const routes: Record<string, Response> = {
+			[`/data/${locale}/resume.json`]: okJson(mockRawResumeData),
+			'masterdata.json': okJson(mockMasterdata),
+			'skills-categories': okJson(mockSkillsCategoryMap),
+			'ui.json': okJson(mockResumeUi),
+		};
+		routes[failPattern] = { ok: false } as Response;
+		mockFetchRouter(routes);
+
+		await expect(loadResumeDataForLocale(locale)).rejects.toThrow(message);
+	});
+
+	it('should reject an invalid skills category map from the fallback locale', async () => {
+		mockFetchRouter({
+			'/data/ko/resume.json': okJson(mockRawResumeData),
+			'masterdata.json': okJson(mockMasterdata),
+			'/data/en/skills-categories.json': okJson({}),
+			'ui.json': okJson(mockResumeUi),
+		});
+
+		await expect(loadResumeDataForLocale('ko')).rejects.toThrow('Skills category map is not an array');
 	});
 });

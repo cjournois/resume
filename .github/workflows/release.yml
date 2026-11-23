@@ -12,7 +12,7 @@ on:
 jobs:
   release:
     name: Release
-    uses: cjournois/reusable-pipeline/.github/workflows/release.yml@8.2.2
+    uses: cjournois/reusable-pipeline/.github/workflows/release.yml@8.2.3
     with:
       units: ${{ inputs.units }}
     secrets: inherit

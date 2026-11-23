@@ -18,7 +18,7 @@ on:
 jobs:
   pipeline:
     name: CI Pipeline
-    uses: cjournois/reusable-pipeline/.github/workflows/unit.yml@8.2.2
+    uses: cjournois/reusable-pipeline/.github/workflows/unit.yml@8.2.3
     with:
       working_directory: "services/resume"
       private_scopes: "@cjournois"

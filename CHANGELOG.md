@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.14.3](https://git.journois.com/cjournois/resume/compare/resume-0.14.2...resume-0.14.3) — 2026-11-23
+
+**Bug Fixes**
+* Update nginx:stable-alpine docker digest to caf4e1e ([0d2f26a](https://git.journois.com/cjournois/resume/commit/0d2f26abb7c4dcdbbc6f45dfdc5b32580742d709))
+* Update bun to v1.4.5 ([b116496](https://git.journois.com/cjournois/resume/commit/b1164969a6a4b337107fb7797954769d9853e708))
+* Update dependency @types/bun to v1.4.5 ([9e12b9c](https://git.journois.com/cjournois/resume/commit/9e12b9cc8b0cfd5583ccaab87030fe3f9852ca12))
+
 ## [resume-0.14.2](https://git.journois.com/cjournois/resume/compare/resume-0.14.1...resume-0.14.2) — 2026-11-19
 
 **Bug Fixes**

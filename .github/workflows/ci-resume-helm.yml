@@ -19,7 +19,7 @@ on:
 jobs:
   pipeline:
     name: CI Pipeline
-    uses: cjournois/reusable-pipeline/.github/workflows/unit.yml@8.2.3
+    uses: cjournois/reusable-pipeline/.github/workflows/unit.yml@8.3.1
     with:
       working_directory: "packages/resume-helm"
       private_scopes: "@cjournois"

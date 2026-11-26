@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.14.4](https://git.journois.com/cjournois/resume/compare/resume-0.14.3...resume-0.14.4) — 2026-11-26
+
+**Bug Fixes**
+* Update nginx:stable-alpine docker digest to 8eb2b55 ([3dbcfc1](https://git.journois.com/cjournois/resume/commit/3dbcfc18fa869590011bf88dada7a7179d9e248b))
+* Update dependency typescript-eslint to v8.74.0 ([c528964](https://git.journois.com/cjournois/resume/commit/c528964debc9d2cdc49180252252460fb76b777a))
+* Update nginx:stable-alpine docker digest to 8eb04fe ([3a39d1a](https://git.journois.com/cjournois/resume/commit/3a39d1a5f9d189815efa8da336da4c639e582d64))
+* Update dependency @biomejs/biome to v2.6.9 ([6e1d028](https://git.journois.com/cjournois/resume/commit/6e1d028403398578edc3c76a746b76a37423b6d3))
+* Lock file maintenance ([ab00a5d](https://git.journois.com/cjournois/resume/commit/ab00a5d49d53065d7ce1d211542fd770c851181d))
+* Update dependency @cjournois/biome-config-ts to v2.1.4 ([e7f5299](https://git.journois.com/cjournois/resume/commit/e7f52993de330030e78524210028dfe2556032f7))
+* Update dependency @types/react to v19.3.1 ([1b3bb6b](https://git.journois.com/cjournois/resume/commit/1b3bb6b82ffd76f7759176e982630ed637c18f12))
+* Update dependency @cjournois/eslint-config-ts to v2.1.4 ([5133483](https://git.journois.com/cjournois/resume/commit/5133483ddc10d907f442ad46fdd7267908a93c7a))
+* Update dependency @cjournois/ui-components to ^2.2.10 ([dc51570](https://git.journois.com/cjournois/resume/commit/dc51570aab832ccf040925dc35edf42a3ea5b188))
+* Update dependency @cjournois/ui-components to ^2.2.11 ([bec00c5](https://git.journois.com/cjournois/resume/commit/bec00c5573fba5be4c874008a66003b7b45d3f43))
+
+**Refactors**
+* Share the locale fallback fetch and object guard ([f8c4331](https://git.journois.com/cjournois/resume/commit/f8c433127f37f54140bde1c5b0bfb9fd0d09b48f))
+
 ## [resume-0.14.3](https://git.journois.com/cjournois/resume/compare/resume-0.14.2...resume-0.14.3) — 2026-11-23
 
 **Bug Fixes**

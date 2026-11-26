@@ -3,4 +3,4 @@ bun = "1.4.5"
 just = "1.59.0"
 # helm, node and docker come from the ci-runner image, so they are not pinned here.
 kind = "0.33.0"
-kubectl = "1.37.2"
+kubectl = "1.37.3"

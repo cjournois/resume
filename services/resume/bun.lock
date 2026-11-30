@@ -13,7 +13,7 @@
       "devDependencies": {
         "@biomejs/biome": "2.6.9",
         "@cjournois/biome-config-ts": "2.1.4",
-        "@cjournois/eslint-config-ts": "2.1.4",
+        "@cjournois/eslint-config-ts": "2.1.5",
         "@eslint/js": "10.0.1",
         "@playwright/test": "1.65.1",
         "@tailwindcss/postcss": "4.3.5",
@@ -103,7 +103,7 @@
 
     "@cjournois/biome-config-ts": ["@cjournois/biome-config-ts@2.1.4", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fbiome-config-ts/-/2.1.4/biome-config-ts-2.1.4.tgz", { "peerDependencies": { "@biomejs/biome": "^2.6.0" } }, "sha512-3UukDt/V10T0rH3SIPYpJGm2suTY3BCLm1Jw0NOLxmerEPFuwXVSYB1sR51/njkkxOGHVMWuYONClppl9uWoLQ=="],
 
-    "@cjournois/eslint-config-ts": ["@cjournois/eslint-config-ts@2.1.4", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Feslint-config-ts/-/2.1.4/eslint-config-ts-2.1.4.tgz", { "peerDependencies": { "@eslint/js": "^9 || ^10", "eslint": "^9 || ^10", "eslint-plugin-react-hooks": "^7", "typescript-eslint": "^8" } }, "sha512-I9lyFeBsRXI0v3WsxDRjtYCQ39XVBd2aOcMPFZnYyjKjcdUrU/oDck+69qwUpX3w7dyY/bVtMCj2iTTIOkkMWA=="],
+    "@cjournois/eslint-config-ts": ["@cjournois/eslint-config-ts@2.1.5", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Feslint-config-ts/-/2.1.5/eslint-config-ts-2.1.5.tgz", { "peerDependencies": { "@eslint/js": "^9 || ^10", "eslint": "^9 || ^10", "eslint-plugin-react-hooks": "^7", "typescript-eslint": "^8" } }, "sha512-tDh7gFY6+QAYRz1QpPW7+zb6B7GHPVSyA6bWs9Ts9phcfAGUqKOLfV6TuGzjgXvou2r+UqGwEbYxyqDiBw9XKQ=="],
 
     "@cjournois/ui-components": ["@cjournois/ui-components@2.2.11", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fui-components/-/2.2.11/ui-components-2.2.11.tgz", { "dependencies": { "@base-ui/react": "1.9.0" }, "peerDependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" } }, "sha512-wJnA+MhXWiaOXhLsZecvuRhuDf4lbqRikPs8VpaVCCDeNQUFYKIFm+hUPrIB2r88NjPW1TOft/sh2oaoR/6JDg=="],
 

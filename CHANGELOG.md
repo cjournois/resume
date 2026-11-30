@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.14.5](https://git.journois.com/cjournois/resume/compare/resume-0.14.4...resume-0.14.5) — 2026-11-30
+
+**Bug Fixes**
+* Update dependency @types/react to v19.3.2 ([242a606](https://git.journois.com/cjournois/resume/commit/242a606e703b214d930c584c0a67963c60a3c19e))
+* Update dependency @types/react to v19.3.3 ([0a5d91c](https://git.journois.com/cjournois/resume/commit/0a5d91cf1e6cb619b9827fc3067539162591dc0d))
+* Update dependency vite to v8.4.0 ([a0c4f04](https://git.journois.com/cjournois/resume/commit/a0c4f0471e85758af0cadd05377ebd5e43b3523c))
+* Update dependency postcss to v8.5.34 ([6607409](https://git.journois.com/cjournois/resume/commit/660740994eb393ebfb084138518f8fab14ef4f3a))
+* Update dependency eslint to v10.16.0 ([d8f9cab](https://git.journois.com/cjournois/resume/commit/d8f9caba567454b8c0c3e2fcb71a9c69f0bfb107))
+
 ## [resume-0.14.4](https://git.journois.com/cjournois/resume/compare/resume-0.14.3...resume-0.14.4) — 2026-11-26
 
 **Bug Fixes**

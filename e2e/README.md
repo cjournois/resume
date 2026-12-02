@@ -17,7 +17,7 @@ The harness targets a running site at `http://127.0.0.1:8080`:
 just e2e-full   # builds the image, runs it on an ephemeral kind cluster, tears down
 ```
 
-`just e2e-full` is a one-liner over [`@cjournois/e2e-kind`](https://git.journois.com/cjournois/library),
+`just e2e-full` is a one-liner over [`@cjournois/e2e-kind-ts`](https://git.journois.com/cjournois/library),
 which reads `stack.json`. Two entries there are not self-evident: `setRepository: true`, because the
 chart defaults its image repository to the remote registry and would otherwise ignore the locally
 loaded image, and an image with no `helmKey`, because this single-service chart keeps its image block

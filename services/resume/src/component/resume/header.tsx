@@ -184,6 +184,9 @@ export const Header = ({ resumeData }: { resumeData: ResumeData }) => {
 					personalWebsiteUrl={resumeData.personalWebsiteUrl}
 				/>
 				<PrintContact contact={resumeData.contact} personalWebsiteUrl={resumeData.personalWebsiteUrl} />
+				{resumeData.contact.tel && resumeData.contact.telNote ? (
+					<p className="text-sm text-foreground/70 print:text-[11px]">{resumeData.contact.telNote}</p>
+				) : null}
 			</div>
 			<Avatar
 				className="size-20 justify-self-end rounded-lg border border-border shadow-xs sm:size-28"

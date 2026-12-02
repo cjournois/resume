@@ -106,6 +106,7 @@ export interface ResumeData {
 	contact: {
 		email: string;
 		tel: string;
+		telNote?: string;
 		social: {
 			name: string;
 			url: string;

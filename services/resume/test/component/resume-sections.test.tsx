@@ -111,6 +111,24 @@ describe('Header', () => {
 		expect(img?.getAttribute('src')).toBe('/icons/custom.png');
 	});
 
+	it('should render the phone note when a phone number is set', () => {
+		const data: ResumeData = {
+			...baseResumeData,
+			contact: { ...baseResumeData.contact, telNote: 'Leave a voicemail.' },
+		};
+		const { container } = render(<Header resumeData={data} />);
+		expect(container.textContent).toContain('Leave a voicemail.');
+	});
+
+	it('should omit the phone note when no phone number is set', () => {
+		const data: ResumeData = {
+			...baseResumeData,
+			contact: { ...baseResumeData.contact, tel: '', telNote: 'Leave a voicemail.' },
+		};
+		const { container } = render(<Header resumeData={data} />);
+		expect(container.textContent).not.toContain('Leave a voicemail.');
+	});
+
 	it('should omit optional contact fields when empty', () => {
 		const data: ResumeData = {
 			...baseResumeData,

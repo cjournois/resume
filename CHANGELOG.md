@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.15.0](https://git.journois.com/cjournois/resume/compare/resume-0.14.5...resume-0.15.0) — 2026-12-02
+
+**Bug Fixes**
+* Update dependency @cjournois/eslint-config-ts to v2.1.5 ([5106376](https://git.journois.com/cjournois/resume/commit/5106376d36b41ad78ad51184b612f2e085a54937))
+* Update dependency @cjournois/ui-components to ^2.2.12 ([e6d71b3](https://git.journois.com/cjournois/resume/commit/e6d71b30717fb42a4a46f5c4a51ccedfc00b5a8d))
+
+**Features**
+* Ask callers to leave a voicemail ([e2754e9](https://git.journois.com/cjournois/resume/commit/e2754e921525e344dca8dc22acf0f3c75f67e498))
+
 ## [resume-0.14.5](https://git.journois.com/cjournois/resume/compare/resume-0.14.4...resume-0.14.5) — 2026-11-30
 
 **Bug Fixes**

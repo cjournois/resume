@@ -19,7 +19,7 @@ on:
 jobs:
   resume:
     if: ${{ !inputs.units || contains(format(',{0},', inputs.units), ',resume,') }}
-    uses: cjournois/reusable-pipeline/.github/workflows/quality.yml@8.4.0
+    uses: cjournois/reusable-pipeline/.github/workflows/quality.yml@9.0.0
     with:
       working_directory: services/resume
       scope: ${{ inputs.scope || 'window' }}
@@ -29,7 +29,7 @@ jobs:
 
   resume-helm:
     if: ${{ !inputs.units || contains(format(',{0},', inputs.units), ',resume-helm,') }}
-    uses: cjournois/reusable-pipeline/.github/workflows/quality.yml@8.4.0
+    uses: cjournois/reusable-pipeline/.github/workflows/quality.yml@9.0.0
     with:
       working_directory: packages/resume-helm
       scope: ${{ inputs.scope || 'window' }}

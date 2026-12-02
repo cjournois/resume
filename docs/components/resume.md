@@ -20,12 +20,15 @@ React + Vite single-page résumé site. Multi-locale, fully static. Production i
 | `vite.plugins.js` | Locale enumeration (`virtual:resume-locales`), sitemap, robots, asset copy |
 | `Containerfile` | Multi-stage: Vite build → nginx |
 | `postcss.config.js`, `src/globals.css` | Styling pipeline (Tailwind v4 theme lives in `globals.css`) |
-| `eslint.config.js` | Flat ESLint config |
+| `eslint.config.js`, `biome.json` | Lint configs (`bun run lint` runs Biome, then ESLint) |
 | `test/` | Bun tests |
+| `e2e/`, `playwright.config.ts` | UI e2e tier (Playwright against a Vite dev server on port 4311) |
+| `bench/first-load.ts` | First-load benchmark (`just bench`) |
+| `build/nginx/default.conf` | nginx config baked into the image |
 
 ## Commands
 
-Run via the root justfile (`just lint`, `just test`, `just build` — each iterates services), or from `services/resume` to run this service alone (what its CI does). Dev server is service-local: `cd services/resume && bun start`. `just bench` there builds with the production `VITE_SITE_URL` and measures a first load through the pinned nginx image and `build/nginx/default.conf` (wire bytes, latency, nginx CPU and memory); it needs Docker.
+Run via the root justfile (`just lint`, `just test`, `just build` — each iterates every unit's justfile), or from `services/resume` to run this service alone (what its CI does). `just test` runs the Bun suites then the `e2e-ui` Playwright tier; `just test-coverage` runs the Bun suites only, and CI runs `e2e-ui` as its own step. Dev server is service-local: `cd services/resume && bun start`. `just bench` there builds with the production `VITE_SITE_URL` and measures a first load through the pinned nginx image and `build/nginx/default.conf` (wire bytes, latency, nginx CPU and memory); it needs Docker.
 
 ## Build-time inputs
 

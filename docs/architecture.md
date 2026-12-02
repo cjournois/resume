@@ -19,7 +19,7 @@ services/resume (Vite build)     ────┤──>  dist/   ──>  nginx 
 VITE_SITE_URL  ──────────────────────┘  (drives sitemap.xml, robots.txt, <locale>/index.html)
 ```
 
-The app is fully static. No backend, no database, no runtime API. The Helm chart wraps the nginx image as a single Deployment + ClusterIP Service.
+The app is fully static. No backend, no database, no runtime API. The Helm chart wraps the nginx image as a Deployment (2 replicas), a PodDisruptionBudget and a ClusterIP Service. The kind e2e harness lives in `e2e/` ([e2e/README.md](../e2e/README.md)).
 
 ## Design principles
 
@@ -31,5 +31,7 @@ The app is fully static. No backend, no database, no runtime API. The Helm chart
 ## External integrations
 
 - `registry.journois.com` — container image registry
-- `git.journois.com` — Helm chart OCI publication (per meta-repo convention)
+- `git.journois.com` — Forgejo Helm repository (`/api/packages/cjournois/helm`)
 - Dramble cluster — deploy target (consumed by `dramble-manager`)
+
+Open work: [backlog.md](backlog.md).

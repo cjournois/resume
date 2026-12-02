@@ -18,6 +18,8 @@ packages/
 - [AGENT.md](AGENT.md) — compact project reference for agents and Claude Code
 - [Architecture overview](docs/architecture.md)
 - [Component docs](docs/components/) — `resume`, `resume-helm`
+- [e2e harness](e2e/README.md)
+- [Backlog](docs/backlog.md)
 
 ## Summary
 
@@ -41,16 +43,16 @@ packages/
 
 ### Requirements
 
-- [Bun](https://bun.com/) `>=1.2`
-- [just](https://github.com/casey/just)
+- [mise](https://mise.jdx.dev/) — pins Bun and just (`mise.toml`)
 
 ### Development
 
 - `just install` — Install dependencies
-- `just lint` — ESLint
-- `just lint-fix` — ESLint with automatic fixes
-- `just test` — `bun test`
-- `just test-coverage` — Tests with coverage
+- `just lint` — Biome + ESLint, `helm lint`
+- `just lint-fix` — Biome + ESLint with automatic fixes
+- `just test` — `bun test`, the Playwright UI tier, chart render guards
+- `just test-coverage` — Bun tests with coverage
+- `just e2e-install`, then `just e2e-full` — full stack on an ephemeral kind cluster
 - `cd services/resume && bun start` — Vite dev server
 - `just build` — Typecheck and production build
 - `just up` — Build and serve the production image on [http://localhost:8080](http://localhost:8080)

@@ -11,7 +11,7 @@ Multi-locale résumé site. React + Vite + Tailwind app served by nginx, deploye
 | App | React 19, Vite, Tailwind, TypeScript, Bun |
 | Static data | `services/resume/public/data/{locale}/resume.json` (auto-discovered via `virtual:resume-locales`) |
 | Serving | nginx (production image from `Containerfile`) |
-| Deploy | Helm chart in `packages/resume-helm/`, published to `git.journois.com` |
+| Deploy | Helm chart in `packages/resume-helm/`, published to the Forgejo Helm repository on `git.journois.com` |
 | Image | `registry.journois.com/cjournois/resume:latest` (renovate: ignore) |
 
 ## Layout
@@ -20,9 +20,11 @@ Multi-locale résumé site. React + Vite + Tailwind app served by nginx, deploye
 services/
   resume/                  # React + Vite app, Containerfile, nginx (port 8080)
 packages/
-  resume-helm/             # Helm chart (Deployment + Service)
+  resume-helm/             # Helm chart (Deployment + PDB + Service)
+e2e/                       # kind full-stack e2e harness (stack.json, Playwright)
 docs/
   architecture.md          # Component map
+  backlog.md               # Open work
   components/              # One doc per buildable unit
 ```
 
@@ -34,9 +36,12 @@ All commands use `just` from project root. Each unit has its own justfile; the r
 |---|---|
 | `install` | `bun install` in every service |
 | `ci` | `bun install --frozen-lockfile` in every service |
-| `lint`, `lint-fix` | ESLint via per-service `bun run lint` |
-| `test`, `test-coverage` | `bun test` per service |
-| `build` | Typecheck + Vite build, per service |
+| `lint`, `lint-fix` | Biome + ESLint (resume), `helm lint` + shellcheck (resume-helm) |
+| `test` | `bun test` + the `e2e-ui` Playwright tier (resume), `test/render.sh` (resume-helm) |
+| `test-coverage` | `bun test --coverage` (resume) |
+| `build` | Typecheck + Vite build (resume), `helm package` (resume-helm) |
+| `e2e-install`, `e2e-full` | Install the kind harness; run the full stack on an ephemeral kind cluster |
+| `test-e2e` | Playwright smoke against a site already on port 8080 |
 | `up`, `down` | `docker compose` the production nginx image on port 8080 |
 
 Dev server: `cd services/resume && bun start`. There is no root `start` / `dev` recipe.
@@ -53,7 +58,7 @@ Locales are read at build time from `services/resume/public/data/*/resume.json` 
 - **just** for all commands
 - Tabs for indentation (except `.py`, `.json`, `.sh`, `.yml`, `.md`)
 - Proprietary license (SPDX `UNLICENSED`)
-- Helm chart is published as an OCI artifact to `registry.journois.com` per the meta-repo's per-unit semver tag convention (`resume-<version>`, `resume-helm-<version>`)
+- Per-unit semver tags (`resume-<version>`, `resume-helm-<version>`), released by `.github/workflows/release.yml`
 
 ## Public face of `cjournois/career`
 

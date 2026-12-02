@@ -1,4 +1,4 @@
-import { Card } from '@cjournois/ui-components';
+import { Card } from '@cjournois/ui-components-ts';
 import type { ReactNode } from 'react';
 
 interface ResumeCardProps {

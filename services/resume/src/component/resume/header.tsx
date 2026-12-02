@@ -1,4 +1,4 @@
-import { Avatar, Button } from '@cjournois/ui-components';
+import { Avatar, Button } from '@cjournois/ui-components-ts';
 import { Globe, Mail, MapPin, Phone } from 'iconoir-react';
 import type React from 'react';
 import { ForgejoIcon } from '@/component/icons/forgejo-icon';

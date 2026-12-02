@@ -1,4 +1,4 @@
-import { type CommandItem, CommandPalette, IconButton } from '@cjournois/ui-components';
+import { type CommandItem, CommandPalette, IconButton } from '@cjournois/ui-components-ts';
 import { KeyCommand } from 'iconoir-react';
 import * as React from 'react';
 import {

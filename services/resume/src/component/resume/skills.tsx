@@ -1,4 +1,4 @@
-import { Badge } from '@cjournois/ui-components';
+import { Badge } from '@cjournois/ui-components-ts';
 import { Section } from '@/component/ui/section';
 import type { ResumeData } from '@/util/types';
 

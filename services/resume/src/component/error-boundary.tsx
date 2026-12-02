@@ -1,4 +1,4 @@
-import { Button } from '@cjournois/ui-components';
+import { Button } from '@cjournois/ui-components-ts';
 
 import { Component, type ReactNode } from 'react';
 

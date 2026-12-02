@@ -1,5 +1,5 @@
 {
-	"$schema": "./node_modules/@cjournois/e2e-kind/schema.json",
+	"$schema": "./node_modules/@cjournois/e2e-kind-ts/schema.json",
 	"cluster": "resume-e2e",
 	"namespace": "resume",
 	"release": "resume",

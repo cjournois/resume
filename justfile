@@ -36,4 +36,4 @@ e2e-install:
 
 # Full stack on an ephemeral kind cluster, driven by e2e/stack.json; tears it down on exit.
 e2e-full:
-    ./e2e/node_modules/.bin/e2e-kind e2e/stack.json
+    ./e2e/node_modules/.bin/e2e-kind-ts e2e/stack.json

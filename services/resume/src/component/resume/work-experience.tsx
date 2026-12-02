@@ -1,4 +1,4 @@
-import { Badge } from '@cjournois/ui-components';
+import { Badge } from '@cjournois/ui-components-ts';
 import { OpenNewWindow } from 'iconoir-react';
 import { ResumeCard } from '@/component/ui/resume-card';
 import { Section } from '@/component/ui/section';

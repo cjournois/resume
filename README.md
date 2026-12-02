@@ -15,7 +15,7 @@ packages/
 
 ## Documentation
 
-- [AGENT.md](AGENT.md) — compact project reference for agents and Claude Code
+- [CLAUDE.md](CLAUDE.md) — compact project reference for agents and Claude Code
 - [Architecture overview](docs/architecture.md)
 - [Component docs](docs/components/) — `resume`, `resume-helm`
 - [e2e harness](e2e/README.md)

@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.15.1](https://git.journois.com/cjournois/resume/compare/resume-0.15.0...resume-0.15.1) — 2026-12-03
+
+**Bug Fixes**
+* Update dependency @playwright/test to v1.65.2 ([1b3b330](https://git.journois.com/cjournois/resume/commit/1b3b33093a0b1089a37dcc8d921372b5ec6b8fc0))
+
+**Maintenance**
+* Move to the -ts names of ui-components, stryker-config and e2e-kind ([c39d1b1](https://git.journois.com/cjournois/resume/commit/c39d1b1c4f9dc362ad158bc93a7c2d1c654f8738))
+
 ## [resume-0.15.0](https://git.journois.com/cjournois/resume/compare/resume-0.14.5...resume-0.15.0) — 2026-12-02
 
 **Bug Fixes**

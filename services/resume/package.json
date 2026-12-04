@@ -19,7 +19,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@cjournois/biome-config-ts": "2.1.4",
     "@cjournois/eslint-config-ts": "2.1.5",
     "@eslint/js": "10.0.1",

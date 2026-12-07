@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-helm-0.4.1](https://git.journois.com/cjournois/resume/compare/resume-helm-0.4.0...resume-helm-0.4.1) — 2026-12-07
+
+**Bug Fixes**
+* Update dependency shellcheck to v0.12.0 ([a9450b8](https://git.journois.com/cjournois/resume/commit/a9450b8cf6da04405ee5f878ebea47bb27cc9332))
+
+## [resume-0.15.2](https://git.journois.com/cjournois/resume/compare/resume-0.15.1...resume-0.15.2) — 2026-12-07
+
+**Bug Fixes**
+* Update dependency @cjournois/ui-components-ts to ^3.0.1 ([859cc65](https://git.journois.com/cjournois/resume/commit/859cc65ba2cf2312a0337d6a3b68a55488b9d3d7))
+* Update dependency vite to v8.4.1 ([a419362](https://git.journois.com/cjournois/resume/commit/a41936209cc08290783a00f862e129f0674e7f85))
+* Update dependency @vitejs/plugin-react to v6.3.1 ([9546e21](https://git.journois.com/cjournois/resume/commit/9546e2100d80795b0577597c20d59e41a3da7d1a))
+* Update dependency @biomejs/biome to v2.6.10 ([4836051](https://git.journois.com/cjournois/resume/commit/4836051b9c92d1add1dc5886e8dad975eae2e788))
+
 ## [resume-0.15.1](https://git.journois.com/cjournois/resume/compare/resume-0.15.0...resume-0.15.1) — 2026-12-03
 
 **Bug Fixes**

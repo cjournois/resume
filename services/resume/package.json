@@ -20,7 +20,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@cjournois/biome-config-ts": "2.1.4",
+    "@cjournois/biome-config-ts": "2.1.5",
     "@cjournois/eslint-config-ts": "2.1.5",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.65.2",

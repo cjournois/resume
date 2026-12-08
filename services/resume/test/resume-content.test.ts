@@ -3,10 +3,11 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { getResumeLocales, getResumeViews } from '@/util/locale/locales';
 import { loadResumeDataForLocale, resetResumeDataLoadCaches } from '@/util/resume';
+import type { ResumeData } from '@/util/types';
 
 const publicDir = path.join(import.meta.dirname, '../public');
 
-function readResume(locale: string): { work: { id: string }[]; sideProjects: { id: string }[] } {
+function readResume(locale: string): ResumeData {
 	return JSON.parse(readFileSync(path.join(publicDir, 'data', locale, 'resume.json'), 'utf8'));
 }
 
@@ -29,6 +30,22 @@ describe('published resume content', () => {
 		for (const other of others) {
 			expect(other.work.map(({ id }) => id)).toEqual(first.work.map(({ id }) => id));
 			expect(other.sideProjects.map(({ id }) => id)).toEqual(first.sideProjects.map(({ id }) => id));
+		}
+	});
+
+	it('should carry the same LinkedIn data in every locale', () => {
+		const [first, ...others] = getResumeLocales().map((locale) => {
+			const { work, education, linkedin } = readResume(locale);
+			return {
+				work: work.map((entry) => entry.linkedin),
+				education: education.map((entry) => entry.linkedin),
+				linkedin,
+			};
+		});
+
+		expect(first.linkedin?.topSkills).toEqual(first.linkedin?.skills.slice(0, 5));
+		for (const other of others) {
+			expect(other).toEqual(first);
 		}
 	});
 

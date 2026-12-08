@@ -61,6 +61,10 @@ The print layout targets two A4 pages (`@page` in `src/globals.css`); cards flat
 
 Two flags keep a minor fact in `resume.json` without showing it: `printHidden` on a work entry keeps it on screen but off the PDF, and `hidden` on a work, education or side-project entry keeps it off both. The master still records every fact (LinkedIn mirrors the full record), so an entry is hidden, never deleted.
 
+## LinkedIn keys
+
+The `linkedin` keys are read only by the LinkedIn sync and never rendered: `linkedin.page` and `linkedin.name` on a work or education entry name its LinkedIn company or school page (`/company/<slug>/` or `/school/<slug>/`), `linkedin.image` on a side project points at `/assets/projects/<id>.<ext>`, and the top-level `linkedin.skills` and `linkedin.topSkills` (at most 5, each in `skills`) list the curated LinkedIn skills. They are identical in every locale; `assertResumeDataShape` in `src/util/resume/resume-skills-validate.ts` validates them.
+
 ## Views
 
 A view is a role-specific reading of the master résumé, served at `/<locale>/<view>` (for example `/fr/architect`); `/<locale>` stays the full résumé. Job applications attach a PDF printed from a view.

@@ -56,6 +56,65 @@ describe('resume-skills-validate', () => {
 		}).not.toThrow();
 	});
 
+	it('should have assertResumeDataShape accept the LinkedIn-only keys', () => {
+		expect(() => {
+			assertResumeDataShape({
+				name: 'n',
+				about: 'a',
+				contact: {},
+				education: [{ school: 'S', linkedin: { page: '/school/s/', name: 'S' } }],
+				work: [{ id: 'acme', linkedin: { page: '/company/acme/', name: 'ACME' } }],
+				sideProjects: [
+					{ id: 'lib', linkedin: { image: '/assets/projects/lib.png' } },
+					{ id: 'tool', linkedin: {} },
+				],
+				linkedin: { skills: ['A', 'B', 'C'], topSkills: ['B', 'A'] },
+			});
+		}).not.toThrow();
+	});
+
+	const page = (linkedin: unknown) => ({ work: [{ id: 'acme', linkedin }] });
+	const skills = (linkedin: unknown) => ({ work: [], linkedin });
+	it.each([
+		['a page outside /company/ and /school/', page({ page: '/in/acme/', name: 'A' }), 'linkedin.page that is not'],
+		['a page without its trailing slash', page({ page: '/company/acme', name: 'A' }), 'linkedin.page that is not'],
+		['a linkedin that is not an object', page('acme'), 'linkedin.page that is not'],
+		['a page with a blank name', page({ page: '/company/acme/', name: ' ' }), 'without a name: /company/acme/'],
+		[
+			'an education page on another path',
+			{ work: [], education: [{ linkedin: { page: '/school/a/b/', name: 'S' } }] },
+			'linkedin.page that is not',
+		],
+		[
+			'a side project linkedin that is not an object',
+			{ work: [], sideProjects: [{ id: 'lib', linkedin: null }] },
+			'lib has a linkedin that is not an object',
+		],
+		[
+			'a side project image named after another project',
+			{ work: [], sideProjects: [{ id: 'lib', linkedin: { image: '/assets/projects/other.png' } }] },
+			'lib has a linkedin.image outside /assets/projects/lib.<ext>',
+		],
+		['skills that are not a list', skills({ skills: 'A', topSkills: [] }), 'skills and topSkills string lists'],
+		['no skills', skills({ skills: [], topSkills: [] }), 'must hold 1 to 100 skills, got 0'],
+		[
+			'more than 100 skills',
+			skills({ skills: Array.from({ length: 101 }, (_, index) => `S${index}`), topSkills: [] }),
+			'got 101',
+		],
+		['a duplicate skill', skills({ skills: ['A', 'A'], topSkills: [] }), 'duplicate skill'],
+		[
+			'more than 5 top skills',
+			skills({ skills: ['A', 'B', 'C', 'D', 'E', 'F'], topSkills: ['A', 'B', 'C', 'D', 'E', 'F'] }),
+			'at most 5 skills',
+		],
+		['a top skill missing from skills', skills({ skills: ['A'], topSkills: ['Z'] }), 'missing from linkedin.skills: Z'],
+	])('should have assertResumeDataShape reject %s', (_label, overrides, message) => {
+		expect(() => {
+			assertResumeDataShape({ name: 'n', about: 'a', contact: {}, sideProjects: [], ...overrides });
+		}).toThrow(message);
+	});
+
 	it('should have assertSkillsCategoryMapShape reject invalid rows', () => {
 		expect(() => {
 			assertSkillsCategoryMapShape({});

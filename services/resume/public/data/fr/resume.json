@@ -41,27 +41,43 @@
       "school": "Cegep de la Pocatière - CEC de Montmagny",
       "degree": "Diplôme d'études collégiales, Informatique",
       "start": "2018",
-      "end": "2019"
+      "end": "2019",
+      "linkedin": {
+        "page": "/school/cegep-la-pocatiere/",
+        "name": "Cégep de la Pocatière"
+      }
     },
     {
       "school": "Campus La Châtaigneraie",
       "degree": "BTS, Informatique",
       "start": "2016",
-      "end": "2018"
+      "end": "2018",
+      "linkedin": {
+        "page": "/school/campus-la-chataigneraie/",
+        "name": "Campus La Chataigneraie"
+      }
     },
     {
       "school": "Campus La Châtaigneraie",
       "degree": "Brevet d'Initiation Aéronautique, mention Très bien",
       "start": "2017",
       "end": "2018",
-      "hidden": true
+      "hidden": true,
+      "linkedin": {
+        "page": "/school/campus-la-chataigneraie/",
+        "name": "Campus La Chataigneraie"
+      }
     },
     {
       "school": "Ensemble Sacred Heart",
       "degree": "Baccalauréat Scientifique, spécialité Mathématiques",
       "start": "2011",
       "end": "2015",
-      "hidden": true
+      "hidden": true,
+      "linkedin": {
+        "page": "/school/ensemble-scolaire-sacré-cœur/",
+        "name": "Ensemble scolaire Sacré-Cœur"
+      }
     }
   ],
   "work": [
@@ -90,7 +106,6 @@
         "Python",
         "Dotnet",
         "React",
-        "OpenUI5",
         "Angular",
         "LangChain",
         "Qdrant",
@@ -113,7 +128,11 @@
         "CI/CD",
         "GitLab",
         "DevOps"
-      ]
+      ],
+      "linkedin": {
+        "page": "/company/assist-evolution/",
+        "name": "ASSIST EVOLUTION"
+      }
     },
     {
       "id": "assist-evolution-technical-referent",
@@ -147,7 +166,11 @@
         "Portainer",
         "MQTT",
         "RabbitMQ"
-      ]
+      ],
+      "linkedin": {
+        "page": "/company/assist-evolution/",
+        "name": "ASSIST EVOLUTION"
+      }
     },
     {
       "id": "assist-evolution-it-consultant",
@@ -163,7 +186,11 @@
         "Rétro-ingénierie d'un moteur exécutant plus de 4 000 formules dont l'exécution était étroitement couplée au cycle de rendu du frontend.",
         "Extraction et reconstruction en moteur frontend dédié, triplant l'adoption parmi les ingénieurs en stabilisant l'exécution et en permettant une extension maintenable."
       ],
-      "skills": ["TypeScript", "Node.js", "React", "NoSQL", "SQL"]
+      "skills": ["TypeScript", "Node.js", "React", "NoSQL", "SQL"],
+      "linkedin": {
+        "page": "/company/assist-evolution/",
+        "name": "ASSIST EVOLUTION"
+      }
     },
     {
       "id": "assist-evolution-junior-it-consultant",
@@ -176,7 +203,11 @@
       "end": "Mai 2020",
       "description": "Développement de fonctionnalités et correction de bugs sur une application de gestion des moules au sein d'une suite métier pour la fabrication de bouteilles en verre.",
       "achievements": [],
-      "skills": ["TypeScript", "Node.js", "OpenUI5", "NoSQL", "SQL"]
+      "skills": ["TypeScript", "Node.js", "NoSQL", "SQL"],
+      "linkedin": {
+        "page": "/company/assist-evolution/",
+        "name": "ASSIST EVOLUTION"
+      }
     },
     {
       "id": "carrefour",
@@ -208,7 +239,11 @@
       "description": "Développement d'un mur interactif en WPF avec module tactile et Microsoft Kinect V2, affichant des offres de stage et des récompenses étudiantes.",
       "achievements": [],
       "skills": ["Dotnet", "JavaScript", "SQL"],
-      "printHidden": true
+      "printHidden": true,
+      "linkedin": {
+        "page": "/school/cegep-la-pocatiere/",
+        "name": "Cégep de la Pocatière"
+      }
     },
     {
       "id": "sqli",
@@ -236,7 +271,11 @@
       "description": "Réparation de matériel informatique, développement JavaScript natif et création de sites WordPress.",
       "achievements": [],
       "skills": ["JavaScript"],
-      "printHidden": true
+      "printHidden": true,
+      "linkedin": {
+        "page": "/company/xefi/",
+        "name": "XEFI"
+      }
     },
     {
       "id": "coveris",
@@ -378,5 +417,35 @@
       "start": "2017",
       "end": null
     }
-  ]
+  ],
+  "linkedin": {
+    "skills": [
+      "Architecture de solutions",
+      "Encadrement technique",
+      "Intégration SI et legacy",
+      "GenAI",
+      "Retrieval-Augmented Generation (RAG)",
+      "Model Context Protocol (MCP)",
+      "Multi-agent Orchestration",
+      "Local LLMs",
+      "Prompt Engineering",
+      "Kubernetes",
+      "Docker",
+      "Continuous Integration and Continuous Delivery (CI/CD)",
+      "PostgreSQL",
+      "OPC Unified Architecture (OPC UA)",
+      "Modernisation brownfield",
+      "TypeScript",
+      "Node.js",
+      "Recrutement et évaluation",
+      "Standards et bonnes pratiques d'ingénierie"
+    ],
+    "topSkills": [
+      "Architecture de solutions",
+      "Encadrement technique",
+      "Intégration SI et legacy",
+      "GenAI",
+      "Retrieval-Augmented Generation (RAG)"
+    ]
+  }
 }

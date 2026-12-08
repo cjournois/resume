@@ -20,6 +20,7 @@ export function assertResumeDataShape(data: unknown): asserts data is ResumeData
 	}
 
 	assertEntryIds([...data.work, ...data.sideProjects]);
+	assertResumeLinkedIn(data);
 }
 
 const ENTRY_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -36,6 +37,80 @@ function assertEntryIds(entries: unknown[]): void {
 		}
 		seen.add(id);
 	}
+}
+
+const LINKEDIN_PAGE = /^\/(company|school)\/[^/]+\/$/;
+const MAX_LINKEDIN_SKILLS = 100;
+const MAX_LINKEDIN_TOP_SKILLS = 5;
+
+function assertResumeLinkedIn(data: Record<string, unknown>): void {
+	for (const entry of [...asArray(data.work), ...asArray(data.education)]) {
+		if (isObject(entry) && entry.linkedin !== undefined) {
+			assertLinkedInPage(entry.linkedin);
+		}
+	}
+	for (const entry of asArray(data.sideProjects)) {
+		if (isObject(entry) && entry.linkedin !== undefined) {
+			assertProjectLinkedIn(entry.linkedin, entry.id);
+		}
+	}
+	if (data.linkedin !== undefined) {
+		assertLinkedInSkills(data.linkedin);
+	}
+}
+
+function asArray(value: unknown): unknown[] {
+	return Array.isArray(value) ? value : [];
+}
+
+function assertLinkedInPage(raw: unknown): void {
+	if (!isObject(raw) || typeof raw.page !== 'string' || !LINKEDIN_PAGE.test(raw.page)) {
+		throw new Error(
+			`Resume data has a linkedin.page that is not /company/<slug>/ or /school/<slug>/: ${JSON.stringify(isObject(raw) ? raw.page : raw)}`,
+		);
+	}
+	if (typeof raw.name !== 'string' || raw.name.trim().length === 0) {
+		throw new Error(`Resume data has a linkedin entry without a name: ${raw.page}`);
+	}
+}
+
+function assertProjectLinkedIn(raw: unknown, id: unknown): void {
+	if (!isObject(raw)) {
+		throw new Error(`Resume data side project ${String(id)} has a linkedin that is not an object`);
+	}
+	if (raw.image === undefined) {
+		return;
+	}
+	const image = new RegExp(`^/assets/projects/${String(id)}\\.[a-z0-9]+$`);
+	if (typeof raw.image !== 'string' || !image.test(raw.image)) {
+		throw new Error(
+			`Resume data side project ${String(id)} has a linkedin.image outside /assets/projects/${String(id)}.<ext>: ${JSON.stringify(raw.image)}`,
+		);
+	}
+}
+
+function assertLinkedInSkills(raw: unknown): void {
+	if (!isObject(raw) || !isStringList(raw.skills) || !isStringList(raw.topSkills)) {
+		throw new Error('Resume data linkedin must hold skills and topSkills string lists');
+	}
+	const { skills, topSkills } = raw;
+	if (skills.length === 0 || skills.length > MAX_LINKEDIN_SKILLS) {
+		throw new Error(`Resume data linkedin.skills must hold 1 to ${MAX_LINKEDIN_SKILLS} skills, got ${skills.length}`);
+	}
+	if (new Set(skills).size !== skills.length) {
+		throw new Error('Resume data linkedin.skills has a duplicate skill');
+	}
+	if (topSkills.length > MAX_LINKEDIN_TOP_SKILLS) {
+		throw new Error(`Resume data linkedin.topSkills must hold at most ${MAX_LINKEDIN_TOP_SKILLS} skills`);
+	}
+	const missing = topSkills.find((skill) => !skills.includes(skill));
+	if (missing !== undefined) {
+		throw new Error(`Resume data linkedin.topSkills names a skill missing from linkedin.skills: ${missing}`);
+	}
+}
+
+function isStringList(value: unknown): value is string[] {
+	return Array.isArray(value) && value.every((item) => typeof item === 'string' && item.length > 0);
 }
 
 export function assertSkillsCategoryMapShape(data: unknown): asserts data is SkillsCategoryMap[] {

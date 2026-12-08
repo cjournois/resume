@@ -97,6 +97,16 @@ export interface ResumeUiStrings {
 	readonly commandKeywords: ResumeUiCommandKeywords;
 }
 
+export interface LinkedInPage {
+	page: string;
+	name: string;
+}
+
+export interface ResumeLinkedIn {
+	skills: string[];
+	topSkills: string[];
+}
+
 export interface ResumeData {
 	name: string;
 	initials: string;
@@ -122,6 +132,7 @@ export interface ResumeData {
 		start: string;
 		end: string;
 		hidden?: boolean;
+		linkedin?: LinkedInPage;
 	}[];
 	work: {
 		id: string;
@@ -137,6 +148,7 @@ export interface ResumeData {
 		skills?: string[];
 		printHidden?: boolean;
 		hidden?: boolean;
+		linkedin?: LinkedInPage;
 	}[];
 	skills: {
 		section: string;
@@ -163,7 +175,11 @@ export interface ResumeData {
 		end?: string | null;
 		url?: string | null;
 		hidden?: boolean;
+		linkedin?: {
+			image?: string;
+		};
 	}[];
+	linkedin?: ResumeLinkedIn;
 	masterdata?: ResumeMasterData;
 	view?: ResumeViewOption;
 	ui: ResumeUiStrings;

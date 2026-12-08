@@ -232,6 +232,7 @@ function appendSyntheticManualSkillsProject(
 	return [
 		...sideProjects,
 		{
+			id: 'manual-skills',
 			title: 'Manual Skills',
 			skills: flatSkills,
 			description: '',

@@ -9,6 +9,7 @@ export interface ApplyResumeSeoOptions {
 	readonly locale: string;
 	readonly locales: readonly string[];
 	readonly defaultLocale: string;
+	readonly view?: string | null;
 }
 
 const SITE_NAME = 'Portfolio';
@@ -43,8 +44,8 @@ function setOpenGraphLocaleAlternates(alternates: readonly string[]): void {
 }
 
 export function applyResumeSeo(resumeData: ResumeData, options: ApplyResumeSeoOptions): void {
-	const { schemaLanguage, locale, locales, defaultLocale } = options;
-	const head = buildResumeHead(resumeData, { origin: resolveSiteOrigin(), locale, locales, defaultLocale });
+	const { schemaLanguage, locale, locales, defaultLocale, view } = options;
+	const head = buildResumeHead(resumeData, { origin: resolveSiteOrigin(), locale, locales, defaultLocale, view });
 
 	document.title = head.title;
 
@@ -55,7 +56,7 @@ export function applyResumeSeo(resumeData: ResumeData, options: ApplyResumeSeoOp
 	upsertMeta('meta[name="author"]', { name: 'author', content: head.author });
 	upsertMeta('meta[name="robots"]', {
 		name: 'robots',
-		content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+		content: head.noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
 	});
 	upsertMeta('meta[property="og:type"]', { property: 'og:type', content: 'profile' });
 	upsertMeta('meta[property="og:site_name"]', { property: 'og:site_name', content: SITE_NAME });

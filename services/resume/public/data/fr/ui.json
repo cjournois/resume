@@ -30,10 +30,12 @@
     "groupLinks": "Liens",
     "groupSettings": "Paramètres",
     "print": "Imprimer",
-    "themeLight": "Thème : clair",
-    "themeDark": "Thème : sombre",
-    "currentSuffix": " (actuel)",
-    "languagePrefix": "Langue : ",
+    "theme": "Thème : {value}",
+    "themeLight": "clair",
+    "themeDark": "sombre",
+    "language": "Langue : {value}",
+    "profile": "Profil : {value}",
+    "profileFull": "Complet",
     "personalWebsite": "Site personnel",
     "skillsShowDetails": "Compétences : afficher les détails",
     "skillsHideDetails": "Compétences : masquer les détails"
@@ -63,7 +65,8 @@
   },
   "commandKeywords": {
     "print": ["print", "pdf", "export", "imprimer", "exporter"],
-    "themeLight": ["theme", "mode", "appearance", "light", "browser", "auto", "thème", "clair", "luminosité"],
-    "themeDark": ["theme", "mode", "appearance", "dark", "browser", "auto", "thème", "sombre"]
+    "theme": ["theme", "mode", "appearance", "light", "dark", "thème", "clair", "sombre", "luminosité"],
+    "language": ["language", "locale", "lang", "langue"],
+    "profile": ["profile", "view", "role", "resume", "cv", "profil", "vue", "poste"]
   }
 }

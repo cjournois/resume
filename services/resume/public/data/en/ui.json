@@ -30,10 +30,12 @@
     "groupLinks": "Links",
     "groupSettings": "Settings",
     "print": "Print",
-    "themeLight": "Theme: Light",
-    "themeDark": "Theme: Dark",
-    "currentSuffix": " (current)",
-    "languagePrefix": "Language: ",
+    "theme": "Theme: {value}",
+    "themeLight": "light",
+    "themeDark": "dark",
+    "language": "Language: {value}",
+    "profile": "Profile: {value}",
+    "profileFull": "Full",
     "personalWebsite": "Personal Website",
     "skillsShowDetails": "Skills: Show details",
     "skillsHideDetails": "Skills: Hide details"
@@ -63,7 +65,8 @@
   },
   "commandKeywords": {
     "print": ["print", "pdf", "export"],
-    "themeLight": ["theme", "mode", "appearance", "light", "browser", "auto"],
-    "themeDark": ["theme", "mode", "appearance", "dark", "browser", "auto"]
+    "theme": ["theme", "mode", "appearance", "light", "dark"],
+    "language": ["language", "locale", "lang"],
+    "profile": ["profile", "view", "role", "resume", "cv"]
   }
 }

@@ -30,6 +30,7 @@ const baseResumeData: ResumeData = {
 	education: [{ school: 'MIT', degree: 'BSc Computer Science', start: '2015', end: '2019' }],
 	work: [
 		{
+			id: 'acme-corp',
 			company: 'Acme Corp',
 			url: 'https://acme.com',
 			badges: ['Remote', 'Full-time'],
@@ -50,6 +51,7 @@ const baseResumeData: ResumeData = {
 	],
 	sideProjects: [
 		{
+			id: 'openlib',
 			title: 'OpenLib',
 			description: 'An open-source library.',
 			badges: ['OSS'],
@@ -58,6 +60,7 @@ const baseResumeData: ResumeData = {
 			start: '2024',
 		},
 		{
+			id: 'hiddenproject',
 			title: 'HiddenProject',
 			description: 'Should not appear.',
 			badges: [],

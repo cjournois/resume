@@ -59,6 +59,25 @@ describe('resume head', () => {
 		expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://cjournois.com/fr');
 	});
 
+	it('should make the client head of a view match its baked head and keep it out of the index', () => {
+		process.env.VITE_SITE_URL = 'https://cjournois.com';
+		const viewOptions = { ...options, view: 'architect' };
+		const baked = new JSDOM(
+			`<html><head>${resumeHeadToHtml(buildResumeHead(resumeData, { origin: 'https://cjournois.com', ...viewOptions }))}</head></html>`,
+		).window.document;
+
+		applyResumeSeo(resumeData, { schemaLanguage: 'fr-FR', ...viewOptions });
+
+		expect(headSnapshot(document.head, document.title)).toEqual(headSnapshot(baked.head, baked.title));
+		const robots = (doc: Document) => doc.querySelector('meta[name="robots"]')?.getAttribute('content');
+		expect(robots(document)).toBe('noindex');
+		expect(robots(baked)).toBe('noindex');
+		expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
+			'https://cjournois.com/fr/architect',
+		);
+		expect(document.querySelectorAll('link[rel="alternate"]')).toHaveLength(0);
+	});
+
 	it('should fall back to the page origin when no site URL is configured', () => {
 		delete process.env.VITE_SITE_URL;
 

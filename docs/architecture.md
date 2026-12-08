@@ -13,11 +13,13 @@ Two buildable units: the React app and the Helm chart that deploys it.
 
 ```
 public/data/<locale>/resume.json   ──┐
-                                     │  (build-time via virtual:resume-locales)
+public/data/<locale>/views/*.json  ──┤  (build-time via virtual:resume-locales)
 services/resume (Vite build)     ────┤──>  dist/   ──>  nginx (Containerfile)  ──>  Pod
                                      │
-VITE_SITE_URL  ──────────────────────┘  (drives sitemap.xml, robots.txt, <locale>/index.html)
+VITE_SITE_URL  ──────────────────────┘  (drives sitemap.xml, robots.txt, <locale>/index.html, <locale>/<view>/index.html)
 ```
+
+At runtime the app loads the master `resume.json` for the URL's locale and, on `/<locale>/<view>`, applies that view on top: a view rewords the headline and summary and reorders or hides entries, never adds a fact.
 
 The app is fully static. No backend, no database, no runtime API. The Helm chart wraps the nginx image as a Deployment (2 replicas), a PodDisruptionBudget and a ClusterIP Service. The kind e2e harness lives in `e2e/` ([e2e/README.md](../e2e/README.md)).
 

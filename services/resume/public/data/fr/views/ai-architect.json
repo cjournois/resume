@@ -1,0 +1,8 @@
+{
+  "label": "Architecte IA",
+  "about": "Architecte IA & Solutions — LLM, RAG et agents",
+  "summary": "Conçoit des systèmes LLM, RAG et agents depuis 2025, architecte technique depuis 2023. A industrialisé la plateforme d'IA générative interne de l'entreprise : mémoire long et court terme sur PostgreSQL/pgvector et serveur MCP personnalisé donnant aux modèles l'accès aux sources de connaissance internes. Opère une plateforme multi-agents auto-hébergée sur des modèles Ollama locaux, avec évaluation LLM-as-judge. 7 ans dans l'industrie (pharmaceutique, verrerie, portuaire) à relier des systèmes existants à des plateformes modernes et à les faire adopter par les équipes : standards, templates, CI/CD. Référent technique d'une équipe de 10 personnes sur 3 à 4 clients grands comptes. Basé à Rouen, ouvert au full remote ou à l'hybride à Paris.",
+  "workOrder": ["assist-evolution-technical-architect"],
+  "hide": ["tabula"],
+  "skillSectionsFirst": ["IA et technologies émergentes"]
+}

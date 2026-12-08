@@ -25,7 +25,7 @@ const baseResumeData: ResumeData = {
 			items: [{ name: 'TypeScript' }, { name: 'Node.js' }],
 		},
 	],
-	sideProjects: [{ title: 'Portfolio', skills: ['React'], description: 'A website' }],
+	sideProjects: [{ id: 'portfolio', title: 'Portfolio', skills: ['React'], description: 'A website' }],
 	ui: mockResumeUi,
 };
 
@@ -42,6 +42,7 @@ describe('structured data generators', () => {
 			...baseResumeData,
 			work: [
 				{
+					id: 'acme',
 					company: 'Acme',
 					url: 'https://acme.example',
 					badges: [],

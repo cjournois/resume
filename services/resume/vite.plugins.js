@@ -31,6 +31,26 @@ function collectResumeLocales(root) {
 	return locales;
 }
 
+function viewsDir(root, locale) {
+	return path.join(root, 'public/data', locale, 'views');
+}
+
+export function collectResumeViews(root, locales) {
+	const views = {};
+	for (const locale of locales) {
+		const dir = viewsDir(root, locale);
+		const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((name) => name.endsWith('.json')) : [];
+		views[locale] = files.sort().map((name) => {
+			const { label } = readJson(path.join(dir, name));
+			if (typeof label !== 'string' || label.length === 0) {
+				throw new Error(`${path.join(dir, name)} has no label`);
+			}
+			return { id: name.slice(0, -'.json'.length), label };
+		});
+	}
+	return views;
+}
+
 function escapeXml(text) {
 	return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 }
@@ -75,13 +95,15 @@ function hreflangDefaultLocale(root, locales) {
 	return [fromMasterdata, 'en'].find((code) => locales.includes(code)) ?? locales[0];
 }
 
+const ROBOTS_LINE = /^[ \t]*<meta name="robots"[^>]*>\r?\n/m;
+
 function renderLocaleIndexHtml(template, head) {
 	const viewport = /^[ \t]*<meta name="viewport"[^>]*>\r?\n/m;
 	if (!viewport.test(template)) {
 		throw new Error('index.html has no viewport meta to anchor the locale head after');
 	}
 
-	return template
+	return (head.noindex ? template.replace(ROBOTS_LINE, '') : template)
 		.replace(MANAGED_HEAD_LINE, '')
 		.replace(/<html lang="[^"]*">/, `<html lang="${head.lang}">`)
 		.replace(viewport, (line) => `${line}${resumeHeadToHtml(head)}\n`);
@@ -96,12 +118,23 @@ function writeLocaleIndexHtml(root, distDir, siteUrl, locales) {
 	const template = fs.readFileSync(templatePath, 'utf8');
 	const origin = siteOrigin(siteUrl);
 	const defaultLocale = hreflangDefaultLocale(root, locales);
+	const views = collectResumeViews(root, locales);
 
 	for (const locale of locales) {
 		const resume = readJson(path.join(root, 'public/data', locale, 'resume.json'));
 		const head = buildResumeHead(resume, { origin, locale, locales, defaultLocale });
 		fs.mkdirSync(path.join(distDir, locale), { recursive: true });
 		fs.writeFileSync(path.join(distDir, locale, 'index.html'), renderLocaleIndexHtml(template, head), 'utf8');
+
+		for (const { id } of views[locale]) {
+			const { about, summary } = readJson(path.join(viewsDir(root, locale), `${id}.json`));
+			const viewHead = buildResumeHead(
+				{ ...resume, about, summary },
+				{ origin, locale, locales, defaultLocale, view: id },
+			);
+			fs.mkdirSync(path.join(distDir, locale, id), { recursive: true });
+			fs.writeFileSync(path.join(distDir, locale, id, 'index.html'), renderLocaleIndexHtml(template, viewHead), 'utf8');
+		}
 	}
 }
 
@@ -157,7 +190,8 @@ function resumeLocalesPlugin(siteUrl, root) {
 			}
 
 			const locales = collectResumeLocales(root);
-			return `export const RESUME_LOCALES = ${JSON.stringify(locales)};`;
+			const views = collectResumeViews(root, locales);
+			return `export const RESUME_LOCALES = ${JSON.stringify(locales)};\nexport const RESUME_VIEWS = ${JSON.stringify(views)};`;
 		},
 
 		closeBundle() {

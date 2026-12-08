@@ -1,9 +1,22 @@
-import { RESUME_LOCALES } from 'virtual:resume-locales';
+import { RESUME_LOCALES, RESUME_VIEWS } from 'virtual:resume-locales';
+import type { ResumeViewOption } from '@/util/types';
 
 export { localeToSchemaLanguage } from './schema-language';
 
 export function getResumeLocales(): readonly string[] {
 	return RESUME_LOCALES;
+}
+
+export function getResumeViews(locale: string): readonly ResumeViewOption[] {
+	return Object.hasOwn(RESUME_VIEWS, locale) ? RESUME_VIEWS[locale] : [];
+}
+
+export function isResumeView(locale: string, view: string): boolean {
+	return getResumeViews(locale).some((option) => option.id === view);
+}
+
+export function resumeViewUrl(locale: string, view: string): string {
+	return `/data/${locale}/views/${view}.json`;
 }
 
 export function resumeDataUrl(locale: string): string {
@@ -18,13 +31,20 @@ export function uiStringsUrl(locale: string): string {
 	return `/data/${locale}/ui.json`;
 }
 
-export function pathnameForLocale(locale: string): string {
-	return `/${locale}`;
+export function pathnameFor(locale: string, view?: string | null): string {
+	return view ? `/${locale}/${view}` : `/${locale}`;
 }
 
-export function parseLocaleFromPathname(pathname: string, locales: readonly string[]): string | null {
-	const segment = pathname.split('/').filter(Boolean)[0];
-	return segment && locales.includes(segment) ? segment : null;
+export interface ResumePath {
+	readonly locale: string | null;
+	readonly view: string | null;
+}
+
+export function parseResumePathname(pathname: string, locales: readonly string[]): ResumePath {
+	const [first, second] = pathname.split('/').filter(Boolean);
+	const locale = first && locales.includes(first) ? first : null;
+	const view = locale && second && isResumeView(locale, second) ? second : null;
+	return { locale, view };
 }
 
 export interface ResolveResumeLocaleOptions {

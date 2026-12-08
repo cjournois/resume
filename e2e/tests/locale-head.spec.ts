@@ -15,6 +15,25 @@ for (const [locale, ogLocale] of [
 	});
 }
 
+test('/fr/architect serves the view head, kept out of the index', async ({ request }) => {
+	const resp = await request.get('/fr/architect', { maxRedirects: 0 });
+	const html = await resp.text();
+
+	expect(resp.status()).toBe(200);
+	expect(html).toContain('<html lang="fr">');
+	expect(html).toContain('<title>Corentin Journois | Architecte technique &amp; solutions — intégration, standards, cloud</title>');
+	expect(html).toContain('<link rel="canonical" href="https://cjournois.com/fr/architect" />');
+	expect(html).toContain('<meta name="robots" content="noindex" />');
+	expect(html).not.toContain('index, follow');
+});
+
+test('the sitemap lists the locales but no view', async ({ request }) => {
+	const sitemap = await (await request.get('/sitemap.xml')).text();
+
+	expect(sitemap).toContain('<loc>https://cjournois.com/fr</loc>');
+	expect(sitemap).not.toContain('/fr/architect');
+});
+
 test('the og:image is served as a png', async ({ request }) => {
 	const resp = await request.get('/assets/og-image.png');
 

@@ -34,10 +34,12 @@ export interface ResumeUiCommandStrings {
 	readonly groupLinks: string;
 	readonly groupSettings: string;
 	readonly print: string;
+	readonly theme: string;
 	readonly themeLight: string;
 	readonly themeDark: string;
-	readonly currentSuffix: string;
-	readonly languagePrefix: string;
+	readonly language: string;
+	readonly profile: string;
+	readonly profileFull: string;
 	readonly personalWebsite: string;
 	readonly skillsShowDetails: string;
 	readonly skillsHideDetails: string;
@@ -45,8 +47,9 @@ export interface ResumeUiCommandStrings {
 
 export interface ResumeUiCommandKeywords {
 	readonly print: string[];
-	readonly themeLight: string[];
-	readonly themeDark: string[];
+	readonly theme: string[];
+	readonly language: string[];
+	readonly profile: string[];
 }
 
 export interface ResumeUiProjectsStrings {
@@ -120,6 +123,7 @@ export interface ResumeData {
 		end: string;
 	}[];
 	work: {
+		id: string;
 		company: string;
 		url: string;
 		badges: string[];
@@ -148,6 +152,7 @@ export interface ResumeData {
 		level: string;
 	}[];
 	sideProjects: {
+		id: string;
 		title: string;
 		skills: string[];
 		description: string;
@@ -158,7 +163,22 @@ export interface ResumeData {
 		hidden?: boolean;
 	}[];
 	masterdata?: ResumeMasterData;
+	view?: ResumeViewOption;
 	ui: ResumeUiStrings;
+}
+
+export interface ResumeViewOption {
+	readonly id: string;
+	readonly label: string;
+}
+
+export interface ResumeView {
+	readonly label: string;
+	readonly about: string;
+	readonly summary: string;
+	readonly workOrder?: readonly string[];
+	readonly hide?: readonly string[];
+	readonly skillSectionsFirst?: readonly string[];
 }
 
 export interface SkillsCategoryMap {

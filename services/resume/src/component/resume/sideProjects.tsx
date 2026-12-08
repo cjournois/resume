@@ -160,7 +160,7 @@ export const Projects = ({ sideProjects, showDetails = false, ui }: ProjectsProp
 			{sideProjects
 				.filter((sideProject) => !sideProject.hidden)
 				.map((sideProject) => (
-					<article key={sideProject.title} className="h-full print:break-inside-avoid">
+					<article key={sideProject.id} className="h-full print:break-inside-avoid">
 						<ProjectCard
 							ariaProjectDescription={ui.aria.projectDescription}
 							ariaProjectTags={ui.aria.projectTags}

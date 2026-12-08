@@ -12,6 +12,7 @@ export interface ResumeHeadOptions {
 	readonly locale: string;
 	readonly locales: readonly string[];
 	readonly defaultLocale: string;
+	readonly view?: string | null;
 }
 
 export interface ResumeHeadAlternate {
@@ -30,10 +31,11 @@ export interface ResumeHead {
 	readonly ogLocaleAlternates: readonly string[];
 	readonly ogImage: string;
 	readonly ogImageAlt: string;
+	readonly noindex: boolean;
 }
 
-export function resumePageUrl(origin: string, locale: string): string {
-	return `${origin}/${locale}`;
+export function resumePageUrl(origin: string, locale: string, view?: string | null): string {
+	return view ? `${origin}/${locale}/${view}` : `${origin}/${locale}`;
 }
 
 function openGraphLocaleTag(locale: string): string {
@@ -41,7 +43,7 @@ function openGraphLocaleTag(locale: string): string {
 }
 
 export function buildResumeHead(resume: ResumeHeadSource, options: ResumeHeadOptions): ResumeHead {
-	const { origin, locale, locales, defaultLocale } = options;
+	const { origin, locale, locales, defaultLocale, view } = options;
 	const title = `${resume.name} | ${resume.about}`;
 
 	return {
@@ -49,15 +51,18 @@ export function buildResumeHead(resume: ResumeHeadSource, options: ResumeHeadOpt
 		title,
 		description: truncateMetaDescription(primaryResumeSummary(resume)),
 		author: resume.name,
-		canonicalUrl: resumePageUrl(origin, locale),
-		alternates: [
-			...locales.map((code) => ({ hreflang: code, href: resumePageUrl(origin, code) })),
-			{ hreflang: 'x-default', href: resumePageUrl(origin, defaultLocale) },
-		],
+		canonicalUrl: resumePageUrl(origin, locale, view),
+		alternates: view
+			? []
+			: [
+					...locales.map((code) => ({ hreflang: code, href: resumePageUrl(origin, code) })),
+					{ hreflang: 'x-default', href: resumePageUrl(origin, defaultLocale) },
+				],
 		ogLocale: openGraphLocaleTag(locale),
 		ogLocaleAlternates: locales.filter((code) => code !== locale).map(openGraphLocaleTag),
 		ogImage: `${origin}${RESUME_OG_IMAGE_PATH}`,
 		ogImageAlt: `${resume.name} — ${resume.about}`,
+		noindex: Boolean(view),
 	};
 }
 
@@ -78,6 +83,7 @@ export function resumeHeadToHtml(head: ResumeHead, indent = '    '): string {
 		`<title>${escapeHtml(head.title)}</title>`,
 		meta('name', 'description', head.description),
 		meta('name', 'author', head.author),
+		...(head.noindex ? [meta('name', 'robots', 'noindex')] : []),
 		`<link rel="canonical" href="${escapeHtml(head.canonicalUrl)}" />`,
 		...head.alternates.map(
 			(alt) => `<link rel="alternate" hreflang="${escapeHtml(alt.hreflang)}" href="${escapeHtml(alt.href)}" />`,

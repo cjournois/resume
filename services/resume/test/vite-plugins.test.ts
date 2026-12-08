@@ -36,6 +36,11 @@ function packageRoot(locales: string[], { dist = true, resumes = {} as Record<st
 	return root;
 }
 
+function writeView(root: string, locale: string, id: string, view: object): void {
+	mkdirSync(join(root, 'public/data', locale, 'views'), { recursive: true });
+	writeFileSync(join(root, 'public/data', locale, 'views', `${id}.json`), JSON.stringify(view));
+}
+
 function plugin(name: string, options: { siteUrl?: string; root: string }): Hookable {
 	const found = (resumeVitePlugins(options) as Hookable[]).find((p) => p.name === name);
 	if (!found) {
@@ -50,11 +55,17 @@ function closeBundle(p: Hookable, watchMode = false): void {
 }
 
 describe('resume-locales', () => {
-	test('serves the sorted locales that have a resume.json as a virtual module', () => {
-		const p = plugin('resume-locales', { root: packageRoot(['fr', 'en']) });
+	test('serves the sorted locales that have a resume.json, and their views, as a virtual module', () => {
+		const root = packageRoot(['fr', 'en']);
+		writeView(root, 'fr', 'dsi', { label: 'DSI' });
+		writeView(root, 'fr', 'architect', { label: 'Architecte' });
+		writeFileSync(join(root, 'public/data/fr/views/notes.txt'), 'not a view');
+		const p = plugin('resume-locales', { root });
 		const id = p.resolveId?.('virtual:resume-locales');
 		expect(id).toBe('\0virtual:resume-locales');
-		expect(p.load?.(id ?? '')).toBe('export const RESUME_LOCALES = ["en","fr"];');
+		expect(p.load?.(id ?? '')).toBe(
+			'export const RESUME_LOCALES = ["en","fr"];\nexport const RESUME_VIEWS = {"en":[],"fr":[{"id":"architect","label":"Architecte"},{"id":"dsi","label":"DSI"}]};',
+		);
 		expect(p.resolveId?.('react')).toBeUndefined();
 		expect(p.load?.('react')).toBeUndefined();
 	});
@@ -214,6 +225,52 @@ describe('resume-locales per-locale index.html', () => {
 
 		expect(existsSync(join(root, 'dist/sitemap.xml'))).toBe(true);
 		expect(existsSync(join(root, 'dist/en'))).toBe(false);
+	});
+});
+
+describe('resume-locales per-view index.html', () => {
+	const ARCHITECT = { label: 'Architecte', about: 'Architecte solutions', summary: 'Relie les systèmes.' };
+
+	function viewBuild(): string {
+		const root = packageRoot(['en', 'fr'], { resumes: RESUMES });
+		writeFileSync(
+			join(root, 'dist/index.html'),
+			TEMPLATE.replace('<title>', '<meta name="robots" content="index, follow" />\n    <title>'),
+		);
+		writeView(root, 'fr', 'architect', ARCHITECT);
+		closeBundle(plugin('resume-locales', { siteUrl: 'https://cv.example.org/', root }));
+		return root;
+	}
+
+	test('writes each view a head titled from the view, canonical to itself and kept out of the index', () => {
+		const html = readFileSync(join(viewBuild(), 'dist/fr/architect/index.html'), 'utf8');
+
+		expect(html).toContain('<html lang="fr">');
+		expect(html).toContain('<title>Jane Doe | Architecte solutions</title>');
+		expect(html).toContain('<meta name="description" content="Relie les systèmes." />');
+		expect(html).toContain('<link rel="canonical" href="https://cv.example.org/fr/architect" />');
+		expect(html).toContain('<meta name="robots" content="noindex" />');
+		expect(html).not.toContain('index, follow');
+		expect(html).not.toContain('hreflang');
+	});
+
+	test('keeps the locale pages indexable and the views out of the sitemap', () => {
+		const root = viewBuild();
+
+		expect(readFileSync(join(root, 'dist/fr/index.html'), 'utf8')).toContain(
+			'<meta name="robots" content="index, follow" />',
+		);
+		expect(readFileSync(join(root, 'dist/sitemap.xml'), 'utf8')).not.toContain('architect');
+		expect(existsSync(join(root, 'dist/en/architect'))).toBe(false);
+	});
+
+	test('fails the build on a view without a label', () => {
+		const root = packageRoot(['fr'], { resumes: { fr: RESUMES.fr } });
+		writeView(root, 'fr', 'architect', { about: 'a', summary: 's' });
+
+		expect(() => plugin('resume-locales', { root }).load?.('\0virtual:resume-locales')).toThrow(
+			'architect.json has no label',
+		);
 	});
 });
 

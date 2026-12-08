@@ -9,7 +9,7 @@ import { Summary } from '@/component/resume/summary';
 import { WorkExperience } from '@/component/resume/work-experience';
 import { useResumeDataContext } from '@/context/resume-data-context';
 import { fallbackResumeUiPage } from '@/util/locale/fallback-ui-en';
-import { localeDisplayLabel } from '@/util/locale/locales';
+import { getResumeViews, localeDisplayLabel } from '@/util/locale/locales';
 import { readStoredBoolean, SKILLS_DETAILS_STORAGE_KEY, writeStoredBoolean } from '@/util/prefs/resume-prefs';
 import { installPrintTitle, shortName } from '@/util/print/print-title';
 import type { ResumeData, ResumeUiCommandStrings } from '@/util/types';
@@ -25,7 +25,7 @@ function getCommandMenuLinks(resumeData: ResumeData, command: ResumeUiCommandStr
 }
 
 export const ResumePage = () => {
-	const { resumeData, loadingError, locale, locales, setLocale } = useResumeDataContext();
+	const { resumeData, loadingError, locale, locales, view, setLocale, setView } = useResumeDataContext();
 	const [showSkillsDetails, setShowSkillsDetails] = useState(false);
 
 	useEffect(() => {
@@ -44,7 +44,8 @@ export const ResumePage = () => {
 		if (!resumeData) {
 			return;
 		}
-		return installPrintTitle(resumeData.ui.page.printTitle.replaceAll('{name}', shortName(resumeData.name)));
+		const printTitle = resumeData.ui.page.printTitle.replaceAll('{name}', shortName(resumeData.name));
+		return installPrintTitle(resumeData.view ? `${printTitle} - ${resumeData.view.label}` : printTitle);
 	}, [resumeData]);
 
 	if (loadingError) {
@@ -107,6 +108,7 @@ export const ResumePage = () => {
 					command={ui.command}
 					commandKeywords={ui.commandKeywords}
 					currentLocale={locale ?? undefined}
+					currentView={view}
 					links={getCommandMenuLinks(resumeData, ui.command)}
 					locales={locales.map((code) => ({
 						code,
@@ -125,7 +127,9 @@ export const ResumePage = () => {
 						},
 					]}
 					themeDefault={resumeData.masterdata?.default.theme ?? 'system'}
+					views={locale ? getResumeViews(locale) : []}
 					onSelectLocale={setLocale}
+					onSelectView={setView}
 				/>
 			</nav>
 		</main>

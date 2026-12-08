@@ -1,9 +1,10 @@
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
 	getResumeLocales,
+	isResumeView,
 	localeToSchemaLanguage,
-	parseLocaleFromPathname,
-	pathnameForLocale,
+	parseResumePathname,
+	pathnameFor,
 	resolveResumeLocale,
 } from '@/util/locale/locales';
 import { RESUME_LOCALE_STORAGE_KEY, readLocalStorageString, writeLocalStorageString } from '@/util/prefs/resume-prefs';
@@ -16,30 +17,69 @@ interface ResumeDataContextValue {
 	readonly loadingError: string | null;
 	readonly locale: string | null;
 	readonly locales: readonly string[];
+	readonly view: string | null;
 	readonly setLocale: (locale: string) => void;
+	readonly setView: (view: string | null) => void;
 }
 
 const ResumeDataContext = createContext<ResumeDataContextValue | null>(null);
+
+function loadErrorMessage(error: unknown): string {
+	return error instanceof Error ? error.message : 'Failed to load resume data.';
+}
 
 export const ResumeDataProvider = ({ children }: { readonly children: ReactNode }) => {
 	const [resumeData, setResumeData] = useState<ResumeData | null>(null);
 	const [loadingError, setLoadingError] = useState<string | null>(null);
 	const [locale, setLocaleState] = useState<string | null>(null);
+	const [view, setViewState] = useState<string | null>(null);
 	const hreflangDefaultRef = useRef('en');
+	const routeRef = useRef<{ locale: string | null; view: string | null }>({ locale: null, view: null });
 
 	const locales = useMemo(() => getResumeLocales(), []);
 
 	const applyLocaleToDocument = useCallback(
-		(nextLocale: string, data: ResumeData, hreflangDefaultLocale: string) => {
+		(nextLocale: string, nextView: string | null, data: ResumeData, hreflangDefaultLocale: string) => {
 			document.documentElement.lang = nextLocale;
 			applyResumeSeo(data, {
 				schemaLanguage: localeToSchemaLanguage(nextLocale),
 				locale: nextLocale,
 				locales,
 				defaultLocale: hreflangDefaultLocale,
+				view: nextView,
 			});
 		},
 		[locales],
+	);
+
+	const commitRoute = useCallback(
+		(nextLocale: string, nextView: string | null, data: ResumeData, hreflangDefaultLocale: string) => {
+			routeRef.current = { locale: nextLocale, view: nextView };
+			setResumeData(data);
+			setLocaleState(nextLocale);
+			setViewState(nextView);
+			applyLocaleToDocument(nextLocale, nextView, data, hreflangDefaultLocale);
+			setLoadingError(null);
+		},
+		[applyLocaleToDocument],
+	);
+
+	const navigate = useCallback(
+		(nextLocale: string, nextView: string | null) => {
+			setLoadingError(null);
+			setResumeData(null);
+			writeLocalStorageString(RESUME_LOCALE_STORAGE_KEY, nextLocale);
+			window.history.pushState(null, '', pathnameFor(nextLocale, nextView));
+
+			loadResumeDataForLocale(nextLocale, nextView)
+				.then((data) => {
+					commitRoute(nextLocale, nextView, data, hreflangDefaultRef.current);
+				})
+				.catch((error: unknown) => {
+					setLoadingError(loadErrorMessage(error));
+				});
+		},
+		[commitRoute],
 	);
 
 	const setLocale = useCallback(
@@ -47,23 +87,21 @@ export const ResumeDataProvider = ({ children }: { readonly children: ReactNode 
 			if (!locales.includes(nextLocale)) {
 				return;
 			}
-			setLoadingError(null);
-			setResumeData(null);
-			writeLocalStorageString(RESUME_LOCALE_STORAGE_KEY, nextLocale);
-			window.history.pushState(null, '', pathnameForLocale(nextLocale));
-
-			loadResumeDataForLocale(nextLocale)
-				.then((data) => {
-					setResumeData(data);
-					setLocaleState(nextLocale);
-					applyLocaleToDocument(nextLocale, data, hreflangDefaultRef.current);
-					setLoadingError(null);
-				})
-				.catch((error: unknown) => {
-					setLoadingError(error instanceof Error ? error.message : 'Failed to load resume data.');
-				});
+			const currentView = routeRef.current.view;
+			navigate(nextLocale, currentView && isResumeView(nextLocale, currentView) ? currentView : null);
 		},
-		[applyLocaleToDocument, locales],
+		[locales, navigate],
+	);
+
+	const setView = useCallback(
+		(nextView: string | null) => {
+			const currentLocale = routeRef.current.locale;
+			if (!currentLocale || (nextView !== null && !isResumeView(currentLocale, nextView))) {
+				return;
+			}
+			navigate(currentLocale, nextView);
+		},
+		[navigate],
 	);
 
 	useEffect(() => {
@@ -78,18 +116,18 @@ export const ResumeDataProvider = ({ children }: { readonly children: ReactNode 
 				}
 
 				const pathname = window.location.pathname;
-				const fromPath = parseLocaleFromPathname(pathname, locales);
+				const fromPath = parseResumePathname(pathname, locales);
 
-				const fromStorage = readLocalStorageString(RESUME_LOCALE_STORAGE_KEY);
-				const fromBrowser = window.navigator.language || null;
-
-				const resolved = resolveResumeLocale({
-					locales,
-					fromPath,
-					fromStorage,
-					fromBrowser,
-					masterdataDefault,
-				});
+				const resolved =
+					fromPath.view && fromPath.locale
+						? fromPath.locale
+						: resolveResumeLocale({
+								locales,
+								fromPath: fromPath.locale,
+								fromStorage: readLocalStorageString(RESUME_LOCALE_STORAGE_KEY),
+								fromBrowser: window.navigator.language || null,
+								masterdataDefault,
+							});
 
 				const hreflangDefault = resolveResumeLocale({
 					locales,
@@ -100,24 +138,21 @@ export const ResumeDataProvider = ({ children }: { readonly children: ReactNode 
 				});
 				hreflangDefaultRef.current = hreflangDefault;
 
-				const expectedPath = pathnameForLocale(resolved);
+				const expectedPath = pathnameFor(resolved, fromPath.view);
 				if (pathname !== expectedPath) {
 					window.history.replaceState(null, '', expectedPath);
 				}
 
 				writeLocalStorageString(RESUME_LOCALE_STORAGE_KEY, resolved);
 
-				const data = await loadResumeDataForLocale(resolved);
+				const data = await loadResumeDataForLocale(resolved, fromPath.view);
 				if (generation !== loadGeneration) {
 					return;
 				}
-				setResumeData(data);
-				setLocaleState(resolved);
-				applyLocaleToDocument(resolved, data, hreflangDefault);
-				setLoadingError(null);
+				commitRoute(resolved, fromPath.view, data, hreflangDefault);
 			} catch (error: unknown) {
 				if (generation === loadGeneration) {
-					setLoadingError(error instanceof Error ? error.message : 'Failed to load resume data.');
+					setLoadingError(loadErrorMessage(error));
 				}
 			}
 		};
@@ -133,7 +168,7 @@ export const ResumeDataProvider = ({ children }: { readonly children: ReactNode 
 			loadGeneration += 1;
 			window.removeEventListener('popstate', onPopState);
 		};
-	}, [applyLocaleToDocument, locales]);
+	}, [commitRoute, locales]);
 
 	const value = useMemo<ResumeDataContextValue>(
 		() => ({
@@ -141,9 +176,11 @@ export const ResumeDataProvider = ({ children }: { readonly children: ReactNode 
 			loadingError,
 			locale,
 			locales,
+			view,
 			setLocale,
+			setView,
 		}),
-		[resumeData, loadingError, locale, locales, setLocale],
+		[resumeData, loadingError, locale, locales, view, setLocale, setView],
 	);
 
 	return <ResumeDataContext.Provider value={value}>{children}</ResumeDataContext.Provider>;

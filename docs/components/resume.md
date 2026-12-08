@@ -15,9 +15,10 @@ React + Vite single-page résumé site. Multi-locale, fully static. Production i
 | Path | Purpose |
 |---|---|
 | `src/` | App code (React 19 + TS) |
-| `public/data/<locale>/resume.json` | Per-locale content; discovered at build time |
+| `public/data/<locale>/resume.json` | Per-locale content (the master); discovered at build time |
+| `public/data/<locale>/views/<view>.json` | Per-role views of the master; discovered at build time |
 | `vite.config.js` | Build config |
-| `vite.plugins.js` | Locale enumeration (`virtual:resume-locales`), sitemap, robots, asset copy |
+| `vite.plugins.js` | Locale and view enumeration (`virtual:resume-locales`), sitemap, robots, per-locale and per-view heads, asset copy |
 | `Containerfile` | Multi-stage: Vite build → nginx |
 | `postcss.config.js`, `src/globals.css` | Styling pipeline (Tailwind v4 theme lives in `globals.css`) |
 | `eslint.config.js`, `biome.json` | Lint configs (`bun run lint` runs Biome, then ESLint) |
@@ -43,7 +44,7 @@ Run via the root justfile (`just lint`, `just test`, `just build` — each itera
 
 | Artifact | Where |
 |---|---|
-| `dist/` | Vite build output (includes `sitemap.xml`, `robots.txt`, `<locale>/index.html`, `public/data/*`, assets, and a `.gz` twin of each text file) |
+| `dist/` | Vite build output (includes `sitemap.xml`, `robots.txt`, `<locale>/index.html`, `<locale>/<view>/index.html`, `public/data/*`, assets, and a `.gz` twin of each text file) |
 | Container image | `registry.journois.com/cjournois/resume:latest` |
 
 ## Runtime shape
@@ -56,7 +57,39 @@ Compression: the build writes a gzip twin (`.gz`) beside every text file that sh
 
 ## Printing
 
-The print layout targets two A4 pages (`@page` in `src/globals.css`); cards flatten through `src/component/ui/resume-card.tsx`. On `beforeprint` the page title becomes `ui.json` `page.printTitle` with `{name}` as the short name (`C. Journois - Resume`), so the browser's suggested PDF file name follows the locale; `afterprint` restores the SEO title.
+The print layout targets two A4 pages (`@page` in `src/globals.css`); cards flatten through `src/component/ui/resume-card.tsx`. On `beforeprint` the page title becomes `ui.json` `page.printTitle` with `{name}` as the short name (`C. Journois - Resume`), so the browser's suggested PDF file name follows the locale; `afterprint` restores the SEO title. In a view the title gets the view label appended (`C. Journois - CV - DSI / CTO`) and the printed website link shows the view URL (`cjournois.com/fr/architect`), so a PDF points back to the page it was printed from.
+
+## Views
+
+A view is a role-specific reading of the master résumé, served at `/<locale>/<view>` (for example `/fr/architect`); `/<locale>` stays the full résumé. Job applications attach a PDF printed from a view.
+
+**Views never add facts.** A view only rewords the headline (`about`) and `summary`, and reorders or hides entries. Dates, employers, titles held, skills and numbers always come from the master `resume.json`, which is also the only source the LinkedIn profile mirrors. Write a view's text from what the master already says.
+
+`public/data/<locale>/views/<view>.json`:
+
+| Key | Type | Effect |
+|---|---|---|
+| `label` | string, required | Name in the command menu profile entry and the print title |
+| `about` | string, required | Replaces the headline |
+| `summary` | string, required | Replaces the summary |
+| `workOrder` | id[] | These work entries first, the rest in master order |
+| `hide` | id[] | Drops these work or side-project entries, on screen and in print |
+| `skillSectionsFirst` | section[] | These skill sections first |
+
+Any other key, or an id or section the master does not have, fails the load (`src/util/resume/resume-view.ts`). Every `work[]` and `sideProjects[]` entry carries a kebab-case `id`, the same in every locale (`test/resume-content.test.ts` checks it). Ship a view in every locale under the same file name.
+
+Routing: the first path segment is the locale, the second a view known for that locale; an unknown second segment is dropped from the URL. When the path names a view, its locale wins over the stored and browser locale. Changing the language keeps the view.
+
+Build: each view gets `dist/<locale>/<view>/index.html` with its own title, description and canonical, plus `<meta name="robots" content="noindex">`; views stay out of `sitemap.xml`.
+
+## Command menu
+
+The command menu (⌘J / Ctrl+J) holds one cycling entry per setting, labelled with the current value: theme (light ↔ dark), language (cycles locales), profile (full → each view → full), and the skills-details toggle. Each entry's search keywords include every value it can take. Strings live in `ui.json` `command` / `commandKeywords`.
+
+## Adding a view
+
+1. Create `public/data/<code>/views/<view>.json` in every locale.
+2. Build: the `virtual:resume-locales` plugin exposes it as `RESUME_VIEWS`, and the command menu profile entry picks it up.
 
 ## Adding a locale
 

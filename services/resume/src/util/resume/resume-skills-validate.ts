@@ -18,6 +18,24 @@ export function assertResumeDataShape(data: unknown): asserts data is ResumeData
 	if (!isObject(data.contact) || !Array.isArray(data.work) || !Array.isArray(data.sideProjects)) {
 		throw new Error('Resume data is missing required collections');
 	}
+
+	assertEntryIds([...data.work, ...data.sideProjects]);
+}
+
+const ENTRY_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+function assertEntryIds(entries: unknown[]): void {
+	const seen = new Set<string>();
+	for (const entry of entries) {
+		const id = isObject(entry) ? entry.id : undefined;
+		if (typeof id !== 'string' || !ENTRY_ID.test(id)) {
+			throw new Error(`Resume data has a work or side project entry without a kebab-case id: ${JSON.stringify(id)}`);
+		}
+		if (seen.has(id)) {
+			throw new Error(`Resume data has a duplicate entry id: ${id}`);
+		}
+		seen.add(id);
+	}
 }
 
 export function assertSkillsCategoryMapShape(data: unknown): asserts data is SkillsCategoryMap[] {

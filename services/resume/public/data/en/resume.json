@@ -46,6 +46,7 @@
   ],
   "work": [
     {
+      "id": "assist-evolution-technical-architect",
       "company": "Assist Evolution",
       "url": "https://assist-evolution.com",
       "badges": ["Permanent", "Hybrid"],
@@ -95,6 +96,7 @@
       ]
     },
     {
+      "id": "assist-evolution-technical-referent",
       "company": "Assist Evolution",
       "url": "https://assist-evolution.com",
       "badges": ["Apprenticeship", "Hybrid"],
@@ -128,6 +130,7 @@
       ]
     },
     {
+      "id": "assist-evolution-it-consultant",
       "company": "Assist Evolution",
       "url": "https://assist-evolution.com",
       "badges": ["Apprenticeship", "Hybrid"],
@@ -143,6 +146,7 @@
       "skills": ["TypeScript", "Node.js", "React", "NoSQL", "SQL"]
     },
     {
+      "id": "assist-evolution-junior-it-consultant",
       "company": "Assist Evolution",
       "url": "https://assist-evolution.com",
       "badges": ["Apprenticeship", "Hybrid"],
@@ -155,6 +159,7 @@
       "skills": ["TypeScript", "Node.js", "OpenUI5", "NoSQL", "SQL"]
     },
     {
+      "id": "carrefour",
       "company": "Carrefour",
       "url": "https://www.carrefour.com/en",
       "badges": ["Part-time Contract", "On-site"],
@@ -168,6 +173,7 @@
       "printHidden": true
     },
     {
+      "id": "cegep-la-pocatiere",
       "company": "Cegep de la Pocatiere - CEC de Montmagny",
       "url": "https://www.cegeplapocatiere.qc.ca",
       "badges": ["Internship", "On-site"],
@@ -181,6 +187,7 @@
       "printHidden": true
     },
     {
+      "id": "sqli",
       "company": "SQLI",
       "url": "https://www.sqli.com/int-en",
       "badges": ["Internship", "On-site"],
@@ -194,6 +201,7 @@
       "printHidden": true
     },
     {
+      "id": "xefi",
       "company": "XEFI Rouen Sud",
       "url": "https://www.xefi.fr/fr",
       "badges": ["Internship", "On-site"],
@@ -231,6 +239,7 @@
   ],
   "sideProjects": [
     {
+      "id": "ai-agents",
       "title": "AI Agents",
       "badges": ["Private", "Self-hosted"],
       "skills": [
@@ -256,6 +265,7 @@
       "end": null
     },
     {
+      "id": "tabula",
       "title": "Tabula",
       "badges": ["Private", "Self-hosted"],
       "skills": [
@@ -276,6 +286,7 @@
       "end": null
     },
     {
+      "id": "dramble",
       "title": "Dramble",
       "badges": ["Private", "Self-hosted"],
       "skills": [
@@ -316,6 +327,7 @@
       "end": null
     },
     {
+      "id": "cjournois-site",
       "title": "C. Journois",
       "badges": ["GNU AGPL-3.0", "Self-hosted"],
       "skills": ["PHP", "React", "Tailwind CSS"],

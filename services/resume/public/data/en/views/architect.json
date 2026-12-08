@@ -1,0 +1,7 @@
+{
+  "label": "Technical / solutions architect",
+  "about": "Technical & Solutions Architect — integration, standards, cloud",
+  "summary": "Technical architect since 2023, with 7 years in industry (pharma, glass manufacturing, port operations). Designs architectures that connect existing systems (legacy machines, OPC UA, MES) to modern platforms, including OPC UA connectivity between legacy machinery and a MES scaled from a single pilot to 20 sites. Defines the architecture standards, reusable templates and CI/CD pipelines adopted team-wide. Designed and costed the migration of internal infrastructure from a single OVHcloud bare-metal server to a k3s cluster on OVHcloud Public Cloud (OpenTofu, high availability). Covers IAM (OIDC) and secrets management, and has been building LLM, RAG and agent systems since 2025. Technical lead for a team of 10 across 3 to 4 enterprise clients, in direct contact with clients on roughly half of engagements. Based in Rouen, open to fully remote or hybrid in Paris.",
+  "workOrder": ["assist-evolution-technical-architect", "assist-evolution-technical-referent"],
+  "skillSectionsFirst": ["Architecture & Organization", "Platform & Infrastructure", "Systems Integration & IoT"]
+}

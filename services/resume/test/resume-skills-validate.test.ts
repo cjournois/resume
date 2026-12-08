@@ -34,6 +34,28 @@ describe('resume-skills-validate', () => {
 		}).toThrow('missing required collections');
 	});
 
+	it.each([
+		['a work entry without an id', [{}], [], 'without a kebab-case id: undefined'],
+		['a side project with a non kebab-case id', [], [{ id: 'My Project' }], 'without a kebab-case id: "My Project"'],
+		['an id shared by a work entry and a side project', [{ id: 'acme' }], [{ id: 'acme' }], 'duplicate entry id: acme'],
+	])('should have assertResumeDataShape reject %s', (_label, work, sideProjects, message) => {
+		expect(() => {
+			assertResumeDataShape({ name: 'n', about: 'a', contact: {}, work, sideProjects });
+		}).toThrow(message);
+	});
+
+	it('should have assertResumeDataShape accept unique kebab-case ids', () => {
+		expect(() => {
+			assertResumeDataShape({
+				name: 'n',
+				about: 'a',
+				contact: {},
+				work: [{ id: 'acme-2' }],
+				sideProjects: [{ id: 'lib' }],
+			});
+		}).not.toThrow();
+	});
+
 	it('should have assertSkillsCategoryMapShape reject invalid rows', () => {
 		expect(() => {
 			assertSkillsCategoryMapShape({});

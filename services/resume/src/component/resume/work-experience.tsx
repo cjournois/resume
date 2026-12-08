@@ -150,10 +150,7 @@ export const WorkExperience = ({
 		</h2>
 		<div aria-labelledby="work-experience" className="space-y-3 print:space-y-2" role="feed">
 			{work.map((item) => (
-				<article
-					key={`${item.company}-${item.start}`}
-					className={item.printHidden ? 'print:hidden' : 'print:break-inside-avoid'}
-				>
+				<article key={item.id} className={item.printHidden ? 'print:hidden' : 'print:break-inside-avoid'}>
 					<WorkExperienceCard
 						ariaTechnologies={ariaTechnologies}
 						present={present}

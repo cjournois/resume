@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'bun:test';
 import {
 	getResumeLocales,
+	getResumeViews,
+	isResumeView,
 	localeDisplayLabel,
 	localeToSchemaLanguage,
-	parseLocaleFromPathname,
-	pathnameForLocale,
+	parseResumePathname,
+	pathnameFor,
 	resolveResumeLocale,
 	resumeDataUrl,
+	resumeViewUrl,
 	skillsCategoryMapUrl,
 	uiStringsUrl,
 } from '@/util/locale/locales';
@@ -22,18 +25,36 @@ describe('locales', () => {
 		expect(uiStringsUrl('fr')).toBe('/data/fr/ui.json');
 	});
 
-	it('should build /{locale} paths via pathnameForLocale', () => {
-		expect(pathnameForLocale('en')).toBe('/en');
-		expect(pathnameForLocale('fr')).toBe('/fr');
+	it('should build /{locale} and /{locale}/{view} paths', () => {
+		expect(pathnameFor('en')).toBe('/en');
+		expect(pathnameFor('fr', null)).toBe('/fr');
+		expect(pathnameFor('fr', 'architect')).toBe('/fr/architect');
 	});
 
-	it('should read only the first pathname segment as the locale', () => {
-		const locales = ['en', 'fr'] as const;
-		expect(parseLocaleFromPathname('/en', locales)).toBe('en');
-		expect(parseLocaleFromPathname('/fr', locales)).toBe('fr');
-		expect(parseLocaleFromPathname('/', locales)).toBeNull();
-		expect(parseLocaleFromPathname('', locales)).toBeNull();
-		expect(parseLocaleFromPathname('/other', locales)).toBeNull();
+	it.each([
+		['/en', { locale: 'en', view: null }],
+		['/fr/', { locale: 'fr', view: null }],
+		['/fr/architect', { locale: 'fr', view: 'architect' }],
+		['/en/dsi/extra', { locale: 'en', view: 'dsi' }],
+		['/fr/astronaut', { locale: 'fr', view: null }],
+		['/architect', { locale: null, view: null }],
+		['/', { locale: null, view: null }],
+		['', { locale: null, view: null }],
+		['/other/architect', { locale: null, view: null }],
+	])('should parse %p into its locale and known view', (pathname, expected) => {
+		expect(parseResumePathname(pathname, ['en', 'fr'])).toEqual(expected);
+	});
+
+	it('should list the views discovered for a locale and none for an unknown one', () => {
+		expect(getResumeViews('fr').map(({ id }) => id)).toEqual(['ai-architect', 'architect', 'dsi']);
+		expect(getResumeViews('de')).toEqual([]);
+		expect(getResumeViews('toString')).toEqual([]);
+		expect(isResumeView('en', 'architect')).toBe(true);
+		expect(isResumeView('en', 'astronaut')).toBe(false);
+	});
+
+	it('should build the data URL of a view', () => {
+		expect(resumeViewUrl('fr', 'dsi')).toBe('/data/fr/views/dsi.json');
 	});
 
 	it('should resolve locale using storage, browser, masterdata, path, then English fallback', () => {

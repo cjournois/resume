@@ -8,11 +8,99 @@ import {
 	type UiThemeMode,
 	writeLocalStorageString,
 } from '@/util/prefs/resume-prefs';
-import type { ResumeUiCommandKeywords, ResumeUiCommandStrings } from '@/util/types';
+import type { ResumeUiCommandKeywords, ResumeUiCommandStrings, ResumeViewOption } from '@/util/types';
 
 interface LocaleOption {
 	readonly code: string;
 	readonly label: string;
+}
+
+type ResolvedTheme = 'light' | 'dark';
+
+function withValue(template: string, value: string): string {
+	return template.replace('{value}', value);
+}
+
+function nextInCycle<T>(values: readonly T[], current: T): T {
+	return values[(values.indexOf(current) + 1) % values.length];
+}
+
+interface SettingsItemsInput {
+	readonly strings: ResumeUiCommandStrings;
+	readonly keywords: ResumeUiCommandKeywords;
+	readonly resolvedTheme: ResolvedTheme;
+	readonly onSelectTheme: (mode: ResolvedTheme) => void;
+	readonly locales: readonly LocaleOption[];
+	readonly currentLocale?: string;
+	readonly onSelectLocale?: (locale: string) => void;
+	readonly views: readonly ResumeViewOption[];
+	readonly currentView: string | null;
+	readonly onSelectView?: (view: string | null) => void;
+	readonly settings: readonly { title: string; onSelect: () => void }[];
+}
+
+function themeItem({ strings, keywords, resolvedTheme, onSelectTheme }: SettingsItemsInput): CommandItem {
+	const label = { light: strings.themeLight, dark: strings.themeDark };
+	return {
+		id: 'theme',
+		label: withValue(strings.theme, label[resolvedTheme]),
+		group: strings.groupSettings,
+		keywords: [...keywords.theme, label.light, label.dark],
+		onSelect: () => {
+			onSelectTheme(resolvedTheme === 'dark' ? 'light' : 'dark');
+		},
+	};
+}
+
+function languageItem({ strings, keywords, locales, currentLocale, onSelectLocale }: SettingsItemsInput): CommandItem {
+	const codes = locales.map(({ code }) => code);
+	const current = currentLocale && codes.includes(currentLocale) ? currentLocale : codes[0];
+	return {
+		id: 'language',
+		label: withValue(strings.language, current.toUpperCase()),
+		group: strings.groupSettings,
+		keywords: [...keywords.language, ...locales.flatMap(({ code, label }) => [code, label])],
+		onSelect: () => {
+			const next = nextInCycle(codes, current);
+			if (onSelectLocale && next !== current) {
+				onSelectLocale(next);
+			}
+		},
+	};
+}
+
+function profileItem({ strings, keywords, views, currentView, onSelectView }: SettingsItemsInput): CommandItem {
+	const ids = [null, ...views.map(({ id }) => id)];
+	const current = ids.includes(currentView) ? currentView : null;
+	const currentLabel = views.find(({ id }) => id === current)?.label ?? strings.profileFull;
+	return {
+		id: 'profile',
+		label: withValue(strings.profile, currentLabel),
+		group: strings.groupSettings,
+		keywords: [...keywords.profile, strings.profileFull, ...views.flatMap(({ id, label }) => [id, label])],
+		onSelect: () => {
+			onSelectView?.(nextInCycle(ids, current));
+		},
+	};
+}
+
+function settingsItems(input: SettingsItemsInput): CommandItem[] {
+	const { locales, views, settings, strings } = input;
+	if (settings.length === 0 && locales.length === 0 && views.length === 0) {
+		return [];
+	}
+	return [
+		themeItem(input),
+		...(locales.length > 1 ? [languageItem(input)] : []),
+		...(views.length > 0 ? [profileItem(input)] : []),
+		...settings.map((setting) => ({
+			id: `setting-${setting.title}`,
+			label: setting.title,
+			group: strings.groupSettings,
+			keywords: ['toggle', 'skill'],
+			onSelect: setting.onSelect,
+		})),
+	];
 }
 
 interface Props {
@@ -24,6 +112,9 @@ interface Props {
 	readonly locales?: LocaleOption[];
 	readonly currentLocale?: string;
 	readonly onSelectLocale?: (locale: string) => void;
+	readonly views?: readonly ResumeViewOption[];
+	readonly currentView?: string | null;
+	readonly onSelectView?: (view: string | null) => void;
 	readonly themeDefault?: UiThemeMode;
 }
 
@@ -36,11 +127,15 @@ export const CommandMenu = ({
 	locales = [],
 	currentLocale,
 	onSelectLocale,
+	views = [],
+	currentView = null,
+	onSelectView,
 	themeDefault = 'system',
 }: Props) => {
 	const [open, setOpen] = React.useState(false);
 	const [isMac, setIsMac] = React.useState(false);
 	const [themeMode, setThemeMode] = React.useState<UiThemeMode>('system');
+	const [resolvedTheme, setResolvedTheme] = React.useState<ResolvedTheme>('light');
 
 	React.useEffect(() => {
 		setIsMac(window.navigator.userAgent.includes('Mac'));
@@ -73,6 +168,7 @@ export const CommandMenu = ({
 			const nextResolvedTheme = themeMode === 'system' ? (media.matches ? 'dark' : 'light') : themeMode;
 			document.documentElement.classList.toggle('dark', nextResolvedTheme === 'dark');
 			document.documentElement.dataset.cjTheme = nextResolvedTheme;
+			setResolvedTheme(nextResolvedTheme);
 		};
 		apply();
 		media.addEventListener('change', apply);
@@ -105,46 +201,20 @@ export const CommandMenu = ({
 				window.open(url, '_blank');
 			},
 		})),
+		...settingsItems({
+			strings: commandStrings,
+			keywords: commandKeywords,
+			resolvedTheme,
+			onSelectTheme: applyThemeMode,
+			locales,
+			currentLocale,
+			onSelectLocale,
+			views,
+			currentView,
+			onSelectView,
+			settings,
+		}),
 	];
-	if (settings.length > 0 || locales.length > 0) {
-		const group = commandStrings.groupSettings;
-		for (const { mode, label, keywords } of [
-			{ mode: 'light' as const, label: commandStrings.themeLight, keywords: commandKeywords.themeLight },
-			{ mode: 'dark' as const, label: commandStrings.themeDark, keywords: commandKeywords.themeDark },
-		]) {
-			items.push({
-				id: `theme-${mode}`,
-				label: `${label}${themeMode === mode ? commandStrings.currentSuffix : ''}`,
-				group,
-				keywords: [...keywords, mode],
-				onSelect: () => {
-					applyThemeMode(mode);
-				},
-			});
-		}
-		for (const { code, label } of locales) {
-			items.push({
-				id: `lang-${code}`,
-				label: `${commandStrings.languagePrefix}${label}${code === currentLocale ? commandStrings.currentSuffix : ''}`,
-				group,
-				keywords: ['language', 'locale', 'lang', code],
-				onSelect: () => {
-					if (onSelectLocale && code !== currentLocale) {
-						onSelectLocale(code);
-					}
-				},
-			});
-		}
-		for (const setting of settings) {
-			items.push({
-				id: `setting-${setting.title}`,
-				label: setting.title,
-				group,
-				keywords: ['toggle', 'skill'],
-				onSelect: setting.onSelect,
-			});
-		}
-	}
 
 	return (
 		<>

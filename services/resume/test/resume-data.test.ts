@@ -20,6 +20,7 @@ const mockResumeData: ResumeData = {
 	education: [{ school: 'School', degree: 'CS', start: '2015', end: '2020' }],
 	work: [
 		{
+			id: 'company',
 			company: 'Company',
 			url: 'https://company.example',
 			badges: [],
@@ -35,7 +36,7 @@ const mockResumeData: ResumeData = {
 		{ section: 'Languages', items: [{ name: 'TypeScript' }] },
 		{ section: 'Frontend', items: [{ name: 'React' }] },
 	],
-	sideProjects: [{ title: 'Portfolio', skills: ['React'], description: 'A website', start: '2024' }],
+	sideProjects: [{ id: 'portfolio', title: 'Portfolio', skills: ['React'], description: 'A website', start: '2024' }],
 	ui: mockResumeUi,
 };
 
@@ -164,9 +165,11 @@ describe('loadResumeDataForLocale', () => {
 				...mockRawResumeData,
 				work: [
 					{ ...mockRawResumeData.work[0], start: '2018', end: '2019', skills: ['TypeScript'] },
-					{ ...mockRawResumeData.work[0], start: '2025', end: null, skills: ['React', 'React'] },
+					{ ...mockRawResumeData.work[0], id: 'later', start: '2025', end: null, skills: ['React', 'React'] },
 				],
-				sideProjects: [{ title: 'Portfolio', skills: ['React'], description: 'A website', start: '2026' }],
+				sideProjects: [
+					{ id: 'portfolio', title: 'Portfolio', skills: ['React'], description: 'A website', start: '2026' },
+				],
 			},
 			skills: [{ section: 'Frontend', skills: ['TypeScript', 'React'] }],
 		});
@@ -331,6 +334,57 @@ describe('loadResumeDataForLocale', () => {
 		mockFetchRouter(routes);
 
 		await expect(loadResumeDataForLocale(locale)).rejects.toThrow(message);
+	});
+
+	describe('with a view', () => {
+		const architectView = { label: 'Architect', about: 'Architect', summary: 'Designs systems.' };
+
+		function serveWithView(viewResponse: Response) {
+			return mockFetchRouter({
+				'/data/en/resume.json': okJson(mockRawResumeData),
+				'masterdata.json': okJson(mockMasterdata),
+				'skills-categories': okJson(mockSkillsCategoryMap),
+				'/data/en/ui.json': okJson(mockResumeUi),
+				'/data/en/views/architect.json': viewResponse,
+			});
+		}
+
+		it('should apply the view on top of the master and cache it apart from the master', async () => {
+			const fetchSpy = serveWithView(okJson(architectView));
+
+			const master = await loadResumeDataForLocale('en');
+			const first = await loadResumeDataForLocale('en', 'architect');
+			const second = await loadResumeDataForLocale('en', 'architect');
+
+			expect(master.about).toBe('Engineer');
+			expect(first.about).toBe('Architect');
+			expect(first.view).toEqual({ id: 'architect', label: 'Architect' });
+			expect(second).toBe(first);
+			expect(fetchSpy).toHaveBeenCalledTimes(5);
+		});
+
+		it.each([['astronaut'], [null], ['']])('should serve the master for the view %p', async (view) => {
+			const fetchSpy = serveWithView(okJson(architectView));
+
+			const data = await loadResumeDataForLocale('en', view);
+
+			expect(data.view).toBeUndefined();
+			expect(fetchSpy).toHaveBeenCalledTimes(4);
+		});
+
+		it('should fail when the view file cannot be loaded', async () => {
+			serveWithView({ ok: false } as Response);
+
+			await expect(loadResumeDataForLocale('en', 'architect')).rejects.toThrow(
+				'Failed to load the resume view from /data/en/views/architect.json',
+			);
+		});
+
+		it('should fail when the view references an entry the master lacks', async () => {
+			serveWithView(okJson({ ...architectView, hide: ['ghost'] }));
+
+			await expect(loadResumeDataForLocale('en', 'architect')).rejects.toThrow('View hide references "ghost"');
+		});
 	});
 
 	it('should reject an invalid skills category map from the fallback locale', async () => {

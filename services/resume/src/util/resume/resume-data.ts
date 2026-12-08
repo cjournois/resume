@@ -1,4 +1,4 @@
-import { resumeDataUrl, skillsCategoryMapUrl, uiStringsUrl } from '@/util/locale/locales';
+import { isResumeView, resumeDataUrl, resumeViewUrl, skillsCategoryMapUrl, uiStringsUrl } from '@/util/locale/locales';
 import type { ResumeData, SkillsCategoryMap } from '@/util/types';
 import {
 	assertResumeDataShape,
@@ -9,6 +9,7 @@ import {
 } from './resume-data-skills';
 import { isObject } from './resume-skills-validate';
 import { assertResumeUiPayload } from './resume-ui-validate';
+import { applyResumeView, assertResumeViewPayload } from './resume-view';
 
 const DEFAULT_LOCALE = 'en';
 const DEFAULT_MASTERDATA_URL = '/data/masterdata.json';
@@ -96,7 +97,23 @@ async function fetchSkillsCategoryMapWithFallback(locale: string): Promise<Skill
 	return payload;
 }
 
-export async function loadResumeDataForLocale(locale: string): Promise<ResumeData> {
+export function loadResumeDataForLocale(locale: string, view?: string | null): Promise<ResumeData> {
+	const master = loadMasterResumeData(locale);
+	if (!view || !isResumeView(locale, view)) {
+		return master;
+	}
+	const viewUrl = resumeViewUrl(locale, view);
+	return getOrCreateResumeCachePromise(`${viewUrl}|${DEFAULT_MASTERDATA_URL}`, DEFAULT_MASTERDATA_URL, async () => {
+		const [data, response] = await Promise.all([master, fetch(viewUrl)]);
+		if (!response.ok) {
+			throw new Error(`Failed to load the resume view from ${viewUrl}`);
+		}
+		const payload = assertResumeViewPayload(await response.json(), data);
+		return applyResumeView(data, payload, { locale, id: view });
+	});
+}
+
+function loadMasterResumeData(locale: string): Promise<ResumeData> {
 	const resumeUrl = resumeDataUrl(locale);
 	const cacheKey = `${resumeUrl}|locale:${locale}|${DEFAULT_MASTERDATA_URL}`;
 	return getOrCreateResumeCachePromise(cacheKey, DEFAULT_MASTERDATA_URL, async () => {

@@ -52,6 +52,8 @@ Dev server: `cd services/resume && bun start`. There is no root `start` / `dev` 
 
 Locales are read at build time from `services/resume/public/data/*/resume.json` — adding a folder under `public/data/<code>/` is the only step needed to expose a new locale.
 
+Per-role views (`/<locale>/<view>`) live in `public/data/<code>/views/<view>.json` and only reword `about`/`summary` and reorder or hide entries; they never add facts, and career and LinkedIn read only the master `resume.json`. See [docs/components/resume.md](docs/components/resume.md#views).
+
 ## Conventions
 
 - **Bun** runtime — `bun test`, `bun run` (never npm/npx)

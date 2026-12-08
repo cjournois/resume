@@ -3,6 +3,10 @@ import { EN, FR, s, sectionTitles } from './fixtures/strings';
 
 const PLACEHOLDER = s(EN, 'command.searchPlaceholder');
 
+function setting(key: string, value: string): string {
+	return s(EN, `command.${key}`).replace('{value}', value);
+}
+
 async function openMenu(page: Page): Promise<void> {
 	const search = page.getByPlaceholder(PLACEHOLDER);
 	await expect(async () => {
@@ -52,7 +56,7 @@ test('typing filters the list down to the matching command', async ({ page }) =>
 	await page.getByPlaceholder(PLACEHOLDER).fill(s(EN, 'command.print'));
 
 	await expect(page.getByRole('option', { name: s(EN, 'command.print') })).toBeVisible();
-	await expect(page.getByRole('option', { name: s(EN, 'command.themeDark') })).toBeHidden();
+	await expect(page.getByRole('option', { name: /Theme/ })).toBeHidden();
 });
 
 test('a search with no match renders the empty state', async ({ page }) => {
@@ -63,13 +67,10 @@ test('a search with no match renders the empty state', async ({ page }) => {
 	await expect(page.getByText(s(EN, 'command.empty'))).toBeVisible();
 });
 
-test('choosing another language re-renders the resume in it', async ({ page }) => {
+test('the language entry shows the current locale and cycles to the next one', async ({ page }) => {
 	await openMenu(page);
 
-	await page
-		.getByRole('option', { name: new RegExp(s(EN, 'command.languagePrefix')) })
-		.last()
-		.click();
+	await page.getByRole('option', { name: setting('language', 'EN') }).click();
 
 	await expect(page.getByRole('heading', { name: sectionTitles(FR)[0] })).toBeVisible();
 	await expect(page.locator('html')).toHaveAttribute('lang', FR);
@@ -84,10 +85,22 @@ test('toggling skills details flips the setting label', async ({ page }) => {
 	await expect(page.getByRole('option', { name: s(EN, 'command.skillsHideDetails') })).toBeVisible();
 });
 
-test('choosing a theme sets it on the document', async ({ page }) => {
+test('the theme entry shows the current theme and switches between light and dark', async ({ page }) => {
+	await page.emulateMedia({ colorScheme: 'light' });
 	await openMenu(page);
 
-	await page.getByRole('option', { name: s(EN, 'command.themeDark') }).click();
-
+	await page.getByRole('option', { name: setting('theme', s(EN, 'command.themeLight')) }).click();
 	await expect(page.locator('html')).toHaveAttribute('data-cj-theme', 'dark');
+
+	await openMenu(page);
+	await page.getByRole('option', { name: setting('theme', s(EN, 'command.themeDark')) }).click();
+	await expect(page.locator('html')).toHaveAttribute('data-cj-theme', 'light');
+});
+
+test('searching for a value finds the setting entry that holds it', async ({ page }) => {
+	await openMenu(page);
+
+	await page.getByPlaceholder(PLACEHOLDER).fill('dark');
+
+	await expect(page.getByRole('option', { name: /Theme/ })).toBeVisible();
 });

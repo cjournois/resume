@@ -87,10 +87,12 @@ function parseCommand(raw: unknown): ResumeUiCommandStrings {
 		groupLinks: expectString(record, 'groupLinks'),
 		groupSettings: expectString(record, 'groupSettings'),
 		print: expectString(record, 'print'),
+		theme: expectString(record, 'theme'),
 		themeLight: expectString(record, 'themeLight'),
 		themeDark: expectString(record, 'themeDark'),
-		currentSuffix: expectString(record, 'currentSuffix'),
-		languagePrefix: expectString(record, 'languagePrefix'),
+		language: expectString(record, 'language'),
+		profile: expectString(record, 'profile'),
+		profileFull: expectString(record, 'profileFull'),
 		personalWebsite: expectString(record, 'personalWebsite'),
 		skillsShowDetails: expectString(record, 'skillsShowDetails'),
 		skillsHideDetails: expectString(record, 'skillsHideDetails'),
@@ -122,8 +124,9 @@ function parseCommandKeywords(raw: unknown): ResumeUiCommandKeywords {
 	const record = requireUiRecord(raw, 'commandKeywords');
 	return {
 		print: expectStringArray(record, 'print'),
-		themeLight: expectStringArray(record, 'themeLight'),
-		themeDark: expectStringArray(record, 'themeDark'),
+		theme: expectStringArray(record, 'theme'),
+		language: expectStringArray(record, 'language'),
+		profile: expectStringArray(record, 'profile'),
 	};
 }
 

@@ -2,8 +2,14 @@ import { mock } from 'bun:test';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { JSDOM } from 'jsdom';
+// @ts-expect-error -- plain JS build config, no declaration file
+import { collectResumeViews } from '../vite.plugins.js';
 
-void mock.module('virtual:resume-locales', () => ({ RESUME_LOCALES: ['en', 'fr'] as const }));
+const RESUME_LOCALES = ['en', 'fr'] as const;
+void mock.module('virtual:resume-locales', () => ({
+	RESUME_LOCALES,
+	RESUME_VIEWS: collectResumeViews(path.join(import.meta.dirname, '..'), RESUME_LOCALES),
+}));
 
 const w = new JSDOM('<!DOCTYPE html><html><head></head><body></body></html>', {
 	url: 'https://resume.example.com/en',

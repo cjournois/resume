@@ -11,3 +11,4 @@ export {
 	type ResumeDataSource,
 } from './resume-data-skills';
 export { primaryResumeSummary } from './resume-summary';
+export { applyResumeView, assertResumeViewPayload } from './resume-view';

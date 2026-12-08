@@ -122,26 +122,24 @@ const ContactButtons = ({ contact, contactLinksAria, labels, personalWebsiteUrl 
 interface PrintContactProps {
 	readonly contact: ResumeData['contact'];
 	readonly personalWebsiteUrl?: string;
+	readonly showPath: boolean;
 }
 
-function getSafeHostname(url?: string): string | null {
-	if (!url) {
-		return null;
-	}
-
+function websiteDisplay(url: string, withPath: boolean): string {
 	try {
-		return new URL(url).hostname;
+		const { hostname, pathname } = new URL(url);
+		return withPath ? `${hostname}${pathname}` : hostname;
 	} catch {
 		return url;
 	}
 }
 
-const PrintContact = ({ contact, personalWebsiteUrl }: PrintContactProps) => (
+const PrintContact = ({ contact, personalWebsiteUrl, showPath }: PrintContactProps) => (
 	<div className="hidden gap-x-2 text-sm text-foreground/80 print:flex print:text-[12px]">
 		{personalWebsiteUrl ? (
 			<>
 				<a className="underline hover:text-foreground/70" href={personalWebsiteUrl}>
-					{getSafeHostname(personalWebsiteUrl)}
+					{websiteDisplay(personalWebsiteUrl, showPath)}
 				</a>
 				<span aria-hidden="true">/</span>
 			</>
@@ -183,7 +181,11 @@ export const Header = ({ resumeData }: { resumeData: ResumeData }) => {
 					labels={ui.header}
 					personalWebsiteUrl={resumeData.personalWebsiteUrl}
 				/>
-				<PrintContact contact={resumeData.contact} personalWebsiteUrl={resumeData.personalWebsiteUrl} />
+				<PrintContact
+					contact={resumeData.contact}
+					personalWebsiteUrl={resumeData.personalWebsiteUrl}
+					showPath={Boolean(resumeData.view)}
+				/>
 				{resumeData.contact.tel && resumeData.contact.telNote ? (
 					<p className="text-sm text-foreground/70 print:text-[11px]">{resumeData.contact.telNote}</p>
 				) : null}

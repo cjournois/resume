@@ -4,7 +4,9 @@ import path from 'node:path';
 import App from '@/app';
 import { resetResumeDataLoadCaches } from '@/util/resume';
 import enUi from '../public/data/en/ui.json';
+import enAiArchitect from '../public/data/en/views/ai-architect.json';
 import frUi from '../public/data/fr/ui.json';
+import frArchitect from '../public/data/fr/views/architect.json';
 import { installCommandPaletteDomStubs } from './dom-stubs';
 import { act, cleanup, fireEvent, render, waitFor } from './testing-library';
 
@@ -123,7 +125,7 @@ describe('App', () => {
 		const view = await renderLoadedApp();
 		openCommandMenu(view);
 
-		fireEvent.click(view.getByRole('option', { name: `${enUi.command.languagePrefix}Français` }));
+		fireEvent.click(view.getByRole('option', { name: enUi.command.language.replace('{value}', 'EN') }));
 
 		await view.findByRole('button', { name: frUi.command.openMenuAria });
 		expect(window.location.pathname).toBe('/fr');
@@ -136,7 +138,7 @@ describe('App', () => {
 		const view = await renderLoadedApp();
 		openCommandMenu(view);
 
-		fireEvent.click(view.getByRole('option', { name: `${enUi.command.languagePrefix}Français` }));
+		fireEvent.click(view.getByRole('option', { name: enUi.command.language.replace('{value}', 'EN') }));
 
 		const error = await view.findByText((text) => text.startsWith(enUi.page.loadError));
 		expect(error.textContent).toContain('/data/fr/resume.json');
@@ -162,6 +164,91 @@ describe('App', () => {
 		openCommandMenu(view);
 
 		expect(view.getByRole('option', { name: enUi.command.skillsHideDetails })).not.toBeNull();
+	});
+
+	it('should open a view URL in its own locale even when another locale is stored', async () => {
+		localStorage.setItem('resume-locale', 'en');
+		window.history.replaceState(null, '', '/fr/architect');
+		servePublicData();
+
+		const view = render(<App />);
+
+		await view.findByText(frArchitect.about);
+		expect(window.location.pathname).toBe('/fr/architect');
+		expect(document.documentElement.lang).toBe('fr');
+		expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex');
+	});
+
+	it('should point the printed website link and the print title at the view', async () => {
+		window.history.replaceState(null, '', '/fr/architect');
+		servePublicData();
+		const view = render(<App />);
+		await view.findByText(frArchitect.about);
+
+		window.dispatchEvent(new window.Event('beforeprint'));
+		expect(document.title).toBe(`C. Journois - CV - ${frArchitect.label}`);
+		window.dispatchEvent(new window.Event('afterprint'));
+		expect(view.getByText('cjournois.com/fr/architect').getAttribute('href')).toBe(
+			'https://cjournois.com/fr/architect',
+		);
+	});
+
+	it('should cycle the profile from the command menu and keep it when the language changes', async () => {
+		servePublicData();
+		const view = await renderLoadedApp();
+		openCommandMenu(view);
+
+		fireEvent.click(
+			view.getByRole('option', { name: enUi.command.profile.replace('{value}', enUi.command.profileFull) }),
+		);
+		expect(window.location.pathname).toBe('/en/ai-architect');
+		await view.findByText(enAiArchitect.about);
+
+		openCommandMenu(view);
+		expect(
+			view.getByRole('option', { name: enUi.command.profile.replace('{value}', enAiArchitect.label) }),
+		).not.toBeNull();
+		fireEvent.click(view.getByRole('option', { name: enUi.command.language.replace('{value}', 'EN') }));
+		await view.findByRole('button', { name: frUi.command.openMenuAria });
+		expect(window.location.pathname).toBe('/fr/ai-architect');
+	});
+
+	it('should return to the full resume after the last profile', async () => {
+		window.history.replaceState(null, '', '/en/dsi');
+		servePublicData();
+		const view = await renderLoadedApp();
+		openCommandMenu(view);
+
+		fireEvent.click(view.getByRole('option', { name: enUi.command.profile.replace('{value}', 'CIO / CTO') }));
+
+		await waitFor(() => {
+			expect(window.location.pathname).toBe('/en');
+		});
+	});
+
+	it('should drop an unknown view segment from the URL', async () => {
+		window.history.replaceState(null, '', '/en/astronaut');
+		servePublicData();
+
+		await renderLoadedApp();
+
+		expect(window.location.pathname).toBe('/en');
+	});
+
+	it('should follow browser history into a view', async () => {
+		servePublicData();
+		const view = await renderLoadedApp();
+		window.history.pushState(null, '', '/fr/dsi');
+
+		act(() => {
+			window.dispatchEvent(new window.PopStateEvent('popstate'));
+		});
+
+		await view.findByRole('button', { name: frUi.command.openMenuAria });
+		await waitFor(() => {
+			expect(document.documentElement.lang).toBe('fr');
+		});
+		expect(window.location.pathname).toBe('/fr/dsi');
 	});
 
 	it('should resynchronise the locale on browser history navigation', async () => {

@@ -20,6 +20,7 @@ const resumeData: ResumeData = {
 	education: [{ school: 'CESI', degree: "Master's Degree, IT", start: '2019', end: '2022' }],
 	work: [
 		{
+			id: 'assist-evolution',
 			company: 'Assist Evolution',
 			url: 'https://assist-evolution.com/',
 			badges: ['Contract'],
@@ -32,7 +33,7 @@ const resumeData: ResumeData = {
 		},
 	],
 	skills: [{ section: 'Languages', items: [{ name: 'TypeScript' }] }],
-	sideProjects: [{ title: 'Resume', skills: ['React'], description: 'Professional resume website' }],
+	sideProjects: [{ id: 'resume', title: 'Resume', skills: ['React'], description: 'Professional resume website' }],
 	ui: mockResumeUi,
 };
 

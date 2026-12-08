@@ -44,6 +44,7 @@ describe('finalizeResumeData', () => {
 			sideProjects: [],
 			work: [
 				{
+					id: 'co',
 					company: 'Co',
 					url: 'https://co.test',
 					badges: [],
@@ -100,6 +101,7 @@ describe('finalizeResumeData', () => {
 			sideProjects: [],
 			work: [
 				{
+					id: 'co',
 					company: 'Co',
 					url: 'https://co.test',
 					badges: [],
@@ -134,6 +136,7 @@ describe('finalizeResumeData', () => {
 			sideProjects: [],
 			work: [
 				{
+					id: 'a',
 					company: 'A',
 					url: 'https://a.test',
 					badges: [],
@@ -145,6 +148,7 @@ describe('finalizeResumeData', () => {
 					skills: ['alpha'],
 				},
 				{
+					id: 'b',
 					company: 'B',
 					url: 'https://b.test',
 					badges: [],
@@ -212,6 +216,7 @@ describe('finalizeResumeData', () => {
 			],
 			work: [
 				{
+					id: 'co',
 					company: 'Co',
 					url: 'https://co.test',
 					badges: [],

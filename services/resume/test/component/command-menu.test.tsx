@@ -16,10 +16,12 @@ const commandStrings: ResumeUiCommandStrings = {
 	groupLinks: 'Links',
 	groupSettings: 'Settings',
 	print: 'Print',
-	themeLight: 'Theme: Light',
-	themeDark: 'Theme: Dark',
-	currentSuffix: ' (current)',
-	languagePrefix: 'Language: ',
+	theme: 'Theme: {value}',
+	themeLight: 'light',
+	themeDark: 'dark',
+	language: 'Language: {value}',
+	profile: 'Profile: {value}',
+	profileFull: 'Full',
 	personalWebsite: 'Personal Website',
 	skillsShowDetails: 'Skills: Show details',
 	skillsHideDetails: 'Skills: Hide details',
@@ -27,9 +29,20 @@ const commandStrings: ResumeUiCommandStrings = {
 
 const commandKeywords: ResumeUiCommandKeywords = {
 	print: ['print', 'pdf'],
-	themeLight: ['theme', 'light'],
-	themeDark: ['theme', 'dark'],
+	theme: ['theme'],
+	language: ['language'],
+	profile: ['profile'],
 };
+
+const locales = [
+	{ code: 'en', label: 'English' },
+	{ code: 'fr', label: 'Français' },
+];
+
+const views = [
+	{ id: 'ai-architect', label: 'AI architect' },
+	{ id: 'dsi', label: 'CIO / CTO' },
+];
 
 afterEach(() => {
 	mock.restore();
@@ -129,24 +142,25 @@ describe('CommandMenu', () => {
 		expect(dialog.textContent).not.toContain('Settings');
 	});
 
-	it('should apply and persist the dark theme when selected', () => {
-		const view = renderMenu({ locales: [{ code: 'en', label: 'English' }] });
+	it('should switch a light theme to dark and persist it', () => {
+		localStorage.setItem('theme-mode', 'light');
+		const view = renderMenu({ locales });
 		openMenu(view);
 
-		fireEvent.click(view.getByRole('option', { name: 'Theme: Dark' }));
+		fireEvent.click(view.getByRole('option', { name: 'Theme: light' }));
 
 		expect(document.documentElement.classList.contains('dark')).toBe(true);
 		expect(document.documentElement.dataset.cjTheme).toBe('dark');
 		expect(localStorage.getItem('theme-mode')).toBe('dark');
 	});
 
-	it('should mark the stored theme as current', () => {
-		localStorage.setItem('theme-mode', 'light');
-		const view = renderMenu({ locales: [{ code: 'en', label: 'English' }] });
-
+	it('should switch a dark theme back to light', () => {
+		localStorage.setItem('theme-mode', 'dark');
+		const view = renderMenu({ locales });
 		openMenu(view);
 
-		expect(view.getByRole('option', { name: 'Theme: Light (current)' })).not.toBeNull();
+		fireEvent.click(view.getByRole('option', { name: 'Theme: dark' }));
+
 		expect(document.documentElement.dataset.cjTheme).toBe('light');
 	});
 
@@ -162,37 +176,80 @@ describe('CommandMenu', () => {
 				}) as unknown as MediaQueryList,
 		);
 
-		renderMenu();
-
-		expect(document.documentElement.classList.contains('dark')).toBe(true);
-	});
-
-	it('should request another locale and close when a language is selected', () => {
-		const onSelectLocale = vi.fn();
-		const view = renderMenu({
-			currentLocale: 'en',
-			locales: [
-				{ code: 'en', label: 'English' },
-				{ code: 'fr', label: 'Français' },
-			],
-			onSelectLocale,
-		});
+		const view = renderMenu({ locales });
 		openMenu(view);
 
-		fireEvent.click(view.getByRole('option', { name: 'Language: Français' }));
+		expect(document.documentElement.classList.contains('dark')).toBe(true);
+		expect(view.getByRole('option', { name: 'Theme: dark' })).not.toBeNull();
+	});
 
-		expect(onSelectLocale).toHaveBeenCalledWith('fr');
+	it('should show one theme entry and one language entry instead of one per value', () => {
+		const view = renderMenu({ currentLocale: 'en', locales });
+
+		const dialog = openMenu(view);
+
+		expect(view.getAllByRole('option').map((option) => option.textContent)).toEqual([
+			'Print',
+			'Theme: light',
+			'Language: EN',
+		]);
+		expect(dialog.textContent).toContain('Settings');
+	});
+
+	it.each([
+		['en', 'fr'],
+		['fr', 'en'],
+	])('should cycle the language from %p to %p and close', (currentLocale, next) => {
+		const onSelectLocale = vi.fn();
+		const view = renderMenu({ currentLocale, locales, onSelectLocale });
+		openMenu(view);
+
+		fireEvent.click(view.getByRole('option', { name: `Language: ${currentLocale.toUpperCase()}` }));
+
+		expect(onSelectLocale).toHaveBeenCalledWith(next);
 		expect(view.queryByRole('dialog')).toBeNull();
 	});
 
-	it('should not request the locale that is already current', () => {
-		const onSelectLocale = vi.fn();
-		const view = renderMenu({ currentLocale: 'en', locales: [{ code: 'en', label: 'English' }], onSelectLocale });
+	it('should hide the language entry when there is a single locale', () => {
+		const view = renderMenu({ currentLocale: 'en', locales: [locales[0]] });
+
 		openMenu(view);
 
-		fireEvent.click(view.getByRole('option', { name: 'Language: English (current)' }));
+		expect(view.queryByRole('option', { name: /Language/ })).toBeNull();
+	});
 
-		expect(onSelectLocale).not.toHaveBeenCalled();
+	it.each([
+		[null, 'Full', 'ai-architect'],
+		['ai-architect', 'AI architect', 'dsi'],
+		['dsi', 'CIO / CTO', null],
+	])('should cycle the profile from %p and label it with the current one', (currentView, label, next) => {
+		const onSelectView = vi.fn();
+		const view = renderMenu({ currentView, views, onSelectView });
+		openMenu(view);
+
+		fireEvent.click(view.getByRole('option', { name: `Profile: ${label}` }));
+
+		expect(onSelectView).toHaveBeenCalledWith(next);
+	});
+
+	it.each([
+		['sombre', 'Theme: light'],
+		['Français', 'Language: EN'],
+		['fr', 'Language: EN'],
+		['CIO', 'Profile: Full'],
+		['full', 'Profile: Full'],
+	])('should find the setting entry by searching for any of its values (%p)', (query, label) => {
+		const view = renderMenu({
+			command: { ...commandStrings, themeDark: 'sombre' },
+			currentLocale: 'en',
+			locales,
+			views,
+		});
+		openMenu(view);
+
+		fireEvent.change(view.getByRole('combobox'), { target: { value: query } });
+
+		expect(view.getByRole('option', { name: label })).not.toBeNull();
 	});
 
 	it('should run a setting and close when it is selected', () => {

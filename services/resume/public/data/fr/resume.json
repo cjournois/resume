@@ -46,6 +46,7 @@
   ],
   "work": [
     {
+      "id": "assist-evolution-technical-architect",
       "company": "Assist Evolution",
       "url": "https://assist-evolution.com",
       "badges": ["CDI", "Hybride"],
@@ -95,6 +96,7 @@
       ]
     },
     {
+      "id": "assist-evolution-technical-referent",
       "company": "Assist Evolution",
       "url": "https://assist-evolution.com",
       "badges": ["Alternance", "Hybride"],
@@ -128,6 +130,7 @@
       ]
     },
     {
+      "id": "assist-evolution-it-consultant",
       "company": "Assist Evolution",
       "url": "https://assist-evolution.com",
       "badges": ["Alternance", "Hybride"],
@@ -143,6 +146,7 @@
       "skills": ["TypeScript", "Node.js", "React", "NoSQL", "SQL"]
     },
     {
+      "id": "assist-evolution-junior-it-consultant",
       "company": "Assist Evolution",
       "url": "https://assist-evolution.com",
       "badges": ["Alternance", "Hybride"],
@@ -155,6 +159,7 @@
       "skills": ["TypeScript", "Node.js", "OpenUI5", "NoSQL", "SQL"]
     },
     {
+      "id": "carrefour",
       "company": "Carrefour",
       "url": "https://www.carrefour.com/en",
       "badges": ["CDD", "Sur site"],
@@ -168,6 +173,7 @@
       "printHidden": true
     },
     {
+      "id": "cegep-la-pocatiere",
       "company": "Cegep de la Pocatière - CEC de Montmagny",
       "url": "https://www.cegeplapocatiere.qc.ca",
       "badges": ["Stage", "Sur site"],
@@ -177,9 +183,11 @@
       "end": "Mai 2019",
       "description": "Développement d'un mur interactif en WPF avec module tactile et Microsoft Kinect V2, affichant des offres de stage et des récompenses étudiantes.",
       "achievements": [],
-      "skills": ["Dotnet", "JavaScript", "SQL"]
+      "skills": ["Dotnet", "JavaScript", "SQL"],
+      "printHidden": true
     },
     {
+      "id": "sqli",
       "company": "SQLI",
       "url": "https://www.sqli.com/int-en",
       "badges": ["Stage", "Sur site"],
@@ -193,6 +201,7 @@
       "printHidden": true
     },
     {
+      "id": "xefi",
       "company": "XEFI Rouen Sud",
       "url": "https://www.xefi.fr/fr",
       "badges": ["Stage", "Sur site"],
@@ -230,6 +239,7 @@
   ],
   "sideProjects": [
     {
+      "id": "ai-agents",
       "title": "Agents IA",
       "badges": ["Privé", "Auto-hébergé"],
       "skills": [
@@ -255,6 +265,7 @@
       "end": null
     },
     {
+      "id": "tabula",
       "title": "Tabula",
       "badges": ["Privé", "Auto-hébergé"],
       "skills": [
@@ -275,6 +286,7 @@
       "end": null
     },
     {
+      "id": "dramble",
       "title": "Dramble",
       "badges": ["Privé", "Auto-hébergé"],
       "skills": [
@@ -315,6 +327,7 @@
       "end": null
     },
     {
+      "id": "cjournois-site",
       "title": "C. Journois",
       "badges": ["GNU AGPL-3.0", "Auto-hébergé"],
       "skills": ["PHP", "React", "Tailwind CSS"],

@@ -40,6 +40,7 @@ function assertEntryIds(entries: unknown[]): void {
 }
 
 const LINKEDIN_PAGE = /^\/(company|school)\/[^/]+\/$/;
+const LINKEDIN_FOLLOW_PAGE = /^\/(company|school|showcase|groups)\/[^/]+\/$/;
 const MAX_LINKEDIN_SKILLS = 100;
 const MAX_LINKEDIN_TOP_SKILLS = 5;
 
@@ -106,6 +107,29 @@ function assertLinkedInSkills(raw: unknown): void {
 	const missing = topSkills.find((skill) => !skills.includes(skill));
 	if (missing !== undefined) {
 		throw new Error(`Resume data linkedin.topSkills names a skill missing from linkedin.skills: ${missing}`);
+	}
+	if (raw.follow !== undefined) {
+		assertLinkedInFollow(raw.follow);
+	}
+}
+
+function assertLinkedInFollow(raw: unknown): void {
+	if (!Array.isArray(raw)) {
+		throw new Error('Resume data linkedin.follow must be a list');
+	}
+	for (const entry of raw) {
+		if (!isObject(entry) || typeof entry.page !== 'string' || !LINKEDIN_FOLLOW_PAGE.test(entry.page)) {
+			throw new Error(
+				`Resume data linkedin.follow has a page that is not /company/, /school/, /showcase/ or /groups/: ${JSON.stringify(isObject(entry) ? entry.page : entry)}`,
+			);
+		}
+		if (typeof entry.name !== 'string' || entry.name.trim().length === 0) {
+			throw new Error(`Resume data linkedin.follow has an entry without a name: ${entry.page}`);
+		}
+	}
+	const pages = raw.map((entry) => (entry as { page: string }).page);
+	if (new Set(pages).size !== pages.length) {
+		throw new Error('Resume data linkedin.follow lists a page twice');
 	}
 }
 

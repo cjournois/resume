@@ -68,7 +68,14 @@ describe('resume-skills-validate', () => {
 					{ id: 'lib', linkedin: { image: '/assets/projects/lib.png' } },
 					{ id: 'tool', linkedin: {} },
 				],
-				linkedin: { skills: ['A', 'B', 'C'], topSkills: ['B', 'A'] },
+				linkedin: {
+					skills: ['A', 'B', 'C'],
+					topSkills: ['B', 'A'],
+					follow: [
+						{ page: '/company/acme/', name: 'ACME' },
+						{ page: '/groups/25827/', name: 'Group' },
+					],
+				},
 			});
 		}).not.toThrow();
 	});
@@ -109,6 +116,33 @@ describe('resume-skills-validate', () => {
 			'at most 5 skills',
 		],
 		['a top skill missing from skills', skills({ skills: ['A'], topSkills: ['Z'] }), 'missing from linkedin.skills: Z'],
+		[
+			'a follow list that is not a list',
+			skills({ skills: ['A'], topSkills: [], follow: 'acme' }),
+			'follow must be a list',
+		],
+		[
+			'a follow page on a person',
+			skills({ skills: ['A'], topSkills: [], follow: [{ page: '/in/someone/', name: 'P' }] }),
+			'follow has a page that is not',
+		],
+		[
+			'a follow entry without a name',
+			skills({ skills: ['A'], topSkills: [], follow: [{ page: '/company/acme/', name: '' }] }),
+			'without a name: /company/acme/',
+		],
+		[
+			'a page followed twice',
+			skills({
+				skills: ['A'],
+				topSkills: [],
+				follow: [
+					{ page: '/company/acme/', name: 'A' },
+					{ page: '/company/acme/', name: 'B' },
+				],
+			}),
+			'lists a page twice',
+		],
 	])('should have assertResumeDataShape reject %s', (_label, overrides, message) => {
 		expect(() => {
 			assertResumeDataShape({ name: 'n', about: 'a', contact: {}, sideProjects: [], ...overrides });

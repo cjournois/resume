@@ -105,6 +105,7 @@ export interface LinkedInPage {
 export interface ResumeLinkedIn {
 	skills: string[];
 	topSkills: string[];
+	follow?: LinkedInPage[];
 }
 
 export interface ResumeData {

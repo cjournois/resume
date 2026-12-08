@@ -75,8 +75,8 @@
       "end": "2015",
       "hidden": true,
       "linkedin": {
-        "page": "/school/ensemble-scolaire-sacré-cœur/",
-        "name": "Ensemble scolaire Sacré-Cœur"
+        "page": "/company/institution-du-sacré-cœur-de-rouen/",
+        "name": "Institution du Sacré-Cœur de Rouen"
       }
     }
   ],
@@ -405,7 +405,10 @@
       "description": "Homelab sur un rack Raspberry Pi imprimé en 3D avec NAS ZFS/NFS, plus un nœud x86 Strix Halo qui sert des LLM locaux. Les nœuds démarrent sur des images OS personnalisées ; le cluster est géré en GitOps sur 12 stacks — stockage, réseau, authority, forge, platform, monitoring, genai, home, media-center, media-pipeline, public et tunnel — via un script dramble.sh personnalisé. Première version sous Kubernetes kubeadm (2019–2024), avec GitLab CE, Vaultwarden et Traefik, migrée vers k3s.",
       "url": null,
       "start": "2019",
-      "end": null
+      "end": null,
+      "linkedin": {
+        "image": "/assets/projects/dramble.jpg"
+      }
     },
     {
       "id": "cjournois-site",
@@ -438,7 +441,9 @@
       "TypeScript",
       "Node.js",
       "Recrutement et évaluation",
-      "Standards et bonnes pratiques d'ingénierie"
+      "Standards et bonnes pratiques d'ingénierie",
+      "Large Language Models (LLM)",
+      "MES"
     ],
     "topSkills": [
       "Architecture de solutions",
@@ -446,6 +451,128 @@
       "Intégration SI et legacy",
       "GenAI",
       "Retrieval-Augmented Generation (RAG)"
+    ],
+    "follow": [
+      {
+        "page": "/company/openai/",
+        "name": "OpenAI"
+      },
+      {
+        "page": "/company/gitlab-com/",
+        "name": "GitLab"
+      },
+      {
+        "page": "/company/github/",
+        "name": "GitHub"
+      },
+      {
+        "page": "/company/docker/",
+        "name": "Docker, Inc"
+      },
+      {
+        "page": "/company/amazon-web-services/",
+        "name": "Amazon Web Services (AWS)"
+      },
+      {
+        "page": "/school/cesi-officiel/",
+        "name": "CESI"
+      },
+      {
+        "page": "/school/cegep-la-pocatiere/",
+        "name": "Cégep de la Pocatière"
+      },
+      {
+        "page": "/company/assist-evolution/",
+        "name": "ASSIST EVOLUTION"
+      },
+      {
+        "page": "/company/nasa/",
+        "name": "NASA - National Aeronautics and Space Administration"
+      },
+      {
+        "page": "/company/raspberrypifoundation/",
+        "name": "Raspberry Pi Foundation"
+      },
+      {
+        "page": "/company/h-company-ai/",
+        "name": "H Company"
+      },
+      {
+        "page": "/company/fabriq-team/",
+        "name": "Fabriq"
+      },
+      {
+        "page": "/company/pelico-io/",
+        "name": "Pelico"
+      },
+      {
+        "page": "/company/parloa/",
+        "name": "Parloa"
+      },
+      {
+        "page": "/company/mistralai/",
+        "name": "Mistral"
+      },
+      {
+        "page": "/company/airbusgroup/",
+        "name": "Airbus"
+      },
+      {
+        "page": "/company/edf/",
+        "name": "EDF"
+      },
+      {
+        "page": "/company/airliquide/",
+        "name": "Air Liquide"
+      },
+      {
+        "page": "/company/michelin/",
+        "name": "Michelin"
+      },
+      {
+        "page": "/company/scaleway/",
+        "name": "Scaleway"
+      },
+      {
+        "page": "/company/cohere-ai/",
+        "name": "Cohere"
+      },
+      {
+        "page": "/company/haropaport/",
+        "name": "HAROPA PORT"
+      },
+      {
+        "page": "/company/frenchtech-normandierouen/",
+        "name": "French Tech Normandie Rouen"
+      },
+      {
+        "page": "/company/normandie-ai/",
+        "name": "Normandie.ai"
+      },
+      {
+        "page": "/groups/25827/",
+        "name": "Python Developers Community (moderated)"
+      },
+      {
+        "page": "/groups/3990648/",
+        "name": "Artificial Intelligence, Machine Learning, Data Science & Robotics"
+      },
+      {
+        "page": "/groups/7037632/",
+        "name": "📍 Tech Startup CEOs & Investors: Artificial Intelligence, Machine Learning, FinTech, SaaS, ChatGPT"
+      },
+      {
+        "page": "/groups/121615/",
+        "name": "JavaScript"
+      },
+      {
+        "page": "/groups/36867/",
+        "name": "SAP Community"
+      },
+      {
+        "page": "/groups/6821178/",
+        "name": "Kubernetes"
+      }
     ]
   }
 }

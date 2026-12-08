@@ -121,6 +121,7 @@ export interface ResumeData {
 		degree: string;
 		start: string;
 		end: string;
+		hidden?: boolean;
 	}[];
 	work: {
 		id: string;
@@ -135,6 +136,7 @@ export interface ResumeData {
 		achievements: string[];
 		skills?: string[];
 		printHidden?: boolean;
+		hidden?: boolean;
 	}[];
 	skills: {
 		section: string;

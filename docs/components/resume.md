@@ -59,6 +59,8 @@ Compression: the build writes a gzip twin (`.gz`) beside every text file that sh
 
 The print layout targets two A4 pages (`@page` in `src/globals.css`); cards flatten through `src/component/ui/resume-card.tsx`. On `beforeprint` the page title becomes `ui.json` `page.printTitle` with `{name}` as the short name (`C. Journois - Resume`), so the browser's suggested PDF file name follows the locale; `afterprint` restores the SEO title. In a view the title gets the view label appended (`C. Journois - CV - DSI / CTO`) and the printed website link shows the view URL (`cjournois.com/fr/architect`), so a PDF points back to the page it was printed from.
 
+Two flags keep a minor fact in `resume.json` without showing it: `printHidden` on a work entry keeps it on screen but off the PDF, and `hidden` on a work, education or side-project entry keeps it off both. The master still records every fact (LinkedIn mirrors the full record), so an entry is hidden, never deleted.
+
 ## Views
 
 A view is a role-specific reading of the master résumé, served at `/<locale>/<view>` (for example `/fr/architect`); `/<locale>` stays the full résumé. Job applications attach a PDF printed from a view.

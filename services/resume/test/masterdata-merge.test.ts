@@ -62,6 +62,46 @@ describe('finalizeResumeData', () => {
 		expect(data.work[0].summary).toBe('From description field');
 	});
 
+	it('should keep hidden work and education entries in the data but off the rendered resume', () => {
+		const masterdata = mergeMasterdata({});
+		const job = (id: string, hidden?: boolean) => ({
+			id,
+			company: id,
+			url: '',
+			badges: [],
+			title: 'T',
+			start: '2016',
+			end: '2016',
+			achievements: [],
+			description: 'D',
+			skills: ['Docker'],
+			hidden,
+		});
+		const payload = {
+			name: 'N',
+			about: 'A',
+			summary: 'S',
+			avatarUrl: '',
+			personalWebsiteUrl: '',
+			location: '',
+			locationLink: '',
+			initials: 'N',
+			contact: { email: 'e', tel: 't', social: [] },
+			education: [
+				{ school: 'CESI', degree: 'Master', start: '2019', end: '2022' },
+				{ school: 'Lycée', degree: 'Bac', start: '2011', end: '2015', hidden: true },
+			],
+			sideProjects: [],
+			work: [job('shown'), job('summer-job', true)],
+			skills: [],
+		} as unknown as ResumeDataSource;
+
+		const data = finalizeResumeData(payload, emptyCategoryMap, masterdata);
+
+		expect(data.work.map((w) => w.id)).toEqual(['shown']);
+		expect(data.education.map((e) => e.school)).toEqual(['CESI']);
+	});
+
 	it('should materialize flat manual skills as a synthetic side project', () => {
 		const masterdata = mergeMasterdata({});
 		const payload = {

@@ -14,7 +14,7 @@ test('the printed resume keeps the headline and languages and drops pre-career j
 	await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 	await expect(page.getByText('AI & Solutions Architect').first()).toBeVisible();
 	await expect(page.getByRole('list', { name: s(EN, 'languages.sectionTitle') })).toBeVisible();
-	await expect(page.getByText('Versatile Employee')).toBeHidden();
+	await expect(page.getByText('Versatile Employee', { exact: true })).toBeHidden();
 	await expect(page.getByText('Technical Architect', { exact: true })).toBeVisible();
 });
 

@@ -249,13 +249,14 @@ export function finalizeResumeData(
 	masterdata: ResumeMasterData,
 ): ResumeData {
 	const { manual: manualSkills, flat: flatSkills } = partitionResumeSkillsInput(payload.skills);
-	const normalizedWork = normalizeWorkSummaryFields(payload.work);
+	const normalizedWork = normalizeWorkSummaryFields(payload.work.filter((item) => !item.hidden));
 	const projectsWithManualSkills = appendSyntheticManualSkillsProject(payload.sideProjects, flatSkills);
 	const aggregation = buildSkillStats(normalizedWork, projectsWithManualSkills);
 	const scoreBySkill = scoreMapForTrackedSkills(aggregation.skillStats, aggregation.nowYear);
 
 	return {
 		...payload,
+		education: payload.education.filter((item) => !item.hidden),
 		work: normalizedWork,
 		sideProjects: projectsWithManualSkills,
 		skills: [

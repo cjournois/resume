@@ -27,9 +27,15 @@
   "education": [
     {
       "school": "CESI",
-      "degree": "Master, Informatique",
-      "start": "2019",
+      "degree": "Manager en Systèmes d'Information (niveau Master), Informatique",
+      "start": "2021",
       "end": "2022"
+    },
+    {
+      "school": "CESI",
+      "degree": "Responsable en Ingénierie des Logiciels, Informatique",
+      "start": "2019",
+      "end": "2021"
     },
     {
       "school": "Cegep de la Pocatière - CEC de Montmagny",
@@ -42,6 +48,20 @@
       "degree": "BTS, Informatique",
       "start": "2016",
       "end": "2018"
+    },
+    {
+      "school": "Campus La Châtaigneraie",
+      "degree": "Brevet d'Initiation Aéronautique, mention Très bien",
+      "start": "2017",
+      "end": "2018",
+      "hidden": true
+    },
+    {
+      "school": "Ensemble Sacred Heart",
+      "degree": "Baccalauréat Scientifique, spécialité Mathématiques",
+      "start": "2011",
+      "end": "2015",
+      "hidden": true
     }
   ],
   "work": [
@@ -168,7 +188,11 @@
       "start": "Juin 2017",
       "end": "Oct 2019",
       "description": "Différents postes durant les vacances scolaires — service client, mise en rayon.",
-      "achievements": [],
+      "achievements": [
+        "Brignais (69), juil.–oct. 2019 : employé polyvalent.",
+        "Uzès (30), juin 2018 : assistant caisses.",
+        "Nîmes (30), juin–sept. 2017 : assistant caisses."
+      ],
       "skills": [],
       "printHidden": true
     },
@@ -213,6 +237,19 @@
       "achievements": [],
       "skills": ["JavaScript"],
       "printHidden": true
+    },
+    {
+      "id": "coveris",
+      "company": "Coveris Group",
+      "url": "",
+      "badges": ["CDD", "Sur site"],
+      "title": "Opérateur de ligne",
+      "start": "Juin 2016",
+      "end": "Août 2016",
+      "description": "Opérateur de ligne de production, site d'Auneau (28).",
+      "achievements": [],
+      "skills": [],
+      "hidden": true
     }
   ],
   "skills": [
@@ -257,7 +294,11 @@
         "LLM-as-judge",
         "Docker",
         "k3s",
-        "Helm"
+        "Helm",
+        "Orchestration de workflows agentiques",
+        "LLM locaux",
+        "IA générative",
+        "Ingénierie de prompts"
       ],
       "description": "Plateforme auto-hébergée d'agents LLM autonomes sur des modèles Ollama locaux. Les agents poursuivent des objectifs en texte libre dans des sandboxes isolés, et un juge LLM teste chaque résultat avant de promouvoir la compétence dans une bibliothèque partagée. Un proxy de sortie Rust injecte les identifiants en transit et garde les secrets hors des agents. Une mémoire à récupération hybride est partagée entre toutes les sessions Claude Code. Un poste Claude Code permanent dans le cluster, piloté depuis sa propre console mobile, exécute des routines planifiées qui relisent, corrigent et ouvrent des pull requests.",
       "url": null,
@@ -290,6 +331,7 @@
       "title": "Dramble",
       "badges": ["Privé", "Auto-hébergé"],
       "skills": [
+        "Kubernetes",
         "k3s",
         "Raspberry Pi",
         "Debian",

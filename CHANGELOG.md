@@ -2,6 +2,32 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-helm-0.4.2](https://git.journois.com/cjournois/resume/compare/resume-helm-0.4.1...resume-helm-0.4.2) — 2026-12-09
+
+**Bug Fixes**
+* Update dependency helm to v4.3.3 ([9298c27](https://git.journois.com/cjournois/resume/commit/9298c279c9b25b88cb0a4707fac851c4498e8aa7))
+
+## [resume-0.16.0](https://git.journois.com/cjournois/resume/compare/resume-0.15.2...resume-0.16.0) — 2026-12-09
+
+**Bug Fixes**
+* Update dependency @cjournois/biome-config-ts to v2.1.5 ([838e9a0](https://git.journois.com/cjournois/resume/commit/838e9a054eed33de1258089744adb5e75b5bc4a1))
+* Update dependency @cjournois/eslint-config-ts to v2.1.6 ([ef849c7](https://git.journois.com/cjournois/resume/commit/ef849c7afb4b5c6c54c4860a72013aa7c00d0926))
+* Update dependency @cjournois/ui-components-ts to ^3.0.2 ([6477454](https://git.journois.com/cjournois/resume/commit/64774543edd0d361d81f2adb09b101542b35090a))
+* State the English CEFR level next to its proficiency ([9948a3b](https://git.journois.com/cjournois/resume/commit/9948a3b25b08e94fd89f236c3edea38ae7eeaf08))
+* Name the Bac school Institution du Sacré-Cœur de Rouen ([22bf560](https://git.journois.com/cjournois/resume/commit/22bf560a75a4feab7d6915a145b93c817e14c6aa))
+* State French as C2 alongside native ([1fc8b18](https://git.journois.com/cjournois/resume/commit/1fc8b184a929f8897e395462d41a98cac6004766))
+
+**Features**
+* Per-role views at /<locale>/<view> ([bc5bc8d](https://git.journois.com/cjournois/resume/commit/bc5bc8d69f2ca712568229dec025fc4b8b3b5ccd))
+* Record the career facts LinkedIn had and the resume lacked ([b11e8bf](https://git.journois.com/cjournois/resume/commit/b11e8bf3d72a8f82b5281f0be5a5ea21eb940945))
+* Carry LinkedIn pages and the curated LinkedIn skills ([98e24e5](https://git.journois.com/cjournois/resume/commit/98e24e5158eb7abaa0d24da3e75595cf5cc5980e))
+* List LinkedIn follows and fix the Bac school page ([fe02037](https://git.journois.com/cjournois/resume/commit/fe020372aef192ac4d0129ccc0c0fdbf339e97dd))
+* Mention the SAP ABAP project as a minor achievement ([04c4a17](https://git.journois.com/cjournois/resume/commit/04c4a17394514122c01292eba395ab5d112009f5))
+* Rewrite the experience bullets to one form and fewer lines ([ad9a8c5](https://git.journois.com/cjournois/resume/commit/ad9a8c52e38d922915e5de37b969398fe25d26b4))
+
+**Refactors**
+* Extend the shared vite-app tsconfig base ([bfd5ca3](https://git.journois.com/cjournois/resume/commit/bfd5ca36310009d6ba2e8a535037d1c859d61e75))
+
 ## [resume-helm-0.4.1](https://git.journois.com/cjournois/resume/compare/resume-helm-0.4.0...resume-helm-0.4.1) — 2026-12-07
 
 **Bug Fixes**

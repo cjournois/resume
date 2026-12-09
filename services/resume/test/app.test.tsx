@@ -72,7 +72,7 @@ describe('App', () => {
 		const view = await renderLoadedApp();
 
 		const list = view.getByRole('list', { name: enUi.languages.sectionTitle });
-		expect(list.textContent).toContain('French');
+		expect(list.textContent).toContain('French · Native · C2');
 		expect(list.textContent).toContain('English · Professional working proficiency · B2');
 	});
 

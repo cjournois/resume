@@ -304,7 +304,8 @@
   "languages": [
     {
       "language": "French",
-      "level": "Native"
+      "level": "Native",
+      "cefr": "C2"
     },
     {
       "language": "English",

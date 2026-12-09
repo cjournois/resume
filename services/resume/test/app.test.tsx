@@ -73,7 +73,7 @@ describe('App', () => {
 
 		const list = view.getByRole('list', { name: enUi.languages.sectionTitle });
 		expect(list.textContent).toContain('French');
-		expect(list.textContent).toContain('English · Professional working proficiency');
+		expect(list.textContent).toContain('English · Professional working proficiency · B2');
 	});
 
 	it('should prefer the stored locale over the browser language', async () => {

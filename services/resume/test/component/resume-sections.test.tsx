@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Education } from '@/component/resume/education';
 import { Header } from '@/component/resume/header';
+import { Languages } from '@/component/resume/languages';
 import { Projects } from '@/component/resume/sideProjects';
 import { Skills } from '@/component/resume/skills';
 import { WorkExperience } from '@/component/resume/work-experience';
@@ -316,5 +317,25 @@ describe('Projects', () => {
 	it('should omit the period when start is missing', () => {
 		const { container } = renderProjects({ sideProjects: [{ ...baseResumeData.sideProjects[0], start: undefined }] });
 		expect(container.textContent).not.toContain('Present');
+	});
+});
+
+describe('Languages', () => {
+	it('should append the CEFR level after the stated level', () => {
+		const { container } = render(
+			<Languages
+				languages={[{ language: 'English', level: 'Professional working proficiency', cefr: 'B2' }]}
+				sectionTitle="Languages"
+			/>,
+		);
+		expect(container.textContent).toContain('English · Professional working proficiency · B2');
+	});
+
+	it('should show the level alone when no CEFR level is given', () => {
+		const { container } = render(
+			<Languages languages={[{ language: 'French', level: 'Native' }]} sectionTitle="Languages" />,
+		);
+		expect(container.textContent).toContain('French · Native');
+		expect(container.textContent).not.toContain('Native ·');
 	});
 });

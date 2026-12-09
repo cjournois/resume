@@ -15,10 +15,14 @@ export const Languages = ({ languages, sectionTitle }: LanguagesProps) => (
 			{sectionTitle}
 		</h2>
 		<ul aria-labelledby="languages-section" className="flex flex-wrap gap-x-6 gap-y-1 text-sm print:text-[12px]">
-			{languages.map(({ language, level }) => (
+			{languages.map(({ language, level, cefr }) => (
 				<li key={language}>
 					<span className="font-semibold">{language}</span>
-					<span className="text-foreground/70"> · {level}</span>
+					<span className="text-foreground/70">
+						{' '}
+						· {level}
+						{cefr ? ` · ${cefr}` : null}
+					</span>
 				</li>
 			))}
 		</ul>

@@ -165,6 +165,7 @@ export interface ResumeData {
 	languages?: {
 		language: string;
 		level: string;
+		cefr?: string;
 	}[];
 	sideProjects: {
 		id: string;

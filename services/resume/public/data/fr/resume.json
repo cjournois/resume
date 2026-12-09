@@ -88,14 +88,12 @@
       "end": null,
       "description": "Référent technique principal d'une équipe de 10 personnes sur 3 à 4 clients grands comptes simultanés (pharmaceutique, verrerie, industrie portuaire).",
       "achievements": [
-        "Passage de la plateforme d'IA générative de l'entreprise (LLM, RAG) d'une initiative R&D interne à un service industrialisé : mémoire long et court terme sur PostgreSQL/pgvector et serveur MCP personnalisé donnant aux modèles l'accès aux sources de connaissance internes, pour réduire la perte de connaissance et accélérer l'accès à l'information.",
-        "Définition des standards d'architecture, des templates réutilisables et des pipelines CI/CD, adoptés par toute l'équipe.",
-        "Arbitrage des choix techniques sur 3 à 4 clients simultanés, et leur traduction en enjeux métier auprès des clients.",
-        "Conception et chiffrage de la migration de l'infrastructure interne, d'un serveur bare metal OVHcloud unique vers un cluster k3s dynamique sur OVHcloud Public Cloud (nœuds créés à la demande via OpenTofu, haute disponibilité).",
-        "Renforcement en cours de la sécurité réseau de l'entreprise : accès distant par VPN et filtrage DNS.",
-        "Définition des critères d'évaluation et conduite des entretiens techniques et professionnels.",
-        "Refonte des workflows de livraison de l'équipe pour tenir compte de l'évolution du rôle de développeur.",
-        "Développeur principal d'une application SAP ABAP spécifique pour un client pharmaceutique (3 mois, premier projet SAP) : suivi des temps de congélation, décongélation et stockage des produits."
+        "Industrialisé la plateforme d'IA générative de l'entreprise (LLM, RAG), initiative R&D interne devenue service en production, pour réduire la perte de connaissance et accélérer l'accès à l'information : mémoire à long et court terme sur PostgreSQL/pgvector et serveur MCP personnalisé branché sur les sources de connaissance internes.",
+        "Défini les standards d'architecture, les templates réutilisables et les pipelines CI/CD, adoptés par toute l'équipe de 10 personnes.",
+        "Conçu et chiffré la migration de l'infrastructure interne, d'un serveur bare metal OVHcloud unique vers un cluster k3s hautement disponible sur OVHcloud Public Cloud, dont OpenTofu crée les nœuds à la demande.",
+        "Arbitré les choix techniques sur 3 à 4 clients simultanés et traduit ces choix en enjeux métier auprès des clients, y compris sur une mission SAP ABAP de 3 mois pour un client pharmaceutique, comme développeur principal (premier projet SAP).",
+        "Fixé les critères d'évaluation des entretiens techniques et professionnels et mené ces entretiens ; repensé les workflows de livraison de l'équipe face à l'évolution du rôle de développeur.",
+        "Engagé le renforcement de la sécurité réseau de l'entreprise : accès distant par VPN et filtrage DNS (en cours)."
       ],
       "skills": [
         "TypeScript",
@@ -141,13 +139,12 @@
       "logo": "/assets/assist-evolution.svg",
       "start": "Jan 2021",
       "end": "Déc 2022",
-      "description": "Pilotage d'une équipe de 5 personnes sur la solution OPC UA pour la verrerie, passant d'un site pilote à un déploiement sur 20 sites.",
+      "description": "Dirigé une équipe de 5 personnes sur la solution OPC UA pour la verrerie, passée d'un site pilote à un déploiement sur 20 sites.",
       "achievements": [
-        "Mise en œuvre de la connectivité OPC UA entre des machines legacy et un MES moderne — permettant l'interopérabilité cross-vendor avec une pile OPC UA tierce.",
-        "Contribution à l'initiative de standard ouvert glass manufacturing model aux côtés de Verallia.",
-        "Missions d'intégration sur site pour un accès direct aux machines et des cycles d'itération et de test rapides.",
-        "Introduction d'ESLint, des Conventional Commits, des changelogs automatisés et des releases automatisées — découpage du monorepo en packages modulaires adoptés par toute l'équipe.",
-        "Création de dashboards Power BI pour le suivi de la facturation client et de la charge de travail."
+        "Mis en œuvre la connectivité OPC UA entre des machines legacy et un MES moderne, interopérable entre constructeurs avec une pile OPC UA tierce, puis intégrée et testée sur site avec un accès direct aux machines.",
+        "Introduit ESLint, les Conventional Commits, les changelogs automatisés et les releases automatisées, et découpé le monorepo en packages modulaires adoptés par toute l'équipe.",
+        "Contribué à l'initiative de standard ouvert glass manufacturing model aux côtés de Verallia.",
+        "Créé des dashboards Power BI pour le suivi de la facturation client et de la charge de travail."
       ],
       "skills": [
         "TypeScript",
@@ -179,10 +176,9 @@
       "logo": "/assets/assist-evolution.svg",
       "start": "Juin 2020",
       "end": "Déc 2020",
-      "description": "Reprise d'un Système d'Optimisation Machine critique en production, abandonné sans aucune passation de connaissance.",
+      "description": "Repris un Système d'Optimisation Machine critique en production, abandonné sans aucune passation de connaissance.",
       "achievements": [
-        "Rétro-ingénierie d'un moteur exécutant plus de 4 000 formules dont l'exécution était étroitement couplée au cycle de rendu du frontend.",
-        "Extraction et reconstruction en moteur frontend dédié, triplant l'adoption parmi les ingénieurs en stabilisant l'exécution et en permettant une extension maintenable."
+        "Analysé par rétro-ingénierie son moteur de plus de 4 000 formules, dont l'exécution dépendait du cycle de rendu du frontend, puis reconstruit sous forme de moteur frontend dédié : exécution stabilisée et plus simple à étendre, adoption triplée chez les ingénieurs."
       ],
       "skills": ["TypeScript", "Node.js", "React", "NoSQL", "SQL"],
       "linkedin": {
@@ -199,7 +195,7 @@
       "logo": "/assets/assist-evolution.svg",
       "start": "Oct 2019",
       "end": "Mai 2020",
-      "description": "Développement de fonctionnalités et correction de bugs sur une application de gestion des moules au sein d'une suite métier pour la fabrication de bouteilles en verre.",
+      "description": "Développé des fonctionnalités et corrigé des bugs sur une application de gestion des moules, dans une suite métier pour la fabrication de bouteilles en verre.",
       "achievements": [],
       "skills": ["TypeScript", "Node.js", "NoSQL", "SQL"],
       "linkedin": {
@@ -216,7 +212,7 @@
       "logo": "/assets/carrefour.jpeg",
       "start": "Juin 2017",
       "end": "Oct 2019",
-      "description": "Différents postes durant les vacances scolaires — service client, mise en rayon.",
+      "description": "Différents postes durant les vacances scolaires : service client, mise en rayon.",
       "achievements": [
         "Brignais (69), juil.–oct. 2019 : employé polyvalent.",
         "Uzès (30), juin 2018 : assistant caisses.",
@@ -234,7 +230,7 @@
       "logo": "/assets/cegep-de-la-pocatiere.jpeg",
       "start": "Mar 2019",
       "end": "Mai 2019",
-      "description": "Développement d'un mur interactif en WPF avec module tactile et Microsoft Kinect V2, affichant des offres de stage et des récompenses étudiantes.",
+      "description": "Développé un mur interactif en WPF avec module tactile et Microsoft Kinect V2, qui affiche des offres de stage et des récompenses étudiantes.",
       "achievements": [],
       "skills": ["Dotnet", "JavaScript", "SQL"],
       "printHidden": true,
@@ -252,7 +248,7 @@
       "logo": "/assets/sqli.jpeg",
       "start": "Jan 2018",
       "end": "Fév 2018",
-      "description": "Développement d'un POC HoloLens affichant des données de capteurs IoT en temps réel depuis un Raspberry Pi (Windows IoT) transmises via Azure, avec intégration d'un robot NAO — combinant réalité mixte, IoT et robotique en un seul prototype.",
+      "description": "Développé un POC HoloLens affichant des données de capteurs IoT en temps réel depuis un Raspberry Pi (Windows IoT), transmises via Azure, avec intégration d'un robot NAO.",
       "achievements": [],
       "skills": ["Dotnet", "Python", "SQL"],
       "printHidden": true
@@ -266,7 +262,7 @@
       "logo": "/assets/xefi.jpeg",
       "start": "Mai 2017",
       "end": "Juin 2017",
-      "description": "Réparation de matériel informatique, développement JavaScript natif et création de sites WordPress.",
+      "description": "Réparé du matériel informatique, développé en JavaScript natif et créé des sites WordPress.",
       "achievements": [],
       "skills": ["JavaScript"],
       "printHidden": true,

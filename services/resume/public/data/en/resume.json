@@ -88,14 +88,12 @@
       "end": null,
       "description": "Primary technical reference for a 10-person team across 3–4 concurrent enterprise clients (pharma, glass manufacturing, port industry).",
       "achievements": [
-        "Took the company's generative AI platform (LLM, RAG) from an internal R&D initiative to an industrialized service: long- and short-term memory on PostgreSQL/pgvector and a custom MCP server giving models access to internal knowledge sources, to reduce knowledge loss and speed up access to information.",
-        "Defined architecture standards, reusable templates and CI/CD pipelines, adopted team-wide.",
-        "Made technical trade-offs across 3 to 4 concurrent clients and translated them into business terms for client stakeholders.",
-        "Designed and costed the migration of internal infrastructure from a single OVHcloud bare-metal server to a dynamic k3s cluster on OVHcloud Public Cloud (on-demand nodes via OpenTofu, high availability).",
-        "Hardening the company's network security, in progress: VPN remote access and DNS filtering.",
-        "Defined evaluation criteria and conducted technical and professional interviews.",
-        "Redesigned the team's delivery workflows to account for the developer's evolving role.",
-        "Main developer of a custom SAP ABAP application for a pharma client (3 months, first SAP project), tracking product freezing, thawing and storage times."
+        "Industrialized the company's generative AI platform (LLM, RAG), an internal R&D initiative turned production service, to reduce knowledge loss and speed up access to information: long- and short-term memory on PostgreSQL/pgvector and a custom MCP server over internal knowledge sources.",
+        "Defined the architecture standards, reusable templates and CI/CD pipelines, adopted by the whole 10-person team.",
+        "Designed and costed the migration of internal infrastructure from a single OVHcloud bare-metal server to a highly available k3s cluster on OVHcloud Public Cloud, whose nodes OpenTofu creates on demand.",
+        "Made technical trade-offs for 3 to 4 concurrent clients and explained them to client stakeholders in business terms, including on a 3-month SAP ABAP project for a pharma client as main developer (first SAP project).",
+        "Set the evaluation criteria for technical and professional interviews and ran them; redesigned the team's delivery workflows for the developer's evolving role.",
+        "Started hardening the company's network security: VPN remote access and DNS filtering (in progress)."
       ],
       "skills": [
         "TypeScript",
@@ -143,10 +141,9 @@
       "end": "Dec 2022",
       "description": "Led a 5-person team on the glass manufacturing OPC UA solution, scaling from a single pilot to a 20-site deployment.",
       "achievements": [
-        "Implemented OPC UA connectivity between legacy machinery and a modern MES — enabling cross-vendor interoperability with a third-party OPC UA stack.",
-        "Contributed to the glass manufacturing model open standard initiative alongside Verallia.",
-        "On-site integration missions for direct machine access and rapid iteration and testing cycles.",
-        "Introduced ESLint, Conventional Commits, automated changelogs, and automated releases — split monorepo into modular packages adopted across the team.",
+        "Implemented OPC UA connectivity between legacy machines and a modern MES, interoperable across vendors with a third-party OPC UA stack, and integrated and tested it on site with direct machine access.",
+        "Introduced ESLint, Conventional Commits, automated changelogs and automated releases, and split the monorepo into modular packages adopted across the team.",
+        "Contributed to the glass manufacturing model open-standard initiative alongside Verallia.",
         "Built Power BI dashboards for client billing and workload tracking."
       ],
       "skills": [
@@ -181,8 +178,7 @@
       "end": "Dec 2020",
       "description": "Took over an abandoned production-critical Machine Optimization System without any knowledge transfer.",
       "achievements": [
-        "Reverse-engineered an engine executing 4,000+ formulas whose execution was tightly coupled to the frontend rendering cycle.",
-        "Extracted and rebuilt it as a dedicated frontend engine, tripling adoption among engineers by stabilizing execution and enabling maintainable extension."
+        "Reverse-engineered its engine of 4,000+ formulas, whose execution was tied to the frontend rendering cycle, and rebuilt it as a dedicated frontend engine: execution stabilized and easier to extend, and adoption by engineers tripled."
       ],
       "skills": ["TypeScript", "Node.js", "React", "NoSQL", "SQL"],
       "linkedin": {
@@ -216,7 +212,7 @@
       "logo": "/assets/carrefour.jpeg",
       "start": "Jun 2017",
       "end": "Oct 2019",
-      "description": "Various roles during school breaks — customer service, shelf stocking.",
+      "description": "Various roles during school breaks: customer service, shelf stocking.",
       "achievements": [
         "Brignais (69), Jul–Oct 2019: versatile employee.",
         "Uzès (30), Jun 2018: cashier assistant.",
@@ -252,7 +248,7 @@
       "logo": "/assets/sqli.jpeg",
       "start": "Jan 2018",
       "end": "Feb 2018",
-      "description": "Developed a HoloLens POC displaying live IoT sensor data from a Raspberry Pi (Windows IoT) streamed via Azure, with NAO robot integration — bridging mixed reality, IoT, and robotics in a single prototype.",
+      "description": "Developed a HoloLens POC displaying live IoT sensor data from a Raspberry Pi (Windows IoT), streamed through Azure, with NAO robot integration.",
       "achievements": [],
       "skills": ["Dotnet", "Python", "SQL"],
       "printHidden": true
@@ -266,7 +262,7 @@
       "logo": "/assets/xefi.jpeg",
       "start": "May 2017",
       "end": "Jun 2017",
-      "description": "Computer repairs, native JavaScript development, and WordPress sites.",
+      "description": "Repaired computer hardware, developed in native JavaScript and built WordPress sites.",
       "achievements": [],
       "skills": ["JavaScript"],
       "printHidden": true,

@@ -94,7 +94,8 @@
         "Conception et chiffrage de la migration de l'infrastructure interne, d'un serveur bare metal OVHcloud unique vers un cluster k3s dynamique sur OVHcloud Public Cloud (nœuds créés à la demande via OpenTofu, haute disponibilité).",
         "Renforcement en cours de la sécurité réseau de l'entreprise : accès distant par VPN et filtrage DNS.",
         "Définition des critères d'évaluation et conduite des entretiens techniques et professionnels.",
-        "Refonte des workflows de livraison de l'équipe pour tenir compte de l'évolution du rôle de développeur."
+        "Refonte des workflows de livraison de l'équipe pour tenir compte de l'évolution du rôle de développeur.",
+        "Développeur principal d'une application SAP ABAP spécifique pour un client pharmaceutique (3 mois, premier projet SAP) : suivi des temps de congélation, décongélation et stockage des produits."
       ],
       "skills": [
         "TypeScript",
@@ -123,6 +124,7 @@
         "SQL",
         "CI/CD",
         "GitLab",
+        "SAP ABAP",
         "DevOps"
       ],
       "linkedin": {

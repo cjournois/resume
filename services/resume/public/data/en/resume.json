@@ -69,15 +69,11 @@
       }
     },
     {
-      "school": "Ensemble Sacred Heart",
+      "school": "Institution du Sacré-Cœur de Rouen",
       "degree": "Scientific Baccalaureate, Mathematics major",
       "start": "2011",
       "end": "2015",
-      "hidden": true,
-      "linkedin": {
-        "page": "/company/institution-du-sacré-cœur-de-rouen/",
-        "name": "Institution du Sacré-Cœur de Rouen"
-      }
+      "hidden": true
     }
   ],
   "work": [

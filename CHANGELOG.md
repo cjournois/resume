@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.16.1](https://git.journois.com/cjournois/resume/compare/resume-0.16.0...resume-0.16.1) — 2026-12-10
+
+**Bug Fixes**
+* Update dependency @cjournois/ui-components-ts to ^3.0.3 ([d659b86](https://git.journois.com/cjournois/resume/commit/d659b86969d22b1b80e13ca3916e5d3d4c2ec75c))
+
+**Maintenance**
+* Update dev toolchain ([6c14a29](https://git.journois.com/cjournois/resume/commit/6c14a296de1f44c80b1a8c6831d9b9f4bf0cd49a))
+* Update dev toolchain ([e1cf070](https://git.journois.com/cjournois/resume/commit/e1cf0704c6feeea4ff93b36bd4ee52f5a61adc37))
+
 ## [resume-helm-0.4.2](https://git.journois.com/cjournois/resume/compare/resume-helm-0.4.1...resume-helm-0.4.2) — 2026-12-09
 
 **Bug Fixes**

@@ -22,14 +22,18 @@
           last = page;
           fetch("/_pv" + page, { keepalive: true, credentials: "omit" }).catch(() => {});
         };
-        for (const method of ["pushState", "replaceState"]) {
-          const original = history[method];
-          history[method] = function (...args) {
-            const result = original.apply(this, args);
-            report();
-            return result;
-          };
-        }
+        const { pushState, replaceState } = history;
+        history.pushState = function (...args) {
+          const result = pushState.apply(this, args);
+          report();
+          return result;
+        };
+        // A replaced entry is the same visit, e.g. the canonical / -> /en rewrite.
+        history.replaceState = function (...args) {
+          const result = replaceState.apply(this, args);
+          last = location.pathname + location.search;
+          return result;
+        };
         addEventListener("popstate", report);
       })();
     </script>

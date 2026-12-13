@@ -23,7 +23,7 @@
     "@cjournois/biome-config-ts": "2.1.5",
     "@cjournois/eslint-config-ts": "2.1.6",
     "@cjournois/tsconfig": "0.1.10",
-    "@cjournois/vite-seo-ts": "0.1.0",
+    "@cjournois/vite-seo-ts": "0.2.0",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.66.0",
     "@tailwindcss/postcss": "4.3.5",

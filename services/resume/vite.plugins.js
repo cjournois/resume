@@ -70,13 +70,14 @@ export function resumeRoutes(root, origin) {
 
 	return locales.flatMap((locale) => {
 		const resume = readJson(path.join(root, 'public/data', locale, 'resume.json'));
-		const route = (view, source) => {
+		const route = (view, source, routePath = view ? `/${locale}/${view}` : `/${locale}`) => {
 			const head = buildResumeHead(source, { origin, locale, locales, defaultLocale, view });
 			const profile = generateProfilePageStructuredData(source, head.canonicalUrl, localeToSchemaLanguage(locale));
-			return { path: view ? `/${locale}/${view}` : `/${locale}`, head: toPageHead(head, [profile]) };
+			return { path: routePath, head: toPageHead(head, [profile]), sitemap: routePath !== '/' };
 		};
 
 		return [
+			...(locale === defaultLocale ? [route(null, resume, '/')] : []),
 			route(null, resume),
 			...views[locale].map(({ id }) => {
 				const { about, summary } = readJson(path.join(viewsDir(root, locale), `${id}.json`));

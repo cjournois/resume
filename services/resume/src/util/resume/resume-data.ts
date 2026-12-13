@@ -67,9 +67,9 @@ function readDefaultLocaleFromPayload(payload: unknown): string | null {
 	return typeof locale === 'string' && locale.length > 0 ? locale : null;
 }
 
-export async function getMasterdataDefaultLocale(): Promise<string | null> {
+export async function getMasterdataDefaultLocale(fetcher: ResumeFetch = fetch): Promise<string | null> {
 	try {
-		const payload = await fetchMasterdataPayload(DEFAULT_MASTERDATA_URL);
+		const payload = await fetchMasterdataPayload(DEFAULT_MASTERDATA_URL, fetcher);
 		return readDefaultLocaleFromPayload(payload);
 	} catch {
 		return null;

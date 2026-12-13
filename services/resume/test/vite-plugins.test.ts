@@ -135,11 +135,12 @@ function jsonLd(html: string): Record<string, unknown>[] {
 }
 
 describe('resumeRoutes', () => {
-	test('gives each locale and view a route, locales first', () => {
+	test('gives the bare domain, each locale and each view a route', () => {
 		const root = packageRoot(['en', 'fr'], { resumes: RESUMES });
 		writeView(root, 'fr', 'architect', ARCHITECT);
 
 		expect(resumeRoutes(root, ORIGIN).map((route: { path: string }) => route.path)).toEqual([
+			'/',
 			'/en',
 			'/fr',
 			'/fr/architect',
@@ -159,7 +160,16 @@ describe('resumeRoutes', () => {
 		expect(fr).toContain('<meta property="og:image" content="https://cv.example.org/assets/og-image.png" />');
 		expect(fr).toContain('<meta property="og:type" content="profile" />');
 		expect(fr).not.toContain('Generic');
-		expect(readFileSync(join(root, 'dist/index.html'), 'utf8')).toBe(TEMPLATE);
+	});
+
+	test('serves the default locale at the bare domain, canonical to it and out of the sitemap', async () => {
+		const root = await siteBuild({ masterdataLocale: 'fr' });
+		const home = page(root, '');
+
+		expect(home).toContain('<html lang="fr">');
+		expect(home).toContain('<link rel="canonical" href="https://cv.example.org/fr" />');
+		expect(jsonLd(home)[0]).toMatchObject({ url: 'https://cv.example.org/fr' });
+		expect(readFileSync(join(root, 'dist/sitemap.xml'), 'utf8').match(/<loc>/g)).toHaveLength(2);
 	});
 
 	test('escapes resume text in the English head', async () => {

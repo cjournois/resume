@@ -12,6 +12,10 @@ describe('prerender', () => {
 		expect(html).toContain('href="https://github.com/cjournois"');
 	});
 
+	it('should render the default locale for the bare domain', async () => {
+		expect(await render('/')).toBe(await render('/en'));
+	});
+
 	it('should render a view with its own headline', async () => {
 		const html = await render('/fr/architect');
 

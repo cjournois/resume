@@ -40,6 +40,14 @@ test('/en carries the resume body and one ProfilePage for crawlers that skip Jav
 	expect(jsonLd[0].mainEntity.sameAs).toContain('https://github.com/cjournois');
 });
 
+test('the bare domain serves the default resume, canonical to its locale', async ({ request }) => {
+	const html = await (await request.get('/', { maxRedirects: 0 })).text();
+
+	expect(html).toContain('<link rel="canonical" href="https://cjournois.com/en" />');
+	expect(html).toContain('id="resume-name">Corentin Journois</h1>');
+	expect(html).toContain('application/ld+json');
+});
+
 test('the sitemap lists the locales but no view', async ({ request }) => {
 	const sitemap = await (await request.get('/sitemap.xml')).text();
 

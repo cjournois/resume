@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import App from '@/app';
+import { getResumeLocales, resolveResumeLocale } from '@/util/locale/locales';
+import { getMasterdataDefaultLocale } from '@/util/resume';
 import { loadInitialRoute } from '@/util/resume/initial-route';
 
 const PUBLIC_DIR = fileURLToPath(new URL('../public', import.meta.url));
@@ -16,8 +18,21 @@ export async function readPublicFile(url: string): Promise<Response> {
 	}
 }
 
+async function defaultLocalePath(): Promise<string> {
+	const masterdataDefault = await getMasterdataDefaultLocale(readPublicFile);
+	const locale = resolveResumeLocale({
+		locales: getResumeLocales(),
+		fromPath: null,
+		fromStorage: null,
+		masterdataDefault,
+		useBrowser: false,
+	});
+	return `/${locale}`;
+}
+
 export async function render(pathname: string): Promise<string> {
-	const initial = await loadInitialRoute(pathname, readPublicFile);
+	const route = pathname === '/' ? await defaultLocalePath() : pathname;
+	const initial = await loadInitialRoute(route, readPublicFile);
 	if (!initial) {
 		throw new Error(`${pathname} is not a resume route`);
 	}

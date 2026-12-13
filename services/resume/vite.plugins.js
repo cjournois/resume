@@ -150,7 +150,11 @@ export function resumeVitePlugins(options = {}) {
 		react(),
 		copyPublicStaticToDist(root),
 		resumeLocalesPlugin(root),
-		...seo({ siteUrl, routes: (origin) => resumeRoutes(root, origin) }),
+		...seo({
+			siteUrl,
+			ssrEntry: path.join(root, 'src/prerender.tsx'),
+			routes: (origin) => resumeRoutes(root, origin),
+		}),
 		precompress(),
 	];
 }

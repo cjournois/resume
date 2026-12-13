@@ -11,6 +11,8 @@ import { isObject } from './resume-skills-validate';
 import { assertResumeUiPayload } from './resume-ui-validate';
 import { applyResumeView, assertResumeViewPayload } from './resume-view';
 
+export type ResumeFetch = (url: string) => Promise<Response>;
+
 const DEFAULT_LOCALE = 'en';
 const DEFAULT_MASTERDATA_URL = '/data/masterdata.json';
 
@@ -22,13 +24,13 @@ export function resetResumeDataLoadCaches(): void {
 	masterdataPayloadCache.clear();
 }
 
-async function fetchMasterdataPayload(masterdataUrl: string): Promise<unknown> {
+async function fetchMasterdataPayload(masterdataUrl: string, fetcher: ResumeFetch = fetch): Promise<unknown> {
 	const cached = masterdataPayloadCache.get(masterdataUrl);
 	if (cached) {
 		return cached;
 	}
 	const next = (async () => {
-		const response = await fetch(masterdataUrl);
+		const response = await fetcher(masterdataUrl);
 		if (!response.ok) {
 			throw new Error(`Failed to load masterdata from ${masterdataUrl}`);
 		}
@@ -78,12 +80,13 @@ async function fetchLocaleJsonWithFallback(
 	locale: string,
 	urlFor: (locale: string) => string,
 	label: string,
+	fetcher: ResumeFetch,
 ): Promise<unknown> {
 	const primary = urlFor(locale);
 	const fallback = urlFor(DEFAULT_LOCALE);
-	let response = await fetch(primary);
+	let response = await fetcher(primary);
 	if (!response.ok && primary !== fallback) {
-		response = await fetch(fallback);
+		response = await fetcher(fallback);
 	}
 	if (!response.ok) {
 		throw new Error(`Failed to load ${label} from ${primary}${primary !== fallback ? ` or ${fallback}` : ''}`);
@@ -91,20 +94,24 @@ async function fetchLocaleJsonWithFallback(
 	return response.json();
 }
 
-async function fetchSkillsCategoryMapWithFallback(locale: string): Promise<SkillsCategoryMap[]> {
-	const payload = await fetchLocaleJsonWithFallback(locale, skillsCategoryMapUrl, 'skills category map');
+async function fetchSkillsCategoryMapWithFallback(locale: string, fetcher: ResumeFetch): Promise<SkillsCategoryMap[]> {
+	const payload = await fetchLocaleJsonWithFallback(locale, skillsCategoryMapUrl, 'skills category map', fetcher);
 	assertSkillsCategoryMapShape(payload);
 	return payload;
 }
 
-export function loadResumeDataForLocale(locale: string, view?: string | null): Promise<ResumeData> {
-	const master = loadMasterResumeData(locale);
+export function loadResumeDataForLocale(
+	locale: string,
+	view?: string | null,
+	fetcher: ResumeFetch = fetch,
+): Promise<ResumeData> {
+	const master = loadMasterResumeData(locale, fetcher);
 	if (!view || !isResumeView(locale, view)) {
 		return master;
 	}
 	const viewUrl = resumeViewUrl(locale, view);
 	return getOrCreateResumeCachePromise(`${viewUrl}|${DEFAULT_MASTERDATA_URL}`, DEFAULT_MASTERDATA_URL, async () => {
-		const [data, response] = await Promise.all([master, fetch(viewUrl)]);
+		const [data, response] = await Promise.all([master, fetcher(viewUrl)]);
 		if (!response.ok) {
 			throw new Error(`Failed to load the resume view from ${viewUrl}`);
 		}
@@ -113,15 +120,15 @@ export function loadResumeDataForLocale(locale: string, view?: string | null): P
 	});
 }
 
-function loadMasterResumeData(locale: string): Promise<ResumeData> {
+function loadMasterResumeData(locale: string, fetcher: ResumeFetch): Promise<ResumeData> {
 	const resumeUrl = resumeDataUrl(locale);
 	const cacheKey = `${resumeUrl}|locale:${locale}|${DEFAULT_MASTERDATA_URL}`;
 	return getOrCreateResumeCachePromise(cacheKey, DEFAULT_MASTERDATA_URL, async () => {
 		const [resumeResponse, masterdataPayload, skillsCategoryMap, uiRaw] = await Promise.all([
-			fetch(resumeUrl),
-			fetchMasterdataPayload(DEFAULT_MASTERDATA_URL),
-			fetchSkillsCategoryMapWithFallback(locale),
-			fetchLocaleJsonWithFallback(locale, uiStringsUrl, 'UI strings'),
+			fetcher(resumeUrl),
+			fetchMasterdataPayload(DEFAULT_MASTERDATA_URL, fetcher),
+			fetchSkillsCategoryMapWithFallback(locale, fetcher),
+			fetchLocaleJsonWithFallback(locale, uiStringsUrl, 'UI strings', fetcher),
 		]);
 
 		if (!resumeResponse.ok) {

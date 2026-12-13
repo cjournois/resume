@@ -27,6 +27,19 @@ test('/fr/architect serves the view head, kept out of the index', async ({ reque
 	expect(html).not.toContain('index, follow');
 });
 
+test('/en carries the resume body and one ProfilePage for crawlers that skip JavaScript', async ({ request }) => {
+	const html = await (await request.get('/en')).text();
+	const jsonLd = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/g)].map((match) =>
+		JSON.parse(match[1] ?? ''),
+	);
+
+	expect(html).toContain('id="resume-name">Corentin Journois</h1>');
+	expect(html).toContain('where all my code lives');
+	expect(jsonLd).toHaveLength(1);
+	expect(jsonLd[0]['@type']).toBe('ProfilePage');
+	expect(jsonLd[0].mainEntity.sameAs).toContain('https://github.com/cjournois');
+});
+
 test('the sitemap lists the locales but no view', async ({ request }) => {
 	const sitemap = await (await request.get('/sitemap.xml')).text();
 

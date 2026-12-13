@@ -18,7 +18,8 @@ React + Vite single-page résumé site. Multi-locale, fully static. Production i
 | `public/data/<locale>/resume.json` | Per-locale content (the master); discovered at build time |
 | `public/data/<locale>/views/<view>.json` | Per-role views of the master; discovered at build time |
 | `vite.config.js` | Build config |
-| `vite.plugins.js` | Locale and view enumeration (`virtual:resume-locales`), sitemap, robots, per-locale and per-view heads, asset copy |
+| `vite.plugins.js` | Locale and view enumeration (`virtual:resume-locales`), asset copy, and the route list (`resumeRoutes`) handed to `@cjournois/vite-seo-ts`, which writes the per-locale and per-view pages, sitemap, robots and `.gz` twins |
+| `src/prerender.tsx` | Build-time SSR entry: renders each route's body for the prerendered pages |
 | `Containerfile` | Multi-stage: Vite build → nginx |
 | `postcss.config.js`, `src/globals.css` | Styling pipeline (Tailwind v4 theme lives in `globals.css`) |
 | `eslint.config.js`, `biome.json` | Lint configs (`bun run lint` runs Biome, then ESLint) |
@@ -46,6 +47,12 @@ Run via the root justfile (`just lint`, `just test`, `just build` — each itera
 |---|---|
 | `dist/` | Vite build output (includes `sitemap.xml`, `robots.txt`, `<locale>/index.html`, `<locale>/<view>/index.html`, `public/data/*`, assets, and a `.gz` twin of each text file) |
 | Container image | `registry.journois.com/cjournois/resume:latest` |
+
+## Static HTML for crawlers
+
+AI crawlers such as GPTBot, ClaudeBot and PerplexityBot do not run JavaScript, so every prerendered page (`/<locale>`, `/<locale>/<view>`) carries its full résumé body. `src/prerender.tsx` renders `<App>` at build time with data read from `public/`, using the same loader as the browser (`loadInitialRoute` with a file-reading fetch). `src/mount.tsx` then calls `hydrateRoot` when `#root` already has markup and `createRoot` otherwise (dev server, `/`). A data failure falls back to a client render. `test/mount.test.tsx` hydrates real prerendered markup and fails on any hydration error, so server and client render must stay deterministic: read `window`/`localStorage` only in effects.
+
+Each prerendered page also carries one schema.org `ProfilePage` JSON-LD whose `mainEntity` is the `Person`, with `sameAs` set to every `contact.social` URL (`src/util/seo/structured-data.ts`). It is built at build time only, from the raw `resume.json` (whose flat `skills` list becomes `knowsAbout`). The client injects none, so a page never carries two. No `llms.txt` or Markdown twin is published, since no major crawler is shown to read them.
 
 ## Runtime shape
 

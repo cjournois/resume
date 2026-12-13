@@ -8,6 +8,7 @@ import {
 } from '@/util/locale/locales';
 import { RESUME_LOCALE_STORAGE_KEY, readLocalStorageString, writeLocalStorageString } from '@/util/prefs/resume-prefs';
 import { getMasterdataDefaultLocale, loadResumeDataForLocale } from '@/util/resume';
+import type { InitialResumeRoute } from '@/util/resume/initial-route';
 import { applyResumeSeo } from '@/util/seo';
 import type { ResumeData } from '@/util/types';
 
@@ -27,13 +28,22 @@ function loadErrorMessage(error: unknown): string {
 	return error instanceof Error ? error.message : 'Failed to load resume data.';
 }
 
-export const ResumeDataProvider = ({ children }: { readonly children: ReactNode }) => {
-	const [resumeData, setResumeData] = useState<ResumeData | null>(null);
+export const ResumeDataProvider = ({
+	children,
+	initial,
+}: {
+	readonly children: ReactNode;
+	readonly initial?: InitialResumeRoute;
+}) => {
+	const [resumeData, setResumeData] = useState<ResumeData | null>(initial?.data ?? null);
 	const [loadingError, setLoadingError] = useState<string | null>(null);
-	const [locale, setLocaleState] = useState<string | null>(null);
-	const [view, setViewState] = useState<string | null>(null);
+	const [locale, setLocaleState] = useState<string | null>(initial?.locale ?? null);
+	const [view, setViewState] = useState<string | null>(initial?.view ?? null);
 	const hreflangDefaultRef = useRef('en');
-	const routeRef = useRef<{ locale: string | null; view: string | null }>({ locale: null, view: null });
+	const routeRef = useRef<{ locale: string | null; view: string | null }>({
+		locale: initial?.locale ?? null,
+		view: initial?.view ?? null,
+	});
 
 	const locales = useMemo(() => getResumeLocales(), []);
 

@@ -1,6 +1,7 @@
 export {
 	getMasterdataDefaultLocale,
 	loadResumeDataForLocale,
+	type ResumeFetch,
 	resetResumeDataLoadCaches,
 } from './resume-data';
 export {

@@ -48,7 +48,7 @@ Dev server: `cd services/resume && bun start`. There is no root `start` / `dev` 
 
 ## Build-time configuration
 
-`VITE_SITE_URL` is required for the Vite plugins to emit `sitemap.xml`, `robots.txt` and the per-locale `dist/<locale>/index.html` heads; without it they are skipped. The `Containerfile` defaults it to `https://cjournois.com`, since CI passes no build args; local builds read it from `.env`. The static heads and the client-side SEO both come from `src/util/seo/resume-head.ts`.
+`VITE_SITE_URL` is required for the Vite plugins to emit `sitemap.xml`, `robots.txt` and the per-locale `dist/<locale>/index.html` heads; without it they are skipped. The `Containerfile` defaults it to `https://cjournois.com`, since CI passes no build args; local builds read it from `.env`. The static heads and the client-side SEO both come from `src/util/seo/resume-head.ts`; `@cjournois/vite-seo-ts` writes the pages from `resumeRoutes` in `vite.plugins.js`, with the ProfilePage JSON-LD only in that static HTML. Each page's body is server-rendered by `src/prerender.tsx` and hydrated by `src/mount.tsx`, so render code must not read `window` or `localStorage` outside effects.
 
 Locales are read at build time from `services/resume/public/data/*/resume.json` — adding a folder under `public/data/<code>/` is the only step needed to expose a new locale.
 

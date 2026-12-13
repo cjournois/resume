@@ -5,4 +5,4 @@ import '@/globals.css';
 import '@cjournois/ui-components-ts/styles.css';
 import '@/brand.css';
 
-mountApp(document.getElementById('root'));
+void mountApp(document.getElementById('root'));

@@ -15,6 +15,7 @@
         "@cjournois/biome-config-ts": "2.1.5",
         "@cjournois/eslint-config-ts": "2.1.6",
         "@cjournois/tsconfig": "0.1.10",
+        "@cjournois/vite-seo-ts": "0.1.0",
         "@eslint/js": "10.0.1",
         "@playwright/test": "1.66.0",
         "@tailwindcss/postcss": "4.3.5",
@@ -109,6 +110,8 @@
     "@cjournois/tsconfig": ["@cjournois/tsconfig@0.1.10", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Ftsconfig/-/0.1.10/tsconfig-0.1.10.tgz", { "peerDependencies": { "typescript": "^6.0.0" } }, "sha512-ToXYTcOuJwAp7fCu1X2NU/9sCWSleMEWdKjJQ4aVDAcOPnmdhEvfZ+7smXC0R7+LaS+eBalWBwt3agMMmwQPCg=="],
 
     "@cjournois/ui-components-ts": ["@cjournois/ui-components-ts@3.0.4", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fui-components-ts/-/3.0.4/ui-components-ts-3.0.4.tgz", { "dependencies": { "@base-ui/react": "1.9.0" }, "peerDependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" } }, "sha512-ZId7BNE1xW+tR1hC88GrOAKgwZcHULvtF7+2poGgikdQiYLCgXLg2WhtvKPSj/yivUaZI+B9/UrCVubFujUIjA=="],
+
+    "@cjournois/vite-seo-ts": ["@cjournois/vite-seo-ts@0.1.0", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fvite-seo-ts/-/0.1.0/vite-seo-ts-0.1.0.tgz", { "peerDependencies": { "vite": "^8.0.0" } }, "sha512-7Watpx7yXnieTaAnnrk7M/yGHvwrYkzW+ayNBkORk51M+ejUOdD0AiJnwSfpEg3G75MfvqUYVIywh7ADcF6U8w=="],
 
     "@eslint-community/eslint-utils": ["@eslint-community/eslint-utils@4.10.1", "", { "dependencies": { "eslint-visitor-keys": "^3.4.3" }, "peerDependencies": { "eslint": "^6.0.0 || ^7.0.0 || >=8.0.0" } }, "sha512-cuadcxVFE8sDK6iWJbs8Sn0av2Nrh2QSGQhVlBW9AaAHqHwjWsZHT8LJ4hFGPh7ASBV2deFdM7H/DPjulmh8rg=="],
 

@@ -10,7 +10,7 @@ Each prerendered page head carries one ProfilePage JSON-LD, built by the shared 
 
 1. Add `@cjournois/vite-seo-ts` `0.1.0`. `vite.plugins.js` keeps `virtual:resume-locales` and the data copy, and replaces the sitemap, robots, locale heads and precompress code with `seo()` + `precompress()`.
 2. `structured-data.ts`: one `generateProfilePageStructuredData` (ProfilePage → Person with `sameAs`); drop the WebPage duplicate and the placeholder fields.
-3. `resume-head.ts` maps to the package `PageHead` (with `jsonLd`). The client `upsertJsonLd` replaces the static `script[data-seo]` instead of adding a second one.
+3. `resume-head.ts` maps to the package `PageHead` (with `jsonLd`). JSON-LD is build-only, generated from the raw `resume.json` (its flat `skills` list feeds `knowsAbout`); the client no longer injects any, so a page has exactly one.
 
 ## Verification
 

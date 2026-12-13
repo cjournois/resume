@@ -1,94 +1,65 @@
-import { primaryResumeSummary } from '@/util/resume';
-import type { ResumeData } from '@/util/types';
+import { primaryResumeSummary } from '../resume/resume-summary';
+import type { ResumeData } from '../types';
 
-function generatePersonStructuredData(resumeData: ResumeData) {
-	const description = primaryResumeSummary(resumeData);
+export type ProfileSource = Pick<
+	ResumeData,
+	| 'name'
+	| 'initials'
+	| 'about'
+	| 'summary'
+	| 'avatarUrl'
+	| 'personalWebsiteUrl'
+	| 'location'
+	| 'contact'
+	| 'work'
+	| 'education'
+> & { readonly skills?: unknown };
+
+function skillName(entry: unknown): string[] {
+	if (typeof entry === 'string') {
+		return [entry];
+	}
+	if (typeof entry === 'object' && entry !== null && 'items' in entry && Array.isArray(entry.items)) {
+		return entry.items.flatMap((item: unknown) =>
+			typeof item === 'object' && item !== null && 'name' in item && typeof item.name === 'string' ? [item.name] : [],
+		);
+	}
+	return [];
+}
+
+function knowsAbout(skills: unknown): string[] {
+	return Array.isArray(skills) ? [...new Set(skills.flatMap(skillName))] : [];
+}
+
+function generatePerson(resume: ProfileSource) {
+	const current = resume.work.find((job) => !job.hidden);
+	const skills = knowsAbout(resume.skills);
 
 	return {
-		'@context': 'https://schema.org',
 		'@type': 'Person',
-		name: resumeData.name,
-		alternateName: resumeData.initials,
-		description,
-		url: resumeData.personalWebsiteUrl,
-		image: resumeData.avatarUrl,
-		sameAs: resumeData.contact.social.map((social) => social.url),
-		address: {
-			'@type': 'Place',
-			name: resumeData.location,
-		},
-		contactPoint: {
-			'@type': 'ContactPoint',
-			email: resumeData.contact.email,
-			telephone: resumeData.contact.tel,
-			contactType: 'personal',
-		},
-		jobTitle: resumeData.work.length > 0 ? resumeData.work[0].title : resumeData.about,
-		worksFor:
-			resumeData.work.length > 0
-				? {
-						'@type': 'Organization',
-						name: resumeData.work[0].company,
-						url: resumeData.work[0].url,
-					}
-				: undefined,
-		alumniOf: resumeData.education.map((edu) => ({
-			'@type': 'EducationalOrganization',
-			name: edu.school,
-		})),
-		hasOccupation: resumeData.work.map((job) => ({
-			'@type': 'Occupation',
-			name: job.title,
-			occupationLocation: {
-				'@type': 'Place',
-				name: resumeData.location,
-			},
-			occupationalCategory: 'Software Engineering',
-			estimatedSalary: {
-				'@type': 'MonetaryAmountDistribution',
-				name: 'Professional software engineer',
-			},
-		})),
-		knowsAbout: resumeData.skills.flatMap((skillSection) => skillSection.items.map((skillItem) => skillItem.name)),
+		name: resume.name,
+		alternateName: resume.initials,
+		description: primaryResumeSummary(resume),
+		jobTitle: resume.about,
+		url: resume.personalWebsiteUrl,
+		image: resume.avatarUrl,
+		email: resume.contact.email || undefined,
+		sameAs: resume.contact.social.map((social) => social.url),
+		address: { '@type': 'Place', name: resume.location },
+		worksFor: current ? { '@type': 'Organization', name: current.company, url: current.url } : undefined,
+		alumniOf: resume.education
+			.filter((edu) => !edu.hidden)
+			.map((edu) => ({ '@type': 'EducationalOrganization', name: edu.school })),
+		knowsAbout: skills.length > 0 ? skills : undefined,
 	};
 }
 
-export function generateWebPageStructuredData(resumeData: ResumeData, inLanguage: string) {
-	const websiteUrl = resumeData.personalWebsiteUrl;
-	const description = primaryResumeSummary(resumeData);
-
-	return {
-		'@context': 'https://schema.org',
-		'@type': 'WebPage',
-		name: `${resumeData.name} - Resume`,
-		description,
-		url: websiteUrl,
-		inLanguage,
-		isPartOf: {
-			'@type': 'WebSite',
-			name: `${resumeData.name}'s Professional Resume`,
-			url: websiteUrl,
-		},
-		about: {
-			'@type': 'Person',
-			name: resumeData.name,
-		},
-		mainEntity: generatePersonStructuredData(resumeData),
-	};
-}
-
-export function generateResumeStructuredData(resumeData: ResumeData) {
-	const person = generatePersonStructuredData(resumeData);
-	const websiteUrl = resumeData.personalWebsiteUrl;
-	const body = primaryResumeSummary(resumeData);
-
+export function generateProfilePageStructuredData(resume: ProfileSource, pageUrl: string, inLanguage: string) {
 	return {
 		'@context': 'https://schema.org',
 		'@type': 'ProfilePage',
-		mainEntity: person,
-		about: person,
-		name: `${resumeData.name} - Professional Resume`,
-		description: `Professional resume and portfolio of ${resumeData.name}. ${body}`,
-		url: websiteUrl,
+		url: pageUrl,
+		inLanguage,
+		mainEntity: generatePerson(resume),
 	};
 }

@@ -29,6 +29,7 @@ the static HTML. The page visibly states the self-hosted forge and links GitHub.
 | llms.txt, Markdown twins, rel=me | Not built | Google ignores them ([AI features](https://developers.google.com/search/docs/appearance/ai-features)), and there is no verified evidence that another major crawler reads them |
 | robots.txt | Unchanged allow-all | Already admits OAI-SearchBot ([OpenAI bots](https://developers.openai.com/api/docs/bots)) |
 | Person/ProfilePage builders in the library | Not now | 0.1.0 `jsonLd` accepts any object, and resume is the only Person consumer. Extract them once a second site needs them |
+| JSON-LD source | Build only, from raw `resume.json`; the client injects none | Crawlers read each URL's static HTML. One source avoids two diverging copies, and the config bundler cannot load the client's merge code (aliases, virtual module) |
 | Client start | `hydrateRoot` over prerendered markup, `createRoot` otherwise | Keeps the static body on screen with no flash of the loading state |
 
 ## Phases

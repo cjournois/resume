@@ -38,7 +38,6 @@ const resumeData: ResumeData = {
 };
 
 const baseSeoOptions = {
-	schemaLanguage: 'en-US',
 	locale: 'en',
 	locales: ['en', 'fr'] as const,
 	defaultLocale: 'en',
@@ -100,11 +99,14 @@ describe('applyResumeSeo', () => {
 		expect(alternates).toHaveLength(3);
 	});
 
-	it('should inject Person and WebPage JSON-LD script tags', () => {
+	it('should leave the JSON-LD baked into the page alone', () => {
+		document.head.innerHTML = '<script type="application/ld+json" data-seo>{"@type":"ProfilePage"}</script>';
+
 		applyResumeSeo(resumeData, baseSeoOptions);
 
-		expect(document.querySelector('script#resume-structured-data')).not.toBeNull();
-		expect(document.querySelector('script#webpage-structured-data')).not.toBeNull();
+		const scripts = document.querySelectorAll('script[type="application/ld+json"]');
+		expect(scripts).toHaveLength(1);
+		expect(scripts[0]?.textContent).toBe('{"@type":"ProfilePage"}');
 	});
 
 	it('should point og:image and twitter:image at the shared card, not the avatar', () => {

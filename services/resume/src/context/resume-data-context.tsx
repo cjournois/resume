@@ -2,7 +2,6 @@ import { createContext, type ReactNode, useCallback, useContext, useEffect, useM
 import {
 	getResumeLocales,
 	isResumeView,
-	localeToSchemaLanguage,
 	parseResumePathname,
 	pathnameFor,
 	resolveResumeLocale,
@@ -42,7 +41,6 @@ export const ResumeDataProvider = ({ children }: { readonly children: ReactNode 
 		(nextLocale: string, nextView: string | null, data: ResumeData, hreflangDefaultLocale: string) => {
 			document.documentElement.lang = nextLocale;
 			applyResumeSeo(data, {
-				schemaLanguage: localeToSchemaLanguage(nextLocale),
 				locale: nextLocale,
 				locales,
 				defaultLocale: hreflangDefaultLocale,

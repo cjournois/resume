@@ -1,11 +1,9 @@
 import type { ResumeData } from '@/util/types';
 import { resolveSiteOrigin } from './canonical-url';
-import { upsertCanonical, upsertJsonLd, upsertMeta } from './document-head';
+import { upsertCanonical, upsertMeta } from './document-head';
 import { buildResumeHead, type ResumeHeadAlternate } from './resume-head';
-import { generateResumeStructuredData, generateWebPageStructuredData } from './structured-data';
 
 export interface ApplyResumeSeoOptions {
-	readonly schemaLanguage: string;
 	readonly locale: string;
 	readonly locales: readonly string[];
 	readonly defaultLocale: string;
@@ -13,8 +11,6 @@ export interface ApplyResumeSeoOptions {
 }
 
 const SITE_NAME = 'Portfolio';
-const RESUME_JSON_LD_ID = 'resume-structured-data';
-const WEBPAGE_JSON_LD_ID = 'webpage-structured-data';
 
 function setHreflangAlternates(alternates: readonly ResumeHeadAlternate[]): void {
 	for (const el of document.head.querySelectorAll('link[rel="alternate"][hreflang]')) {
@@ -44,7 +40,7 @@ function setOpenGraphLocaleAlternates(alternates: readonly string[]): void {
 }
 
 export function applyResumeSeo(resumeData: ResumeData, options: ApplyResumeSeoOptions): void {
-	const { schemaLanguage, locale, locales, defaultLocale, view } = options;
+	const { locale, locales, defaultLocale, view } = options;
 	const head = buildResumeHead(resumeData, { origin: resolveSiteOrigin(), locale, locales, defaultLocale, view });
 
 	document.title = head.title;
@@ -71,7 +67,4 @@ export function applyResumeSeo(resumeData: ResumeData, options: ApplyResumeSeoOp
 	upsertMeta('meta[name="twitter:title"]', { name: 'twitter:title', content: head.title });
 	upsertMeta('meta[name="twitter:description"]', { name: 'twitter:description', content: head.description });
 	upsertMeta('meta[name="twitter:image"]', { name: 'twitter:image', content: head.ogImage });
-
-	upsertJsonLd(RESUME_JSON_LD_ID, generateResumeStructuredData(resumeData));
-	upsertJsonLd(WEBPAGE_JSON_LD_ID, generateWebPageStructuredData(resumeData, schemaLanguage));
 }

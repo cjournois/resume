@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it } from 'bun:test';
+import { headToHtml } from '@cjournois/vite-seo-ts';
 import { JSDOM } from 'jsdom';
 import { applyResumeSeo } from '@/util/seo';
-import { buildResumeHead, resumeHeadToHtml } from '@/util/seo/resume-head';
+import { buildResumeHead, toPageHead } from '@/util/seo/resume-head';
 import type { ResumeData } from '@/util/types';
 import raw from '../public/data/fr/resume.json';
 import { mockResumeUi } from './mock-resume-ui';
@@ -50,10 +51,10 @@ describe('resume head', () => {
 	it('should make the client head match the head baked into the build', () => {
 		process.env.VITE_SITE_URL = 'https://cjournois.com';
 		const baked = new JSDOM(
-			`<html><head>${resumeHeadToHtml(buildResumeHead(resumeData, { origin: 'https://cjournois.com', ...options }))}</head></html>`,
+			`<html><head>${headToHtml(toPageHead(buildResumeHead(resumeData, { origin: 'https://cjournois.com', ...options }), []))}</head></html>`,
 		).window.document;
 
-		applyResumeSeo(resumeData, { schemaLanguage: 'fr-FR', ...options });
+		applyResumeSeo(resumeData, options);
 
 		expect(headSnapshot(document.head, document.title)).toEqual(headSnapshot(baked.head, baked.title));
 		expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://cjournois.com/fr');
@@ -63,10 +64,10 @@ describe('resume head', () => {
 		process.env.VITE_SITE_URL = 'https://cjournois.com';
 		const viewOptions = { ...options, view: 'architect' };
 		const baked = new JSDOM(
-			`<html><head>${resumeHeadToHtml(buildResumeHead(resumeData, { origin: 'https://cjournois.com', ...viewOptions }))}</head></html>`,
+			`<html><head>${headToHtml(toPageHead(buildResumeHead(resumeData, { origin: 'https://cjournois.com', ...viewOptions }), []))}</head></html>`,
 		).window.document;
 
-		applyResumeSeo(resumeData, { schemaLanguage: 'fr-FR', ...viewOptions });
+		applyResumeSeo(resumeData, viewOptions);
 
 		expect(headSnapshot(document.head, document.title)).toEqual(headSnapshot(baked.head, baked.title));
 		const robots = (doc: Document) => doc.querySelector('meta[name="robots"]')?.getAttribute('content');
@@ -81,7 +82,7 @@ describe('resume head', () => {
 	it('should fall back to the page origin when no site URL is configured', () => {
 		delete process.env.VITE_SITE_URL;
 
-		applyResumeSeo(resumeData, { schemaLanguage: 'fr-FR', ...options });
+		applyResumeSeo(resumeData, options);
 
 		expect(document.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBe(
 			'https://resume.example.com/assets/og-image.png',
@@ -94,7 +95,7 @@ describe('resume head', () => {
 			{ origin: 'https://cv.example.org', locale: 'en', locales: ['en'], defaultLocale: 'en' },
 		);
 
-		const html = resumeHeadToHtml(head, '');
+		const html = headToHtml(toPageHead(head, []), '');
 
 		expect(html).toContain('<title>&lt;A&amp;B&gt; | &quot;x&quot;</title>');
 		expect(html).toContain('<meta name="description" content="it&#39;s" />');

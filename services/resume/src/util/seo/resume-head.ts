@@ -1,3 +1,4 @@
+import type { PageHead } from '@cjournois/vite-seo-ts';
 import type { ResumeData } from '@/util/types';
 import { localeToSchemaLanguage } from '../locale/schema-language';
 import { primaryResumeSummary } from '../resume/resume-summary';
@@ -66,39 +67,18 @@ export function buildResumeHead(resume: ResumeHeadSource, options: ResumeHeadOpt
 	};
 }
 
-function escapeHtml(text: string): string {
-	return text
-		.replace(/&/g, '&amp;')
-		.replace(/</g, '&lt;')
-		.replace(/>/g, '&gt;')
-		.replace(/"/g, '&quot;')
-		.replace(/'/g, '&#39;');
-}
-
-export function resumeHeadToHtml(head: ResumeHead, indent = '    '): string {
-	const meta = (key: 'name' | 'property', name: string, content: string) =>
-		`<meta ${key}="${name}" content="${escapeHtml(content)}" />`;
-
-	const lines = [
-		`<title>${escapeHtml(head.title)}</title>`,
-		meta('name', 'description', head.description),
-		meta('name', 'author', head.author),
-		...(head.noindex ? [meta('name', 'robots', 'noindex')] : []),
-		`<link rel="canonical" href="${escapeHtml(head.canonicalUrl)}" />`,
-		...head.alternates.map(
-			(alt) => `<link rel="alternate" hreflang="${escapeHtml(alt.hreflang)}" href="${escapeHtml(alt.href)}" />`,
-		),
-		meta('property', 'og:title', head.title),
-		meta('property', 'og:description', head.description),
-		meta('property', 'og:url', head.canonicalUrl),
-		meta('property', 'og:locale', head.ogLocale),
-		...head.ogLocaleAlternates.map((alt) => meta('property', 'og:locale:alternate', alt)),
-		meta('property', 'og:image', head.ogImage),
-		meta('property', 'og:image:alt', head.ogImageAlt),
-		meta('name', 'twitter:title', head.title),
-		meta('name', 'twitter:description', head.description),
-		meta('name', 'twitter:image', head.ogImage),
-	];
-
-	return lines.map((line) => `${indent}${line}`).join('\n');
+export function toPageHead(head: ResumeHead, jsonLd: readonly object[]): PageHead {
+	return {
+		lang: head.lang,
+		title: head.title,
+		description: head.description,
+		author: head.author,
+		canonicalUrl: head.canonicalUrl,
+		alternates: head.alternates,
+		noindex: head.noindex,
+		ogLocale: head.ogLocale,
+		ogLocaleAlternates: head.ogLocaleAlternates,
+		image: { url: head.ogImage, alt: head.ogImageAlt },
+		jsonLd,
+	};
 }

@@ -20,15 +20,3 @@ export function upsertCanonical(url: string): void {
 
 	canonical.setAttribute('href', url);
 }
-
-export function upsertJsonLd(scriptId: string, payload: unknown): void {
-	let script = document.head.querySelector<HTMLScriptElement>(`script#${scriptId}`);
-	if (!script) {
-		script = document.createElement('script');
-		script.id = scriptId;
-		script.type = 'application/ld+json';
-		document.head.append(script);
-	}
-
-	script.textContent = JSON.stringify(payload);
-}

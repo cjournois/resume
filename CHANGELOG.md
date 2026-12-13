@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.18.0](https://git.journois.com/cjournois/resume/compare/resume-0.17.0...resume-0.18.0) — 2026-12-13
+
+**Features**
+* Prerender the bare domain for crawlers ([91c4425](https://git.journois.com/cjournois/resume/commit/91c4425c18e38ae6e65c2f3e39da01243a63d6bd))
+
+**Refactors**
+* Build the ProfilePage JSON-LD with vite-seo-ts 0.2.0 ([98e2805](https://git.journois.com/cjournois/resume/commit/98e2805982de3fef0411dfde3f6878fe4e4bd9a0))
+
 ## [resume-0.17.0](https://git.journois.com/cjournois/resume/compare/resume-0.16.1...resume-0.17.0) — 2026-12-13
 
 **Bug Fixes**

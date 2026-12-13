@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'bun:test';
+import { afterEach, describe, expect, it, setSystemTime, vi } from 'bun:test';
 import { mountApp } from '@/mount';
 import { readPublicFile, render } from '@/prerender';
 import { resetResumeDataLoadCaches } from '@/util/resume';
@@ -17,6 +17,7 @@ describe('mountApp', () => {
 		document.body.innerHTML = '';
 		resetResumeDataLoadCaches();
 		vi.restoreAllMocks();
+		setSystemTime();
 	});
 
 	it('should refuse to mount when there is no root element', () => {
@@ -25,10 +26,12 @@ describe('mountApp', () => {
 		}).toThrow('Missing #root element');
 	});
 
-	it('should hydrate the prerendered page without a mismatch', async () => {
+	it('should hydrate the prerendered page without a mismatch, even years after the build', async () => {
 		installCommandPaletteDomStubs();
+		setSystemTime(new Date('2026-12-20'));
 		const root = prerenderedRoot(await render('/en'));
 		resetResumeDataLoadCaches();
+		setSystemTime(new Date('2030-01-15'));
 		const errors = vi.spyOn(console, 'error');
 		const reported = vi.fn();
 		window.addEventListener('error', reported);

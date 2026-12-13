@@ -8,4 +8,4 @@ None.
 
 ## Open plans
 
-None.
+- [agent-readable-profile](plans/agent-readable-profile/README.md): static résumé body and ProfilePage JSON-LD for non-JS crawlers, visible self-hosted forge and GitHub link.

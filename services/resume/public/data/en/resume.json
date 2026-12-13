@@ -13,9 +13,14 @@
     "telNote": "By phone, leave me a voicemail and I will call you back quickly.",
     "social": [
       {
-        "name": "Forgejo",
+        "name": "Forgejo (self-hosted)",
         "url": "https://git.journois.com/cjournois",
         "icon": "forgejo"
+      },
+      {
+        "name": "GitHub",
+        "url": "https://github.com/cjournois",
+        "icon": "github"
       },
       {
         "name": "LinkedIn",
@@ -398,7 +403,7 @@
         "Vaultwarden",
         "Lens"
       ],
-      "description": "Homelab on a 3D-printed Raspberry Pi rack with a ZFS/NFS NAS, plus an x86 Strix Halo node serving local LLMs. Nodes boot from custom OS images; the cluster is GitOps-managed across 12 stacks — storage, network, authority, forge, platform, monitoring, genai, home, media-center, media-pipeline, public and tunnel — via a custom dramble.sh script. First version ran Kubernetes via kubeadm (2019–2024) with GitLab CE, Vaultwarden and Traefik, then moved to k3s.",
+      "description": "Homelab on a 3D-printed Raspberry Pi rack with a ZFS/NFS NAS, plus an x86 Strix Halo node serving local LLMs. Nodes boot from custom OS images; the cluster is GitOps-managed across 12 stacks — storage, network, authority, forge, platform, monitoring, genai, home, media-center, media-pipeline, public and tunnel — via a custom dramble.sh script. First version ran Kubernetes via kubeadm (2019–2024) with GitLab CE, Vaultwarden and Traefik, then moved to k3s. It also hosts my own Forgejo forge with its CI runners and package registries, where all my code lives; GitHub keeps only a few public repositories.",
       "url": null,
       "start": "2019",
       "end": null,

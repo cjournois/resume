@@ -1,6 +1,7 @@
 import { Avatar, Button } from '@cjournois/ui-components-ts';
 import { Globe, Mail, MapPin, Phone } from 'iconoir-react';
 import type React from 'react';
+import { Fragment } from 'react';
 import { ForgejoIcon } from '@/component/icons/forgejo-icon';
 import { GitHubIcon } from '@/component/icons/github-icon';
 import { LinkedInIcon } from '@/component/icons/linkedin-icon';
@@ -134,31 +135,31 @@ function websiteDisplay(url: string, withPath: boolean): string {
 	}
 }
 
-const PrintContact = ({ contact, personalWebsiteUrl, showPath }: PrintContactProps) => (
-	<div className="hidden gap-x-2 text-sm text-foreground/80 print:flex print:text-[12px]">
-		{personalWebsiteUrl ? (
-			<>
-				<a className="underline hover:text-foreground/70" href={personalWebsiteUrl}>
-					{websiteDisplay(personalWebsiteUrl, showPath)}
-				</a>
-				<span aria-hidden="true">/</span>
-			</>
-		) : null}
-		{contact.email ? (
-			<>
-				<a className="underline hover:text-foreground/70" href={`mailto:${contact.email}`}>
-					{contact.email}
-				</a>
-				<span aria-hidden="true">/</span>
-			</>
-		) : null}
-		{contact.tel ? (
-			<a className="underline hover:text-foreground/70" href={`tel:${contact.tel}`}>
-				{contact.tel}
-			</a>
-		) : null}
-	</div>
-);
+const PRINTED_SOCIAL_ICONS: ReadonlySet<string> = new Set(['forgejo']);
+
+const PrintContact = ({ contact, personalWebsiteUrl, showPath }: PrintContactProps) => {
+	const links = [
+		...(personalWebsiteUrl ? [{ href: personalWebsiteUrl, text: websiteDisplay(personalWebsiteUrl, showPath) }] : []),
+		...(contact.email ? [{ href: `mailto:${contact.email}`, text: contact.email }] : []),
+		...(contact.tel ? [{ href: `tel:${contact.tel}`, text: contact.tel }] : []),
+		...contact.social
+			.filter((social) => PRINTED_SOCIAL_ICONS.has(social.icon))
+			.map((social) => ({ href: social.url, text: websiteDisplay(social.url, true) })),
+	];
+
+	return (
+		<div className="hidden gap-x-2 text-sm text-foreground/80 print:flex print:text-[12px]">
+			{links.map(({ href, text }, index) => (
+				<Fragment key={href}>
+					{index > 0 ? <span aria-hidden="true">/</span> : null}
+					<a className="underline hover:text-foreground/70" href={href}>
+						{text}
+					</a>
+				</Fragment>
+			))}
+		</div>
+	);
+};
 
 export const Header = ({ resumeData }: { resumeData: ResumeData }) => {
 	const { ui } = resumeData;

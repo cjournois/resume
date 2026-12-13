@@ -101,6 +101,19 @@ describe('Header', () => {
 		expect(container.textContent).toContain('jane.dev');
 	});
 
+	it('should print the forge address when a Forgejo profile is listed', () => {
+		const data: ResumeData = {
+			...baseResumeData,
+			contact: {
+				...baseResumeData.contact,
+				social: [{ name: 'Forgejo (self-hosted)', url: 'https://git.example.com/jane', icon: 'forgejo' }],
+			},
+		};
+		const { container } = render(<Header resumeData={data} />);
+		const printed = container.querySelector('a[href="https://git.example.com/jane"]:not([aria-label])');
+		expect(printed?.textContent).toBe('git.example.com/jane');
+	});
+
 	it('should render social button with custom image icon when icon is a path', () => {
 		const data: ResumeData = {
 			...baseResumeData,

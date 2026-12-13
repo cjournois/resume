@@ -13,9 +13,14 @@
     "telNote": "Par téléphone, laissez-moi un message : je vous rappelle rapidement.",
     "social": [
       {
-        "name": "Forgejo",
+        "name": "Forgejo (auto-hébergé)",
         "url": "https://git.journois.com/cjournois",
         "icon": "forgejo"
+      },
+      {
+        "name": "GitHub",
+        "url": "https://github.com/cjournois",
+        "icon": "github"
       },
       {
         "name": "LinkedIn",
@@ -398,7 +403,7 @@
         "Vaultwarden",
         "Lens"
       ],
-      "description": "Homelab sur un rack Raspberry Pi imprimé en 3D avec NAS ZFS/NFS, plus un nœud x86 Strix Halo qui sert des LLM locaux. Les nœuds démarrent sur des images OS personnalisées ; le cluster est géré en GitOps sur 12 stacks — stockage, réseau, authority, forge, platform, monitoring, genai, home, media-center, media-pipeline, public et tunnel — via un script dramble.sh personnalisé. Première version sous Kubernetes kubeadm (2019–2024), avec GitLab CE, Vaultwarden et Traefik, migrée vers k3s.",
+      "description": "Homelab sur un rack Raspberry Pi imprimé en 3D avec NAS ZFS/NFS, plus un nœud x86 Strix Halo qui sert des LLM locaux. Les nœuds démarrent sur des images OS personnalisées ; le cluster est géré en GitOps sur 12 stacks — stockage, réseau, authority, forge, platform, monitoring, genai, home, media-center, media-pipeline, public et tunnel — via un script dramble.sh personnalisé. Première version sous Kubernetes kubeadm (2019–2024), avec GitLab CE, Vaultwarden et Traefik, migrée vers k3s. Il héberge aussi ma propre forge Forgejo, avec ses runners CI et ses registres de paquets, où vit tout mon code ; GitHub ne garde que quelques dépôts publics.",
       "url": null,
       "start": "2019",
       "end": null,

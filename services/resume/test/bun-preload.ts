@@ -1,7 +1,6 @@
 import { mock } from 'bun:test';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { JSDOM } from 'jsdom';
 // @ts-expect-error -- plain JS build config, no declaration file
 import { collectResumeViews } from '../vite.plugins.js';
 
@@ -10,6 +9,12 @@ void mock.module('virtual:resume-locales', () => ({
 	RESUME_LOCALES,
 	RESUME_VIEWS: collectResumeViews(path.join(import.meta.dirname, '..'), RESUME_LOCALES),
 }));
+
+// TODO(https://github.com/oven-sh/bun/issues/50422): Bun's built-in undici shadows the installed one and lacks the interceptors jsdom calls; drop once Bun ships it.
+const jsdomDir = path.dirname(Bun.resolveSync('jsdom/package.json', import.meta.dirname));
+const undici: unknown = await import(Bun.resolveSync('undici/index.js', jsdomDir));
+void mock.module('undici', () => undici);
+const { JSDOM } = await import('jsdom');
 
 const w = new JSDOM('<!DOCTYPE html><html><head></head><body></body></html>', {
 	url: 'https://resume.example.com/en',

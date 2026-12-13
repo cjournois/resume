@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.17.0](https://git.journois.com/cjournois/resume/compare/resume-0.16.1...resume-0.17.0) — 2026-12-13
+
+**Bug Fixes**
+* Stop counting the canonical URL rewrite as a page view ([d7d94b7](https://git.journois.com/cjournois/resume/commit/d7d94b74dd94ede942308a5b17ddfed5eff65715))
+* Update dependency @playwright/test to v1.66.0 ([38875e7](https://git.journois.com/cjournois/resume/commit/38875e786543f36ee5b939a396fb9a931bf710d0))
+* Update dependency @cjournois/ui-components-ts to ^3.0.4 ([9b4e90d](https://git.journois.com/cjournois/resume/commit/9b4e90da602258659200f79845b4876487beac7c))
+
+**Features**
+* Show the self-hosted forge and link GitHub ([9e3299c](https://git.journois.com/cjournois/resume/commit/9e3299c779253b537ccb607616f548822121cf5e))
+* Bake a ProfilePage JSON-LD into every prerendered page ([0934c0f](https://git.journois.com/cjournois/resume/commit/0934c0fa6f1736034383184088665963f71386f5))
+* Prerender the resume body for crawlers that skip JavaScript ([9a4972b](https://git.journois.com/cjournois/resume/commit/9a4972b9d5bfc4314d8a2b2bc6b136878d4eee7d))
+
+**Maintenance**
+* Update nginx:stable-alpine docker digest to f072777 ([798571a](https://git.journois.com/cjournois/resume/commit/798571a4e7aea519e4932a81b225ac06464293cf))
+
 ## [resume-0.16.1](https://git.journois.com/cjournois/resume/compare/resume-0.16.0...resume-0.16.1) — 2026-12-10
 
 **Bug Fixes**

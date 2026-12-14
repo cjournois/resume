@@ -17,19 +17,28 @@ interface SkillsGridProps extends SkillsListProps {
 const SkillsGrid = ({ ariaSkillsBySection, skills, className, showDetails = false }: SkillsGridProps) => (
 	<div
 		aria-label={ariaSkillsBySection}
-		className={['grid grid-cols-1 gap-2 md:grid-cols-2 print:grid-cols-2 print:gap-1', className]
+		className={['grid grid-cols-1 gap-2 md:grid-cols-2 print:grid-cols-1 print:gap-0.5', className]
 			.filter(Boolean)
 			.join(' ')}
 	>
 		{skills.map((skillSection) => (
-			<article key={skillSection.section} className="p-2 print:break-inside-avoid print:p-1">
-				<h3 className="mb-2 text-sm font-semibold tracking-tight text-foreground/90 print:mb-1">
+			<article
+				key={skillSection.section}
+				className="p-2 print:break-inside-avoid print:p-0 print:text-[12px] print:leading-snug"
+			>
+				<h3 className="mb-2 text-sm font-semibold tracking-tight text-foreground/90 print:mr-1 print:mb-0 print:inline print:text-[12px] print:after:content-[':']">
 					{skillSection.section}
 				</h3>
-				<ul className="flex list-none flex-wrap gap-1.5 p-0 print:gap-1 print:leading-none">
+				<ul className="flex list-none flex-wrap gap-1.5 p-0 print:inline">
 					{skillSection.items.map((skillItem) => (
-						<li key={`${skillSection.section}-${skillItem.name}`}>
-							<Badge aria-label={skillItem.name} className="text-[10px] print:text-[9px]">
+						<li
+							className="print:inline print:after:content-[',_'] print:last:after:content-none"
+							key={`${skillSection.section}-${skillItem.name}`}
+						>
+							<Badge
+								aria-label={skillItem.name}
+								className="text-[10px] print:border-0 print:bg-transparent print:p-0 print:text-[12px] print:font-normal print:text-foreground/80"
+							>
 								{showDetails && typeof skillItem.stats?.score === 'number'
 									? `${skillItem.name} (${String(skillItem.stats.score)})`
 									: skillItem.name}

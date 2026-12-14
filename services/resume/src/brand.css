@@ -1,5 +1,40 @@
+/* WARN: static instances, not the library's variable Geist — Chrome embeds a variable font as Type 3 in a printed PDF, and its text layer drops the spaces. */
+@font-face {
+	font-family: "Geist Static";
+	src: url("./fonts/geist-400.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Geist Static";
+	src: url("./fonts/geist-500.woff2") format("woff2");
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Geist Static";
+	src: url("./fonts/geist-600.woff2") format("woff2");
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Geist Static";
+	src: url("./fonts/geist-700.woff2") format("woff2");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
 /* WARN: must stay at :root — a var() in a custom property resolves where it is declared. */
 :root {
+	--cj-font-sans: "Geist Static", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
 	--cj-accent: hsl(220 10% 30%);
 
 	--cj-accent-hover: hsl(220 10% 22%);

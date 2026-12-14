@@ -20,7 +20,7 @@ interface EducationPeriodProps {
 
 const EducationPeriod = ({ start, end }: EducationPeriodProps) => {
 	return (
-		<div className="text-xs tabular-nums text-foreground/55" title={`Period: ${start} to ${end}`}>
+		<div className="shrink-0 text-xs tabular-nums text-foreground/55" title={`Period: ${start} to ${end}`}>
 			{start} - {end}
 		</div>
 	);
@@ -36,19 +36,19 @@ const EducationItemCard = ({ education }: EducationItemProps) => {
 
 	return (
 		<ResumeCard>
-			<div className="flex flex-col space-y-1">
-				<div className="flex items-center justify-between gap-x-2 text-base">
-					<h3 className="font-semibold leading-none" id={entryId}>
+			<div className="flex items-start justify-between gap-x-2 print:items-baseline">
+				<div className="print:text-[12px]">
+					<h3 className="text-base font-semibold leading-none print:inline print:text-[13px]" id={entryId}>
 						{school}
 					</h3>
-					<EducationPeriod end={end} start={start} />
+					<p
+						aria-labelledby={entryId}
+						className="mt-2 text-sm leading-relaxed text-foreground/80 print:mt-0 print:inline print:text-[12px] print:before:content-['_—_']"
+					>
+						{degree}
+					</p>
 				</div>
-			</div>
-			<div
-				aria-labelledby={entryId}
-				className="mt-2 text-sm leading-relaxed text-foreground/80 print:mt-1 print:text-[12px]"
-			>
-				{degree}
+				<EducationPeriod end={end} start={start} />
 			</div>
 		</ResumeCard>
 	);
@@ -68,7 +68,7 @@ export const Education = ({ education, sectionTitle }: EducationListProps) => {
 			>
 				{sectionTitle}
 			</h2>
-			<div aria-labelledby="education-section" className="space-y-3" role="feed">
+			<div aria-labelledby="education-section" className="space-y-3 print:space-y-1" role="feed">
 				{education.map((item) => (
 					<article key={educationEntryDomId(item)} className="print:break-inside-avoid">
 						<EducationItemCard education={item} />

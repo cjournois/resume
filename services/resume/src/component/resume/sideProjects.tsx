@@ -47,7 +47,7 @@ const ProjectBadgeList = ({ ariaProjectTags, badges, className }: ProjectBadgeLi
 		>
 			{badges.map((badge) => (
 				<li key={badge}>
-					<Badge className="align-middle text-[11px] print:px-1 print:py-0.5 print:text-[8px] print:leading-tight">
+					<Badge className="align-middle text-[11px] print:px-1 print:py-0.5 print:text-[11px] print:leading-tight">
 						{badge}
 					</Badge>
 				</li>
@@ -120,7 +120,7 @@ const ProjectCard = ({
 				</div>
 				<p
 					aria-label={ariaProjectDescription}
-					className="text-pretty text-sm leading-relaxed text-foreground/80 print:text-[10px] print:leading-snug"
+					className="text-pretty text-sm leading-relaxed text-foreground/80 print:text-[12px] print:leading-snug"
 				>
 					{description}
 				</p>
@@ -128,7 +128,7 @@ const ProjectCard = ({
 					<ul aria-label={ariaProjectTags} className="mt-2 flex list-none flex-wrap gap-1 p-0">
 						{skillNames.map((name) => (
 							<li key={`${title}-skill-${name}`}>
-								<Badge className="align-middle text-[10px] print:text-[9px]">{name}</Badge>
+								<Badge className="align-middle text-[10px] print:text-[11px]">{name}</Badge>
 							</li>
 						))}
 					</ul>
@@ -145,7 +145,7 @@ interface ProjectsProps {
 }
 
 export const Projects = ({ sideProjects, showDetails = false, ui }: ProjectsProps) => (
-	<Section className="scroll-mb-16 print:space-y-4">
+	<Section className="scroll-mb-16">
 		<h2
 			className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground/60 print:break-after-avoid print:tracking-normal"
 			id="side-projects"
@@ -154,7 +154,7 @@ export const Projects = ({ sideProjects, showDetails = false, ui }: ProjectsProp
 		</h2>
 		<div
 			aria-labelledby="side-projects"
-			className="grid grid-cols-1 gap-2 md:grid-cols-2 print:grid-cols-2 print:gap-2"
+			className="grid grid-cols-1 gap-2 md:grid-cols-2 print:grid-cols-1 print:gap-2"
 			role="feed"
 		>
 			{sideProjects

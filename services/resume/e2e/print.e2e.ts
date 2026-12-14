@@ -1,11 +1,89 @@
-import { expect, test } from '@playwright/test';
-import { EN, s } from './fixtures/strings';
+import { readdirSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { expect, type Page, test } from '@playwright/test';
+import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
+import { EN, FR, s, sectionTitles } from './fixtures/strings';
 
-test.beforeEach(async ({ page }) => {
-	await page.addInitScript(() => {
-		window.localStorage.clear();
+const DATA_DIR = join(dirname(fileURLToPath(import.meta.url)), '../public/data');
+const MIN_PRINT_PT = 8;
+const PRINT_PAGES = 2;
+
+interface Entry {
+	readonly company?: string;
+	readonly school?: string;
+	readonly hidden?: boolean;
+	readonly printHidden?: boolean;
+}
+
+function master(locale: string): { work: Entry[]; education: Entry[] } {
+	return JSON.parse(readFileSync(join(DATA_DIR, locale, 'resume.json'), 'utf8'));
+}
+
+function viewIds(locale: string): string[] {
+	return readdirSync(join(DATA_DIR, locale, 'views')).map((file) => file.replace(/\.json$/, ''));
+}
+
+interface PrintedPdf {
+	readonly bytes: Buffer;
+	readonly pages: number;
+	readonly text: string;
+	readonly smallestPt: number;
+}
+
+async function printPdf(page: Page, path: string): Promise<PrintedPdf> {
+	await page.goto(path);
+	await expect(page.locator('#work-experience')).toBeVisible();
+	await page.evaluate(() => document.fonts.ready);
+	await page.emulateMedia({ media: 'print' });
+	const bytes = await page.pdf({ format: 'A4', preferCSSPageSize: true, printBackground: true, tagged: true });
+	const pdf = await getDocument({ data: new Uint8Array(bytes) }).promise;
+	let text = '';
+	let smallestPt = Number.POSITIVE_INFINITY;
+	for (let number = 1; number <= pdf.numPages; number++) {
+		const content = await (await pdf.getPage(number)).getTextContent();
+		for (const item of content.items) {
+			if (!('str' in item)) {
+				continue;
+			}
+			text += item.str + (item.hasEOL ? '\n' : '');
+			if (item.str.trim()) {
+				smallestPt = Math.min(smallestPt, Math.hypot(item.transform[0], item.transform[1]));
+			}
+		}
+	}
+	return { bytes, pages: pdf.numPages, text, smallestPt };
+}
+
+for (const [locale, browserLocale] of [
+	[FR, 'fr-FR'],
+	[EN, 'en-US'],
+] as const) {
+	test.describe(`printed ${locale} resume`, () => {
+		test.use({ locale: browserLocale });
+
+		for (const path of [`/${locale}`, ...viewIds(locale).map((id) => `/${locale}/${id}`)]) {
+			test(`${path} prints two readable pages whose text layer matches the page`, async ({ page }) => {
+				const printed = await printPdf(page, path);
+
+				expect(printed.pages).toBe(PRINT_PAGES);
+				expect(printed.bytes.includes('/Subtype /Type3')).toBe(false);
+				expect(printed.smallestPt).toBeGreaterThanOrEqual(MIN_PRINT_PT);
+				const lower = printed.text.toLowerCase();
+				for (const title of sectionTitles(locale)) {
+					expect(lower).toContain(title.toLowerCase());
+				}
+				const { work, education } = master(locale);
+				for (const school of education.filter((entry) => !entry.hidden).map((entry) => entry.school)) {
+					expect(printed.text).toContain(school);
+				}
+				for (const company of work.filter((e) => !e.hidden && !e.printHidden).map((e) => e.company)) {
+					expect(printed.text).toContain(company);
+				}
+			});
+		}
 	});
-});
+}
 
 test('the printed resume keeps the headline and languages and drops pre-career jobs', async ({ page }) => {
 	await page.goto('/en');
@@ -16,12 +94,4 @@ test('the printed resume keeps the headline and languages and drops pre-career j
 	await expect(page.getByRole('list', { name: s(EN, 'languages.sectionTitle') })).toBeVisible();
 	await expect(page.getByText('Versatile Employee', { exact: true })).toBeHidden();
 	await expect(page.getByText('Technical Architect', { exact: true })).toBeVisible();
-});
-
-test('printed section headings use normal letter spacing so text extraction keeps whole words', async ({ page }) => {
-	await page.goto('/en');
-	await page.emulateMedia({ media: 'print' });
-
-	const heading = page.getByRole('heading', { name: s(EN, 'work.sectionTitle') });
-	await expect(heading).toHaveCSS('letter-spacing', 'normal');
 });

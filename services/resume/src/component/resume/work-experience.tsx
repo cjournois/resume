@@ -22,7 +22,7 @@ const BadgeList = ({ ariaLabel, className, badges }: BadgeListProps) => {
 		<ul aria-label={ariaLabel} className={`list-none p-0 ${className}`}>
 			{badges.map((badge) => (
 				<li key={badge}>
-					<Badge className="align-middle text-[11px] print:px-1 print:py-0.5 print:text-[8px] print:leading-tight">
+					<Badge className="align-middle text-[11px] print:px-1 print:py-0.5 print:text-[11px] print:leading-tight">
 						{badge}
 					</Badge>
 				</li>
@@ -96,10 +96,10 @@ const WorkExperienceCard = ({
 					</h3>
 					<WorkPeriod end={end} present={present} start={start} />
 				</div>
-				<h4 className="text-sm font-medium leading-none text-foreground/75 print:text-[12px]">{title}</h4>
+				<h4 className="text-sm font-medium leading-none text-foreground/75 print:text-[13px]">{title}</h4>
 			</div>
 			<div>
-				<div className="mt-2 text-pretty text-sm leading-relaxed text-foreground/80 print:mt-1 print:text-[10px] print:leading-snug">
+				<div className="mt-2 text-pretty text-sm leading-relaxed text-foreground/80 print:mt-1 print:text-[12px] print:leading-snug">
 					<p>{summary}</p>
 					{achievements.length > 0 ? (
 						<ul className="mt-2 list-inside list-disc space-y-1 print:mt-1 print:space-y-0.5">
@@ -116,7 +116,7 @@ const WorkExperienceCard = ({
 					<ul aria-label={ariaTechnologies} className="mt-3 flex list-none flex-wrap gap-1 p-0">
 						{skills.map((name) => (
 							<li key={`${company}-${title}-skill-${name}`}>
-								<Badge className="text-[10px] print:text-[9px]">{name}</Badge>
+								<Badge className="text-[10px] print:text-[11px]">{name}</Badge>
 							</li>
 						))}
 					</ul>

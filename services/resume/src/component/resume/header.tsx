@@ -86,22 +86,15 @@ interface ContactButtonsProps {
 	readonly contactLinksAria: string;
 	readonly labels: {
 		readonly email: string;
-		readonly personalWebsite: string;
 		readonly phone: string;
 	};
-	readonly personalWebsiteUrl?: string;
 }
 
-const ContactButtons = ({ contact, contactLinksAria, labels, personalWebsiteUrl }: ContactButtonsProps) => (
+const ContactButtons = ({ contact, contactLinksAria, labels }: ContactButtonsProps) => (
 	<ul
 		aria-label={contactLinksAria}
 		className="flex list-none flex-wrap gap-2 pt-1 text-sm text-foreground/80 print:hidden"
 	>
-		{personalWebsiteUrl ? (
-			<li>
-				<SocialButton href={personalWebsiteUrl} iconType="globe" label={labels.personalWebsite} />
-			</li>
-		) : null}
 		{contact.email ? (
 			<li>
 				<SocialButton href={`mailto:${contact.email}`} iconType="mail" label={labels.email} />
@@ -176,12 +169,7 @@ export const Header = ({ resumeData }: { resumeData: ResumeData }) => {
 					{resumeData.about}
 				</p>
 				<LocationLink location={resumeData.location} locationLink={resumeData.locationLink} />
-				<ContactButtons
-					contact={resumeData.contact}
-					contactLinksAria={ui.aria.contactLinks}
-					labels={ui.header}
-					personalWebsiteUrl={resumeData.personalWebsiteUrl}
-				/>
+				<ContactButtons contact={resumeData.contact} contactLinksAria={ui.aria.contactLinks} labels={ui.header} />
 				<PrintContact
 					contact={resumeData.contact}
 					personalWebsiteUrl={resumeData.personalWebsiteUrl}

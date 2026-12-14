@@ -12,16 +12,13 @@ import { fallbackResumeUiPage } from '@/util/locale/fallback-ui-en';
 import { getResumeViews, localeDisplayLabel } from '@/util/locale/locales';
 import { readStoredBoolean, SKILLS_DETAILS_STORAGE_KEY, writeStoredBoolean } from '@/util/prefs/resume-prefs';
 import { installPrintTitle, shortName } from '@/util/print/print-title';
-import type { ResumeData, ResumeUiCommandStrings } from '@/util/types';
+import type { ResumeData } from '@/util/types';
 
-function getCommandMenuLinks(resumeData: ResumeData, command: ResumeUiCommandStrings) {
-	return [
-		...(resumeData.personalWebsiteUrl ? [{ url: resumeData.personalWebsiteUrl, title: command.personalWebsite }] : []),
-		...resumeData.contact.social.map((socialMediaLink) => ({
-			url: socialMediaLink.url,
-			title: socialMediaLink.name,
-		})),
-	];
+function getCommandMenuLinks(resumeData: ResumeData) {
+	return resumeData.contact.social.map((socialMediaLink) => ({
+		url: socialMediaLink.url,
+		title: socialMediaLink.name,
+	}));
 }
 
 export const ResumePage = () => {
@@ -109,7 +106,7 @@ export const ResumePage = () => {
 					commandKeywords={ui.commandKeywords}
 					currentLocale={locale ?? undefined}
 					currentView={view}
-					links={getCommandMenuLinks(resumeData, ui.command)}
+					links={getCommandMenuLinks(resumeData)}
 					locales={locales.map((code) => ({
 						code,
 						label: localeDisplayLabel(code),

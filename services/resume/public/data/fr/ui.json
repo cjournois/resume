@@ -15,7 +15,6 @@
     "workTechnologies": "Technologies utilisées"
   },
   "header": {
-    "personalWebsite": "Site personnel",
     "email": "E-mail",
     "phone": "Téléphone",
     "avatarAlt": "Photo de profil de {name}"
@@ -36,7 +35,6 @@
     "language": "Langue : {value}",
     "profile": "Profil : {value}",
     "profileFull": "Complet",
-    "personalWebsite": "Site personnel",
     "skillsShowDetails": "Compétences : afficher les détails",
     "skillsHideDetails": "Compétences : masquer les détails"
   },

@@ -49,6 +49,19 @@ describe('published resume content', () => {
 		}
 	});
 
+	it('should link side projects away from the site itself', () => {
+		for (const locale of getResumeLocales()) {
+			const { personalWebsiteUrl, sideProjects } = readResume(locale);
+			const siteHost = new URL(personalWebsiteUrl).hostname;
+
+			for (const { url } of sideProjects) {
+				if (url) {
+					expect(new URL(url).hostname).not.toBe(siteHost);
+				}
+			}
+		}
+	});
+
 	it('should offer the same views in every locale', () => {
 		const [first, ...others] = getResumeLocales().map((locale) => getResumeViews(locale).map(({ id }) => id));
 

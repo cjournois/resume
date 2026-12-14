@@ -68,7 +68,6 @@ function parseAria(raw: unknown): ResumeUiAriaStrings {
 function parseHeader(raw: unknown): ResumeUiHeaderStrings {
 	const record = requireUiRecord(raw, 'header');
 	return {
-		personalWebsite: expectString(record, 'personalWebsite'),
 		email: expectString(record, 'email'),
 		phone: expectString(record, 'phone'),
 		avatarAlt: expectString(record, 'avatarAlt'),
@@ -93,7 +92,6 @@ function parseCommand(raw: unknown): ResumeUiCommandStrings {
 		language: expectString(record, 'language'),
 		profile: expectString(record, 'profile'),
 		profileFull: expectString(record, 'profileFull'),
-		personalWebsite: expectString(record, 'personalWebsite'),
 		skillsShowDetails: expectString(record, 'skillsShowDetails'),
 		skillsHideDetails: expectString(record, 'skillsHideDetails'),
 	};

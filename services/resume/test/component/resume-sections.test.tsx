@@ -85,7 +85,6 @@ describe('Header', () => {
 		['social buttons', 'https://linkedin.com/in/jane'],
 		['email contact', 'mailto:jane@example.com'],
 		['phone contact', 'tel:+33612345678'],
-		['personal website', 'https://jane.dev'],
 	])('should render %s link (%s)', (_label, href) => {
 		const { container } = render(<Header resumeData={baseResumeData} />);
 		expect(container.querySelector(`a[href="${href}"]`)).not.toBeNull();
@@ -96,9 +95,11 @@ describe('Header', () => {
 		expect(container.querySelector('.cj-avatar__fallback')?.textContent).toBe('JD');
 	});
 
-	it('should render print contact section with hostname', () => {
-		const { container } = render(<Header resumeData={baseResumeData} />);
-		expect(container.textContent).toContain('jane.dev');
+	it('should link the personal website only in the printed contact line', () => {
+		const { container, getByRole } = render(<Header resumeData={baseResumeData} />);
+		const screenLinks = getByRole('list', { name: ui.aria.contactLinks });
+		expect(screenLinks.querySelector('a[href="https://jane.dev"]')).toBeNull();
+		expect(container.querySelector('a[href="https://jane.dev"]')?.textContent).toBe('jane.dev');
 	});
 
 	it('should print the forge address when a Forgejo profile is listed', () => {

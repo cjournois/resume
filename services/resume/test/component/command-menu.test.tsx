@@ -22,7 +22,6 @@ const commandStrings: ResumeUiCommandStrings = {
 	language: 'Language: {value}',
 	profile: 'Profile: {value}',
 	profileFull: 'Full',
-	personalWebsite: 'Personal Website',
 	skillsShowDetails: 'Skills: Show details',
 	skillsHideDetails: 'Skills: Hide details',
 };

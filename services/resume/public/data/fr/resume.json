@@ -417,7 +417,7 @@
       "badges": ["GNU AGPL-3.0", "Auto-hébergé"],
       "skills": ["PHP", "React", "Tailwind CSS"],
       "description": "Portfolio personnel — codé à la main en HTML/CSS/PHP, progressivement reconstruit en application React + Tailwind sur 8 ans.",
-      "url": "https://cjournois.com/en",
+      "url": "https://git.journois.com/cjournois/resume",
       "start": "2017",
       "end": null
     }

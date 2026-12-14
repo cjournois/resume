@@ -18,7 +18,6 @@ export interface ResumeUiAriaStrings {
 }
 
 export interface ResumeUiHeaderStrings {
-	readonly personalWebsite: string;
 	readonly email: string;
 	readonly phone: string;
 	readonly avatarAlt: string;
@@ -40,7 +39,6 @@ export interface ResumeUiCommandStrings {
 	readonly language: string;
 	readonly profile: string;
 	readonly profileFull: string;
-	readonly personalWebsite: string;
 	readonly skillsShowDetails: string;
 	readonly skillsHideDetails: string;
 }

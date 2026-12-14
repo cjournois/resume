@@ -175,12 +175,12 @@ export const Header = ({ resumeData }: { resumeData: ResumeData }) => {
 		<header className="grid grid-cols-[1fr_auto] items-start gap-4 sm:gap-6">
 			<div className="flex flex-col gap-3">
 				<h1
-					className="text-3xl leading-9 font-semibold tracking-tight sm:text-[2rem] print:tracking-normal lg:text-[2.2rem]"
+					className="text-3xl leading-9 font-semibold tracking-tight sm:text-[2rem] print:tracking-normal print:text-(--resume-print-name) lg:text-[2.2rem]"
 					id="resume-name"
 				>
 					{resumeData.name}
 				</h1>
-				<p className="max-w-[72ch] text-pretty text-base leading-relaxed text-foreground/82 print:text-[12px]">
+				<p className="max-w-[72ch] text-pretty text-base leading-relaxed text-foreground/82 print:text-[11pt] print:font-medium print:text-foreground">
 					{resumeData.about}
 				</p>
 				<LocationLink location={resumeData.location} locationLink={resumeData.locationLink} />

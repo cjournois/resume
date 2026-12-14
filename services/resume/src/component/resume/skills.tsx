@@ -1,5 +1,6 @@
 import { Badge } from '@cjournois/ui-components-ts';
 import { Section } from '@/component/ui/section';
+import { SectionTitle } from '@/component/ui/section-title';
 import type { ResumeData } from '@/util/types';
 
 type SkillsList = ResumeData['skills'];
@@ -60,13 +61,8 @@ interface SkillsProps {
 }
 
 export const Skills = ({ ariaSkillsBySection, skills, className, sectionTitle, showDetails = false }: SkillsProps) => (
-	<Section className={className}>
-		<h2
-			className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground/60 print:break-after-avoid print:tracking-normal"
-			id="skills-section"
-		>
-			{sectionTitle}
-		</h2>
+	<Section className={['print:break-inside-avoid', className].filter(Boolean).join(' ')}>
+		<SectionTitle id="skills-section">{sectionTitle}</SectionTitle>
 		<SkillsGrid
 			ariaSkillsBySection={ariaSkillsBySection}
 			className={className}

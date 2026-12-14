@@ -1,5 +1,6 @@
 import { ResumeCard } from '@/component/ui/resume-card';
 import { Section } from '@/component/ui/section';
+import { SectionTitle } from '@/component/ui/section-title';
 import type { ResumeData } from '@/util/types';
 
 type EducationItem = ResumeData['education'][number];
@@ -21,7 +22,7 @@ interface EducationPeriodProps {
 const EducationPeriod = ({ start, end }: EducationPeriodProps) => {
 	return (
 		<div className="shrink-0 text-xs tabular-nums text-foreground/55" title={`Period: ${start} to ${end}`}>
-			{start} - {end}
+			{start} – {end}
 		</div>
 	);
 };
@@ -43,7 +44,7 @@ const EducationItemCard = ({ education }: EducationItemProps) => {
 					</h3>
 					<p
 						aria-labelledby={entryId}
-						className="mt-2 text-sm leading-relaxed text-foreground/80 print:mt-0 print:inline print:text-[12px] print:before:content-['_—_']"
+						className="mt-2 text-sm leading-relaxed text-foreground/80 print:mt-0 print:inline print:text-[10pt] print:before:content-['_—_']"
 					>
 						{degree}
 					</p>
@@ -61,13 +62,8 @@ interface EducationListProps {
 
 export const Education = ({ education, sectionTitle }: EducationListProps) => {
 	return (
-		<Section>
-			<h2
-				className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground/60 print:break-after-avoid print:tracking-normal"
-				id="education-section"
-			>
-				{sectionTitle}
-			</h2>
+		<Section className="print:break-inside-avoid">
+			<SectionTitle id="education-section">{sectionTitle}</SectionTitle>
 			<div aria-labelledby="education-section" className="space-y-3 print:space-y-1" role="feed">
 				{education.map((item) => (
 					<article key={educationEntryDomId(item)} className="print:break-inside-avoid">

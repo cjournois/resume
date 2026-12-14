@@ -2,6 +2,7 @@ import { Badge } from '@cjournois/ui-components-ts';
 import { OpenNewWindow } from 'iconoir-react';
 import { ResumeCard } from '@/component/ui/resume-card';
 import { Section } from '@/component/ui/section';
+import { SectionTitle } from '@/component/ui/section-title';
 import type { ResumeData, ResumeUiWorkStrings } from '@/util/types';
 
 type WorkExperienceItem = ResumeData['work'][number];
@@ -39,7 +40,7 @@ interface WorkPeriodProps {
 
 const WorkPeriod = ({ start, end, present }: WorkPeriodProps) => (
 	<div className="text-xs tabular-nums text-foreground/55" title={`Employment period: ${start} to ${end ?? present}`}>
-		{start} - {end ?? present}
+		{start} – {end ?? present}
 	</div>
 );
 
@@ -96,13 +97,15 @@ const WorkExperienceCard = ({
 					</h3>
 					<WorkPeriod end={end} present={present} start={start} />
 				</div>
-				<h4 className="text-sm font-medium leading-none text-foreground/75 print:text-[13px]">{title}</h4>
+				<h4 className="text-sm font-medium leading-none text-foreground/75 print:text-[14px] print:font-semibold print:text-foreground">
+					{title}
+				</h4>
 			</div>
 			<div>
-				<div className="mt-2 text-pretty text-sm leading-relaxed text-foreground/80 print:mt-1 print:text-[12px] print:leading-snug">
+				<div className="mt-2 text-pretty text-sm leading-relaxed text-foreground/80 print:mt-1 print:text-[10pt] print:leading-snug">
 					<p>{summary}</p>
 					{achievements.length > 0 ? (
-						<ul className="mt-2 list-inside list-disc space-y-1 print:mt-1 print:space-y-0.5">
+						<ul className="mt-2 list-outside list-disc space-y-1 pl-4 print:mt-1 print:space-y-0.5 print:pl-3.5">
 							{achievements.map((highlight) => (
 								<li key={highlight}>{highlight}</li>
 							))}
@@ -142,12 +145,7 @@ export const WorkExperience = ({
 	work,
 }: WorkExperienceProps) => (
 	<Section>
-		<h2
-			className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground/60 print:break-after-avoid print:tracking-normal"
-			id="work-experience"
-		>
-			{uiWork.sectionTitle}
-		</h2>
+		<SectionTitle id="work-experience">{uiWork.sectionTitle}</SectionTitle>
 		<div aria-labelledby="work-experience" className="space-y-3 print:space-y-2" role="feed">
 			{work.map((item) => (
 				<article key={item.id} className={item.printHidden ? 'print:hidden' : 'print:break-inside-avoid'}>

@@ -2,6 +2,8 @@ import { Badge } from '@cjournois/ui-components-ts';
 import { OpenNewWindow } from 'iconoir-react';
 import { ResumeCard } from '@/component/ui/resume-card';
 import { Section } from '@/component/ui/section';
+import { SectionTitle } from '@/component/ui/section-title';
+import { splitLeadSentence } from '@/util/format/lead-sentence';
 import type { ResumeData, ResumeUiStrings } from '@/util/types';
 
 interface ProjectLinkProps {
@@ -72,8 +74,18 @@ const ProjectPeriod = ({ start, end, present }: ProjectPeriodProps) => {
 			className="shrink-0 whitespace-nowrap text-xs tabular-nums text-foreground/55 sm:ml-auto"
 			title={`Project period: ${start} to ${end ?? present}`}
 		>
-			{start} - {end ?? present}
+			{start} – {end ?? present}
 		</div>
+	);
+};
+
+const ProjectDescription = ({ text }: { text: string }) => {
+	const { lead, rest } = splitLeadSentence(text);
+	return (
+		<>
+			{lead}
+			{rest ? <span className="print:hidden">{rest}</span> : null}
+		</>
 	);
 };
 
@@ -111,7 +123,7 @@ const ProjectCard = ({
 			<div className="space-y-1">
 				<div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-x-2">
 					<div className="flex min-w-0 flex-col gap-1.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-2 sm:gap-y-1">
-						<h3 className="shrink-0 text-base font-semibold">
+						<h3 className="shrink-0 text-base font-semibold print:text-[14px]">
 							<ProjectLink linkOpensNewTab={linkOpensNewTab} title={title} url={url} />
 						</h3>
 						<ProjectBadgeList ariaProjectTags={ariaProjectTags} badges={badges} />
@@ -120,9 +132,9 @@ const ProjectCard = ({
 				</div>
 				<p
 					aria-label={ariaProjectDescription}
-					className="text-pretty text-sm leading-relaxed text-foreground/80 print:text-[12px] print:leading-snug"
+					className="text-pretty text-sm leading-relaxed text-foreground/80 print:text-[10pt] print:leading-snug"
 				>
-					{description}
+					<ProjectDescription text={description} />
 				</p>
 				{showDetails && skillNames.length > 0 ? (
 					<ul aria-label={ariaProjectTags} className="mt-2 flex list-none flex-wrap gap-1 p-0">
@@ -145,13 +157,8 @@ interface ProjectsProps {
 }
 
 export const Projects = ({ sideProjects, showDetails = false, ui }: ProjectsProps) => (
-	<Section className="scroll-mb-16">
-		<h2
-			className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground/60 print:break-after-avoid print:tracking-normal"
-			id="side-projects"
-		>
-			{ui.sideProjects.sectionTitle}
-		</h2>
+	<Section className="scroll-mb-16 print:break-inside-avoid">
+		<SectionTitle id="side-projects">{ui.sideProjects.sectionTitle}</SectionTitle>
 		<div
 			aria-labelledby="side-projects"
 			className="grid grid-cols-1 gap-2 md:grid-cols-2 print:grid-cols-1 print:gap-2"

@@ -33,6 +33,9 @@
 
 /* WARN: must stay at :root — a var() in a custom property resolves where it is declared. */
 :root {
+	--resume-print-name: #1f3a5f;
+	--resume-print-accent: #2f5d8a;
+
 	--cj-font-sans: "Geist Static", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
 	--cj-accent: hsl(220 10% 30%);

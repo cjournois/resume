@@ -218,7 +218,7 @@ describe('WorkExperience', () => {
 
 	it('should label an open employment period with the locale present word', () => {
 		const { container } = renderWork({ present: "Aujourd'hui" });
-		expect(container.textContent).toContain("Jan 2020 - Aujourd'hui");
+		expect(container.textContent).toContain("Jan 2020 – Aujourd'hui");
 		expect(container.textContent).not.toContain('Present');
 	});
 
@@ -339,19 +339,19 @@ describe('Projects', () => {
 
 	it('should render an open period as start to Present', () => {
 		const { container } = renderProjects();
-		expect(container.textContent).toContain('2024 - Present');
+		expect(container.textContent).toContain('2024 – Present');
 	});
 
 	it('should label an open project period with the locale present word', () => {
 		const { container } = render(
 			<Projects sideProjects={baseResumeData.sideProjects} ui={{ ...ui, period: { present: "Aujourd'hui" } }} />,
 		);
-		expect(container.textContent).toContain("2024 - Aujourd'hui");
+		expect(container.textContent).toContain("2024 – Aujourd'hui");
 	});
 
 	it('should render a closed period with its end year', () => {
 		const { container } = renderProjects({ sideProjects: [{ ...baseResumeData.sideProjects[0], end: '2025' }] });
-		expect(container.textContent).toContain('2024 - 2025');
+		expect(container.textContent).toContain('2024 – 2025');
 	});
 
 	it('should omit the period when start is missing', () => {

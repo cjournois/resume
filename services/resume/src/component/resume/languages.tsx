@@ -1,4 +1,5 @@
 import { Section } from '@/component/ui/section';
+import { SectionTitle } from '@/component/ui/section-title';
 import type { ResumeData } from '@/util/types';
 
 interface LanguagesProps {
@@ -7,13 +8,8 @@ interface LanguagesProps {
 }
 
 export const Languages = ({ languages, sectionTitle }: LanguagesProps) => (
-	<Section>
-		<h2
-			className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground/60 print:break-after-avoid print:tracking-normal"
-			id="languages-section"
-		>
-			{sectionTitle}
-		</h2>
+	<Section className="print:break-inside-avoid">
+		<SectionTitle id="languages-section">{sectionTitle}</SectionTitle>
 		<ul aria-labelledby="languages-section" className="flex flex-wrap gap-x-6 gap-y-1 text-sm print:text-[12px]">
 			{languages.map(({ language, level, cefr }) => (
 				<li key={language}>

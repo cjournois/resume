@@ -64,7 +64,15 @@ Compression: the build writes a gzip twin (`.gz`) beside every text file that sh
 
 ## Printing
 
-The print layout targets two A4 pages (`@page` in `src/globals.css`); cards flatten through `src/component/ui/resume-card.tsx`. On `beforeprint` the page title becomes `ui.json` `page.printTitle` with `{name}` as the short name (`C. Journois - Resume`), so the browser's suggested PDF file name follows the locale; `afterprint` restores the SEO title. In a view the title gets the view label appended (`C. Journois - CV - DSI / CTO`) and the printed website link shows the view URL (`cjournois.com/fr/architect`), so a PDF points back to the page it was printed from.
+The print layout targets two A4 pages (`@page` in `src/globals.css`), one column, and a PDF text layer that reads like the page, for recruiters, ATS parsers and LLM screeners alike (evidence: `docs/research/resume-print-pdf.md` in the workspace). Cards flatten through `src/component/ui/resume-card.tsx`; skills print as one `Category: a, b, c` line each, education as one line per entry.
+
+- **Fonts.** `src/brand.css` points `--cj-font-sans` at static Geist instances in `src/fonts/`. The library's variable Geist embeds as Type 3 in a Chrome PDF and its text layer loses the spaces in semibold text. Regenerate the instances from the library's variable file with `uvx --with brotli --from fonttools fonttools varLib.instancer --static <variable.woff2> wght=<400|500|600|700>`, then `pyftsubset --unicodes="U+0000-024F,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212" --layout-features='*' --flavor=woff2`.
+- **Sizes and spacing.** No printed text under 8 pt (body 12 px, badges 11 px), and no letter-spacing in print: tracked glyphs split or merge words in text extraction.
+- **Contact.** The printed line shows the site, email, phone grouped by `formatPhone` (`+33 7 68 21 25 80`), and the LinkedIn, GitHub or Forgejo addresses, separated by pipes; `telNote` stays on screen. `ui.json` `page.printAvatar` keeps the photo in print (fr) or drops it (en).
+- **Title.** On `beforeprint` the page title becomes `ui.json` `page.printTitle` with `{name}` as the full name (`Corentin Journois - CV`), so the browser's suggested PDF file name follows the locale; `afterprint` restores the SEO title. In a view the title gets the view label appended with `/` turned into `-` (`Corentin Journois - CV - DSI - CTO`), and the printed website link shows the view URL (`cjournois.com/fr/architect`), so a PDF points back to the page it was printed from.
+- **Test.** `e2e/print.e2e.ts` prints every locale and view with `page.pdf` and fails on more than two pages, a Type 3 font, text under 8 pt, letter-spaced text, or a section title, school or employer missing from the extracted text.
+
+A view's `summary` is the printed profile: keep it to 3-5 lines (about 450-530 characters).
 
 Two flags keep a minor fact in `resume.json` without showing it: `printHidden` on a work entry keeps it on screen but off the PDF, and `hidden` on a work, education or side-project entry keeps it off both. The master still records every fact (LinkedIn mirrors the full record), so an entry is hidden, never deleted.
 

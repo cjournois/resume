@@ -2,7 +2,7 @@
 
 The printed résumé (every `/<locale>` and `/<locale>/<view>` page, A4, two pages) has to read the same way to a recruiter, an ATS parser and an LLM screener. Evidence and grades: [`docs/research/resume-print-pdf.md`](https://git.journois.com/cjournois/workspace/src/branch/main/docs/research/resume-print-pdf.md) in the workspace.
 
-Status: proposed, waiting for the owner's decisions below.
+Status: shipped 2026-12-14. Decisions taken: static fonts local to this repo, 9 pt body, view summaries rewritten, no photo in the EN print, path locale precedence left as is (backlog).
 
 ## What the audit measured (2026-12-14)
 

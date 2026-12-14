@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.18.2](https://git.journois.com/cjournois/resume/compare/resume-0.18.1...resume-0.18.2) — 2026-12-14
+
+**Bug Fixes**
+* Update dependency @cjournois/ui-components-ts to ^3.0.5 ([ceb0c5e](https://git.journois.com/cjournois/resume/commit/ceb0c5ee12d3f85beeb51d12d9b18796a35c1c6d))
+* Drop on-screen links back to the site itself ([03de343](https://git.journois.com/cjournois/resume/commit/03de3434512a2990880b6fc31d90d9b51b351a2e))
+* Link the public GitHub mirror instead of Forgejo ([82fe9b6](https://git.journois.com/cjournois/resume/commit/82fe9b635c73d4be2e62dda33b6fe9a24a7fec7c))
+
 ## [resume-0.18.1](https://git.journois.com/cjournois/resume/compare/resume-0.18.0...resume-0.18.1) — 2026-12-14
 
 **Bug Fixes**

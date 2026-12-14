@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.18.1](https://git.journois.com/cjournois/resume/compare/resume-0.18.0...resume-0.18.1) — 2026-12-14
+
+**Bug Fixes**
+* Lock file maintenance ([3c1c9cf](https://git.journois.com/cjournois/resume/commit/3c1c9cf112083b7d83bb20804abc6f8e62c90bf6))
+
+**Maintenance**
+* Update dev toolchain ([8eaa423](https://git.journois.com/cjournois/resume/commit/8eaa4237c370197e160e89144913e44b57369d59))
+* Update nginx:stable-alpine docker digest to 83cc137 ([4924603](https://git.journois.com/cjournois/resume/commit/4924603f450e3ef1a0a4a15ba8eda2074ad7b851))
+
 ## [resume-0.18.0](https://git.journois.com/cjournois/resume/compare/resume-0.17.0...resume-0.18.0) — 2026-12-13
 
 **Features**

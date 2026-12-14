@@ -5,6 +5,7 @@ import { Fragment } from 'react';
 import { ForgejoIcon } from '@/component/icons/forgejo-icon';
 import { GitHubIcon } from '@/component/icons/github-icon';
 import { LinkedInIcon } from '@/component/icons/linkedin-icon';
+import { formatPhone } from '@/util/format/phone';
 import type { IconType, ResumeData } from '@/util/types';
 
 const ICON_MAP: Record<IconType, React.ComponentType<React.SVGProps<SVGSVGElement>>> = {
@@ -122,29 +123,30 @@ interface PrintContactProps {
 function websiteDisplay(url: string, withPath: boolean): string {
 	try {
 		const { hostname, pathname } = new URL(url);
-		return withPath ? `${hostname}${pathname}` : hostname;
+		const host = hostname.replace(/^www\./, '');
+		return withPath ? `${host}${pathname}` : host;
 	} catch {
 		return url;
 	}
 }
 
-const PRINTED_SOCIAL_ICONS: ReadonlySet<string> = new Set(['forgejo']);
+const PRINTED_SOCIAL_ICONS: ReadonlySet<string> = new Set(['linkedin', 'github', 'forgejo']);
 
 const PrintContact = ({ contact, personalWebsiteUrl, showPath }: PrintContactProps) => {
 	const links = [
 		...(personalWebsiteUrl ? [{ href: personalWebsiteUrl, text: websiteDisplay(personalWebsiteUrl, showPath) }] : []),
 		...(contact.email ? [{ href: `mailto:${contact.email}`, text: contact.email }] : []),
-		...(contact.tel ? [{ href: `tel:${contact.tel}`, text: contact.tel }] : []),
+		...(contact.tel ? [{ href: `tel:${contact.tel}`, text: formatPhone(contact.tel) }] : []),
 		...contact.social
 			.filter((social) => PRINTED_SOCIAL_ICONS.has(social.icon))
 			.map((social) => ({ href: social.url, text: websiteDisplay(social.url, true) })),
 	];
 
 	return (
-		<div className="hidden gap-x-2 text-sm text-foreground/80 print:flex print:text-[12px]">
+		<div className="hidden flex-wrap gap-x-2 text-sm text-foreground/80 print:flex print:text-[12px]">
 			{links.map(({ href, text }, index) => (
 				<Fragment key={href}>
-					{index > 0 ? <span aria-hidden="true">/</span> : null}
+					{index > 0 ? <span aria-hidden="true">|</span> : null}
 					<a className="underline hover:text-foreground/70" href={href}>
 						{text}
 					</a>
@@ -176,11 +178,11 @@ export const Header = ({ resumeData }: { resumeData: ResumeData }) => {
 					showPath={Boolean(resumeData.view)}
 				/>
 				{resumeData.contact.tel && resumeData.contact.telNote ? (
-					<p className="text-sm text-foreground/70 print:text-[11px]">{resumeData.contact.telNote}</p>
+					<p className="text-sm text-foreground/70 print:hidden">{resumeData.contact.telNote}</p>
 				) : null}
 			</div>
 			<Avatar
-				className="size-20 justify-self-end rounded-lg border border-border shadow-xs sm:size-28"
+				className={`size-20 justify-self-end rounded-lg border border-border shadow-xs sm:size-28${ui.page.printAvatar ? '' : ' print:hidden'}`}
 				name={resumeData.name}
 				src={resumeData.avatarUrl}
 			/>

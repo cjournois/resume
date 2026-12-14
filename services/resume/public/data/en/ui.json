@@ -2,6 +2,7 @@
   "page": {
     "loadError": "Unable to load resume:",
     "loading": "Loading resume...",
+    "printAvatar": false,
     "printTitle": "{name} - Resume"
   },
   "aria": {

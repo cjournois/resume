@@ -115,6 +115,32 @@ describe('Header', () => {
 		expect(printed?.textContent).toBe('git.example.com/jane');
 	});
 
+	it('should print the LinkedIn address without www and the phone in groups', () => {
+		const data: ResumeData = {
+			...baseResumeData,
+			contact: {
+				...baseResumeData.contact,
+				tel: '+33768212580',
+				social: [{ name: 'LinkedIn', url: 'https://www.linkedin.com/in/jane', icon: 'linkedin' }],
+			},
+		};
+		const { container } = render(<Header resumeData={data} />);
+		const linkedin = container.querySelector('a[href="https://www.linkedin.com/in/jane"]:not([aria-label])');
+		const phone = container.querySelector('a[href="tel:+33768212580"]:not([aria-label])');
+		expect(linkedin?.textContent).toBe('linkedin.com/in/jane');
+		expect(phone?.textContent).toBe('+33 7 68 21 25 80');
+	});
+
+	it.each([
+		[false, true],
+		[true, false],
+	])('should hide the photo from print when printAvatar is %p: %p', (printAvatar, hiddenInPrint) => {
+		const data: ResumeData = { ...baseResumeData, ui: { ...ui, page: { ...ui.page, printAvatar } } };
+		const { container } = render(<Header resumeData={data} />);
+		const avatar = container.querySelector('header > :last-child');
+		expect(avatar?.classList.contains('print:hidden')).toBe(hiddenInPrint);
+	});
+
 	it('should render social button with custom image icon when icon is a path', () => {
 		const data: ResumeData = {
 			...baseResumeData,

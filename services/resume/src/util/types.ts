@@ -4,6 +4,7 @@ export interface ResumeUiPageStrings {
 	readonly loadError: string;
 	readonly loading: string;
 	readonly printTitle: string;
+	readonly printAvatar: boolean;
 }
 
 export interface ResumeUiAriaStrings {

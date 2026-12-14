@@ -34,6 +34,14 @@ function expectString(obj: Record<string, unknown>, key: string): string {
 	return value;
 }
 
+function expectBoolean(obj: Record<string, unknown>, key: string): boolean {
+	const value = obj[key];
+	if (typeof value !== 'boolean') {
+		throw new Error(`ui.json: expected boolean at "${key}"`);
+	}
+	return value;
+}
+
 function expectStringArray(obj: Record<string, unknown>, key: string): string[] {
 	const value = obj[key];
 	if (!Array.isArray(value) || !value.every((item) => typeof item === 'string')) {
@@ -48,6 +56,7 @@ function parsePage(raw: unknown): ResumeUiPageStrings {
 		loadError: expectString(record, 'loadError'),
 		loading: expectString(record, 'loading'),
 		printTitle: expectString(record, 'printTitle'),
+		printAvatar: expectBoolean(record, 'printAvatar'),
 	};
 }
 

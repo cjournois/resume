@@ -88,9 +88,9 @@ describe('App', () => {
 	});
 
 	it.each([
-		['en', enUi, 'C. Journois - Resume'],
-		['fr', frUi, 'C. Journois - CV'],
-	])('should name the %s printout after the short name and the locale label', async (locale, ui, printTitle) => {
+		['en', enUi, 'Corentin Journois - Resume'],
+		['fr', frUi, 'Corentin Journois - CV'],
+	])('should name the %s printout after the full name and the locale label', async (locale, ui, printTitle) => {
 		localStorage.setItem('resume-locale', locale);
 		servePublicData();
 		const view = render(<App />);
@@ -186,7 +186,7 @@ describe('App', () => {
 		await view.findByText(frArchitect.about);
 
 		window.dispatchEvent(new window.Event('beforeprint'));
-		expect(document.title).toBe(`C. Journois - CV - ${frArchitect.label}`);
+		expect(document.title).toBe(`Corentin Journois - CV - ${frArchitect.label.replaceAll('/', '-')}`);
 		window.dispatchEvent(new window.Event('afterprint'));
 		expect(view.getByText('cjournois.com/fr/architect').getAttribute('href')).toBe(
 			'https://cjournois.com/fr/architect',

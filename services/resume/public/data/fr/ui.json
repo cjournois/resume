@@ -2,6 +2,7 @@
   "page": {
     "loadError": "Impossible de charger le CV :",
     "loading": "Chargement du CV…",
+    "printAvatar": true,
     "printTitle": "{name} - CV"
   },
   "aria": {

@@ -11,7 +11,7 @@ import { useResumeDataContext } from '@/context/resume-data-context';
 import { fallbackResumeUiPage } from '@/util/locale/fallback-ui-en';
 import { getResumeViews, localeDisplayLabel } from '@/util/locale/locales';
 import { readStoredBoolean, SKILLS_DETAILS_STORAGE_KEY, writeStoredBoolean } from '@/util/prefs/resume-prefs';
-import { installPrintTitle, shortName } from '@/util/print/print-title';
+import { installPrintTitle } from '@/util/print/print-title';
 import type { ResumeData } from '@/util/types';
 
 function getCommandMenuLinks(resumeData: ResumeData) {
@@ -41,8 +41,10 @@ export const ResumePage = () => {
 		if (!resumeData) {
 			return;
 		}
-		const printTitle = resumeData.ui.page.printTitle.replaceAll('{name}', shortName(resumeData.name));
-		return installPrintTitle(resumeData.view ? `${printTitle} - ${resumeData.view.label}` : printTitle);
+		const printTitle = resumeData.ui.page.printTitle.replaceAll('{name}', resumeData.name);
+		return installPrintTitle(
+			resumeData.view ? `${printTitle} - ${resumeData.view.label.replaceAll('/', '-')}` : printTitle,
+		);
 	}, [resumeData]);
 
 	if (loadingError) {

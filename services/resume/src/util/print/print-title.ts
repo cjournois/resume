@@ -1,11 +1,3 @@
-export function shortName(name: string): string {
-	const words = name.trim().split(/\s+/);
-	if (words.length < 2) {
-		return name.trim();
-	}
-	return `${words[0].charAt(0)}. ${words[words.length - 1]}`;
-}
-
 export function installPrintTitle(printTitle: string): () => void {
 	let screenTitle = document.title;
 

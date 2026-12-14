@@ -1,16 +1,5 @@
 import { afterEach, describe, expect, it } from 'bun:test';
-import { installPrintTitle, shortName } from '@/util/print/print-title';
-
-describe('shortName', () => {
-	it.each([
-		['Corentin Journois', 'C. Journois'],
-		['Jean Pierre Martin', 'J. Martin'],
-		['  Ada   Lovelace ', 'A. Lovelace'],
-		['Prince', 'Prince'],
-	])('should shorten %p to %p', (name, expected) => {
-		expect(shortName(name)).toBe(expected);
-	});
-});
+import { installPrintTitle } from '@/util/print/print-title';
 
 describe('installPrintTitle', () => {
 	let uninstall: (() => void) | undefined;

@@ -162,7 +162,7 @@ export const Header = ({ resumeData }: { resumeData: ResumeData }) => {
 		<header className="grid grid-cols-[1fr_auto] items-start gap-4 sm:gap-6">
 			<div className="flex flex-col gap-3">
 				<h1
-					className="text-3xl leading-9 font-semibold tracking-tight sm:text-[2rem] lg:text-[2.2rem]"
+					className="text-3xl leading-9 font-semibold tracking-tight sm:text-[2rem] print:tracking-normal lg:text-[2.2rem]"
 					id="resume-name"
 				>
 					{resumeData.name}

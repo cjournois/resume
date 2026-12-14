@@ -85,6 +85,20 @@ for (const [locale, browserLocale] of [
 	});
 }
 
+test('no printed text is letter-spaced, since extractors split or merge words on tracked glyphs', async ({ page }) => {
+	await page.goto('/en');
+	await expect(page.locator('#work-experience')).toBeVisible();
+	await page.emulateMedia({ media: 'print' });
+
+	const tracked = await page.evaluate(() =>
+		[...document.querySelectorAll('main *')]
+			.filter((element) => element.checkVisibility() && element.textContent?.trim())
+			.filter((element) => getComputedStyle(element).letterSpacing !== 'normal')
+			.map((element) => `${element.tagName} ${element.textContent?.trim().slice(0, 30)}`),
+	);
+	expect(tracked).toEqual([]);
+});
+
 test('the printed resume keeps the headline and languages and drops pre-career jobs', async ({ page }) => {
 	await page.goto('/en');
 	await page.emulateMedia({ media: 'print' });

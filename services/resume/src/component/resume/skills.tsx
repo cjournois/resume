@@ -26,7 +26,7 @@ const SkillsGrid = ({ ariaSkillsBySection, skills, className, showDetails = fals
 				key={skillSection.section}
 				className="p-2 print:break-inside-avoid print:p-0 print:text-[12px] print:leading-snug"
 			>
-				<h3 className="mb-2 text-sm font-semibold tracking-tight text-foreground/90 print:mr-1 print:mb-0 print:inline print:text-[12px] print:after:content-[':']">
+				<h3 className="mb-2 text-sm font-semibold tracking-tight text-foreground/90 print:mr-1 print:tracking-normal print:mb-0 print:inline print:text-[12px] print:after:content-[':']">
 					{skillSection.section}
 				</h3>
 				<ul className="flex list-none flex-wrap gap-1.5 p-0 print:inline">

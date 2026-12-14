@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.18.4](https://git.journois.com/cjournois/resume/compare/resume-0.18.3...resume-0.18.4) — 2026-12-14
+
+**Bug Fixes**
+* Print at 10 pt with a blue accent and whole sections ([2750818](https://git.journois.com/cjournois/resume/commit/2750818bf4880069f1a4138606b6387a9fdcc00c))
+
 ## [resume-0.18.3](https://git.journois.com/cjournois/resume/compare/resume-0.18.2...resume-0.18.3) — 2026-12-14
 
 **Bug Fixes**

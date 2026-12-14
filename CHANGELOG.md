@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.18.3](https://git.journois.com/cjournois/resume/compare/resume-0.18.2...resume-0.18.3) — 2026-12-14
+
+**Bug Fixes**
+* Print static fonts at readable sizes in one reading order ([37f7514](https://git.journois.com/cjournois/resume/commit/37f7514df8bb3237c35bb09064342ef77865dbec))
+* Print a parseable contact block and title ([7d41699](https://git.journois.com/cjournois/resume/commit/7d416991c6ba21d1cf12a8893cfd7003105b93ab))
+* Shorten the view summaries to five lines ([fd6ecc2](https://git.journois.com/cjournois/resume/commit/fd6ecc23392ad55726096560324a91d4f9e71ad8))
+* Print the name and skill headings without tracking ([dcc6eeb](https://git.journois.com/cjournois/resume/commit/dcc6eebfe4fbe1090994298462167d51e9ffd90c))
+* Print contact details and profile links on separate lines ([b6413f9](https://git.journois.com/cjournois/resume/commit/b6413f9be2e2881f42f91bf9a49047040ebddfad))
+
 ## [resume-0.18.2](https://git.journois.com/cjournois/resume/compare/resume-0.18.1...resume-0.18.2) — 2026-12-14
 
 **Bug Fixes**

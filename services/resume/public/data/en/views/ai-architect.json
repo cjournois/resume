@@ -1,7 +1,7 @@
 {
   "label": "AI architect",
   "about": "AI & Solutions Architect — LLM, RAG and agents",
-  "summary": "Building LLM, RAG and agent systems since 2025, technical architect since 2023. Industrialized the company's internal generative AI platform: long- and short-term memory on PostgreSQL/pgvector and a custom MCP server giving models access to internal knowledge sources. Runs a self-hosted multi-agent platform on local Ollama models, with LLM-as-judge evaluation. 7 years in industry (pharma, glass manufacturing, port operations) connecting existing systems to modern platforms and getting teams to adopt them through standards, templates and CI/CD. Technical lead for a team of 10 across 3 to 4 enterprise clients. Based in Rouen, open to fully remote or hybrid in Paris.",
+  "summary": "Building LLM, RAG and agent systems since 2025, technical architect since 2023. Industrialized the company's internal generative AI platform (pgvector memory, custom MCP server on internal knowledge) and runs a self-hosted multi-agent platform on local Ollama models with LLM-as-judge evaluation. 7 years in industry (pharma, glass, ports) connecting existing systems to modern platforms. Technical lead for a team of 10. Based in Rouen, open to remote or hybrid in Paris.",
   "workOrder": ["assist-evolution-technical-architect"],
   "hide": ["tabula"],
   "skillSectionsFirst": ["AI & Emerging Tech"]

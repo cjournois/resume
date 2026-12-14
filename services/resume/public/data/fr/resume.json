@@ -13,11 +13,6 @@
     "telNote": "Par téléphone, laissez-moi un message : je vous rappelle rapidement.",
     "social": [
       {
-        "name": "Forgejo (auto-hébergé)",
-        "url": "https://git.journois.com/cjournois",
-        "icon": "forgejo"
-      },
-      {
         "name": "GitHub",
         "url": "https://github.com/cjournois",
         "icon": "github"
@@ -417,7 +412,7 @@
       "badges": ["GNU AGPL-3.0", "Auto-hébergé"],
       "skills": ["PHP", "React", "Tailwind CSS"],
       "description": "Portfolio personnel — codé à la main en HTML/CSS/PHP, progressivement reconstruit en application React + Tailwind sur 8 ans.",
-      "url": "https://git.journois.com/cjournois/resume",
+      "url": "https://github.com/cjournois/resume",
       "start": "2017",
       "end": null
     }

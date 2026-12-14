@@ -13,11 +13,6 @@
     "telNote": "By phone, leave me a voicemail and I will call you back quickly.",
     "social": [
       {
-        "name": "Forgejo (self-hosted)",
-        "url": "https://git.journois.com/cjournois",
-        "icon": "forgejo"
-      },
-      {
         "name": "GitHub",
         "url": "https://github.com/cjournois",
         "icon": "github"
@@ -417,7 +412,7 @@
       "badges": ["GNU AGPL-3.0", "Self-hosted"],
       "skills": ["PHP", "React", "Tailwind CSS"],
       "description": "Personal portfolio — hand-coded in HTML/CSS/PHP, progressively rebuilt as a React + Tailwind app over 8 years.",
-      "url": "https://git.journois.com/cjournois/resume",
+      "url": "https://github.com/cjournois/resume",
       "start": "2017",
       "end": null
     }

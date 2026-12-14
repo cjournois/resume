@@ -132,18 +132,14 @@ function websiteDisplay(url: string, withPath: boolean): string {
 
 const PRINTED_SOCIAL_ICONS: ReadonlySet<string> = new Set(['linkedin', 'github', 'forgejo']);
 
-const PrintContact = ({ contact, personalWebsiteUrl, showPath }: PrintContactProps) => {
-	const links = [
-		...(personalWebsiteUrl ? [{ href: personalWebsiteUrl, text: websiteDisplay(personalWebsiteUrl, showPath) }] : []),
-		...(contact.email ? [{ href: `mailto:${contact.email}`, text: contact.email }] : []),
-		...(contact.tel ? [{ href: `tel:${contact.tel}`, text: formatPhone(contact.tel) }] : []),
-		...contact.social
-			.filter((social) => PRINTED_SOCIAL_ICONS.has(social.icon))
-			.map((social) => ({ href: social.url, text: websiteDisplay(social.url, true) })),
-	];
+interface PrintLink {
+	readonly href: string;
+	readonly text: string;
+}
 
-	return (
-		<div className="hidden flex-wrap gap-x-2 text-sm text-foreground/80 print:flex print:text-[12px]">
+const PrintLinkLine = ({ links }: { links: readonly PrintLink[] }) =>
+	links.length > 0 ? (
+		<div className="flex flex-wrap gap-x-2">
 			{links.map(({ href, text }, index) => (
 				<Fragment key={href}>
 					{index > 0 ? <span aria-hidden="true">|</span> : null}
@@ -152,6 +148,23 @@ const PrintContact = ({ contact, personalWebsiteUrl, showPath }: PrintContactPro
 					</a>
 				</Fragment>
 			))}
+		</div>
+	) : null;
+
+const PrintContact = ({ contact, personalWebsiteUrl, showPath }: PrintContactProps) => {
+	const reach = [
+		...(personalWebsiteUrl ? [{ href: personalWebsiteUrl, text: websiteDisplay(personalWebsiteUrl, showPath) }] : []),
+		...(contact.email ? [{ href: `mailto:${contact.email}`, text: contact.email }] : []),
+		...(contact.tel ? [{ href: `tel:${contact.tel}`, text: formatPhone(contact.tel) }] : []),
+	];
+	const profiles = contact.social
+		.filter((social) => PRINTED_SOCIAL_ICONS.has(social.icon))
+		.map((social) => ({ href: social.url, text: websiteDisplay(social.url, true) }));
+
+	return (
+		<div className="hidden flex-col gap-y-0.5 text-sm text-foreground/80 print:flex print:text-[12px]">
+			<PrintLinkLine links={reach} />
+			<PrintLinkLine links={profiles} />
 		</div>
 	);
 };

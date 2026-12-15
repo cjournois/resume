@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.18.6](https://git.journois.com/cjournois/resume/compare/resume-0.18.5...resume-0.18.6) — 2026-12-15
+
+**Bug Fixes**
+* Lay side projects out like roles, one column with bullets ([a8eae2f](https://git.journois.com/cjournois/resume/commit/a8eae2f5ca98beec54233b3d39012b2a5f5fdb65))
+
 ## [resume-0.18.5](https://git.journois.com/cjournois/resume/compare/resume-0.18.4...resume-0.18.5) — 2026-12-15
 
 **Bug Fixes**

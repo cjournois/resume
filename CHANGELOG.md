@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.18.5](https://git.journois.com/cjournois/resume/compare/resume-0.18.4...resume-0.18.5) — 2026-12-15
+
+**Bug Fixes**
+* Describe today's agentic environment, telos and AE work ([9e406e4](https://git.journois.com/cjournois/resume/commit/9e406e42aa085463be05f8eadb204e3d400514d1))
+
 ## [resume-0.18.4](https://git.journois.com/cjournois/resume/compare/resume-0.18.3...resume-0.18.4) — 2026-12-14
 
 **Bug Fixes**

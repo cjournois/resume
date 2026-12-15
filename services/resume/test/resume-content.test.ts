@@ -62,6 +62,23 @@ describe('published resume content', () => {
 		}
 	});
 
+	it('should translate every badge outside English, licence names aside', () => {
+		const english = readResume('en');
+		const licence = /^GNU [A-Z]+-\d/;
+
+		for (const locale of getResumeLocales().filter((code) => code !== 'en')) {
+			const resume = readResume(locale);
+
+			for (const section of ['work', 'sideProjects'] as const) {
+				resume[section].forEach(({ id, badges }, index) => {
+					const englishBadges = english[section][index]?.badges ?? [];
+					const shared = (badges ?? []).filter((badge) => englishBadges.includes(badge) && !licence.test(badge));
+					expect({ locale, id, shared }).toEqual({ locale, id, shared: [] });
+				});
+			}
+		}
+	});
+
 	it('should offer the same views in every locale', () => {
 		const [first, ...others] = getResumeLocales().map((locale) => getResumeViews(locale).map(({ id }) => id));
 

@@ -344,7 +344,7 @@
     {
       "id": "telos",
       "title": "Telos",
-      "badges": ["Private", "Self-hosted"],
+      "badges": ["Privé", "Auto-hébergé"],
       "skills": [
         "TypeScript",
         "Bun",

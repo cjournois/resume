@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { splitLeadSentence } from '@/util/format/lead-sentence';
+import { splitLeadSentence, splitSentences } from '@/util/format/lead-sentence';
 
 describe('splitLeadSentence', () => {
 	it.each([
@@ -10,5 +10,16 @@ describe('splitLeadSentence', () => {
 		['Done! Then more.', 'Done!', ' Then more.'],
 	])('should split %p', (text, lead, rest) => {
 		expect(splitLeadSentence(text)).toEqual({ lead, rest });
+	});
+});
+
+describe('splitSentences', () => {
+	it.each([
+		[' Two. Three.', ['Two.', 'Three.']],
+		['Node.js app. More text', ['Node.js app.', 'More text']],
+		['', []],
+		['   ', []],
+	])('should split %p into sentences', (text, sentences) => {
+		expect(splitSentences(text)).toEqual(sentences);
 	});
 });

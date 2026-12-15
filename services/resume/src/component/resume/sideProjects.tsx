@@ -3,7 +3,7 @@ import { OpenNewWindow } from 'iconoir-react';
 import { ResumeCard } from '@/component/ui/resume-card';
 import { Section } from '@/component/ui/section';
 import { SectionTitle } from '@/component/ui/section-title';
-import { splitLeadSentence } from '@/util/format/lead-sentence';
+import { splitLeadSentence, splitSentences } from '@/util/format/lead-sentence';
 import type { ResumeData, ResumeUiStrings } from '@/util/types';
 
 interface ProjectLinkProps {
@@ -79,13 +79,22 @@ const ProjectPeriod = ({ start, end, present }: ProjectPeriodProps) => {
 	);
 };
 
-const ProjectDescription = ({ text }: { text: string }) => {
+const ProjectDescription = ({ ariaLabel, text }: { readonly ariaLabel: string; readonly text: string }) => {
 	const { lead, rest } = splitLeadSentence(text);
+	const details = splitSentences(rest);
 	return (
-		<>
-			{lead}
-			{rest ? <span className="print:hidden">{rest}</span> : null}
-		</>
+		<div aria-label={ariaLabel}>
+			<p className="text-pretty text-sm leading-relaxed text-foreground/80 print:text-[10pt] print:leading-snug">
+				{lead}
+			</p>
+			{details.length > 0 ? (
+				<ul className="mt-2 list-outside list-disc space-y-1 pl-4 text-sm leading-relaxed text-foreground/80 print:hidden">
+					{details.map((sentence) => (
+						<li key={sentence}>{sentence}</li>
+					))}
+				</ul>
+			) : null}
+		</div>
 	);
 };
 
@@ -130,12 +139,7 @@ const ProjectCard = ({
 					</div>
 					<ProjectPeriod end={end} present={present} start={start} />
 				</div>
-				<p
-					aria-label={ariaProjectDescription}
-					className="text-pretty text-sm leading-relaxed text-foreground/80 print:text-[10pt] print:leading-snug"
-				>
-					<ProjectDescription text={description} />
-				</p>
+				<ProjectDescription ariaLabel={ariaProjectDescription} text={description} />
 				{showDetails && skillNames.length > 0 ? (
 					<ul aria-label={ariaProjectTags} className="mt-2 flex list-none flex-wrap gap-1 p-0">
 						{skillNames.map((name) => (
@@ -159,11 +163,7 @@ interface ProjectsProps {
 export const Projects = ({ sideProjects, showDetails = false, ui }: ProjectsProps) => (
 	<Section className="scroll-mb-16 print:break-inside-avoid">
 		<SectionTitle id="side-projects">{ui.sideProjects.sectionTitle}</SectionTitle>
-		<div
-			aria-labelledby="side-projects"
-			className="grid grid-cols-1 gap-2 md:grid-cols-2 print:grid-cols-1 print:gap-2"
-			role="feed"
-		>
+		<div aria-labelledby="side-projects" className="grid grid-cols-1 gap-2" role="feed">
 			{sideProjects
 				.filter((sideProject) => !sideProject.hidden)
 				.map((sideProject) => (

@@ -4,7 +4,7 @@
   "location": "Rouen, France",
   "locationLink": "https://www.google.com/maps/place/rouen",
   "about": "Architecte IA & Solutions",
-  "summary": "Architecte technique depuis 2023, conçoit des systèmes LLM, RAG et agents depuis 2025, 7 ans dans l'industrie (pharmaceutique, verrerie, portuaire). A industrialisé la plateforme d'IA générative interne de l'entreprise (RAG, mémoire long et court terme, serveur MCP personnalisé) et opère une plateforme multi-agents auto-hébergée avec évaluation LLM-as-judge. Conçoit des architectures qui relient des systèmes existants (machines legacy, OPC UA, MES) à des plateformes modernes, et les fait adopter par les équipes : standards, templates, CI/CD. Référent technique d'une équipe de 10 personnes sur 3 à 4 clients grands comptes, en relation directe avec les clients sur environ la moitié des missions. Basé à Rouen, ouvert au full remote ou à l'hybride à Paris.",
+  "summary": "Architecte technique depuis 2023, conçoit des systèmes LLM, RAG et agents depuis 2025, 7 ans dans l'industrie (pharmaceutique, verrerie, portuaire). Co-pilote la plateforme d'IA générative et d'agents de l'entreprise (RAG, mémoire d'agents, connecteurs MCP), en phase de construction, et opère un environnement de développement agentique auto-hébergé qui maintient 20 dépôts sous gates CI. Conçoit des architectures qui relient des systèmes existants (machines legacy, OPC UA, MES) à des plateformes modernes, et les fait adopter par les équipes : standards, templates, CI/CD. Référent technique d'une équipe de 10 personnes sur 3 à 4 clients grands comptes, en relation directe avec les clients sur environ la moitié des missions. Basé à Rouen, ouvert au full remote ou à l'hybride à Paris.",
   "avatarUrl": "https://avatars.githubusercontent.com/u/44445341?v=4",
   "personalWebsiteUrl": "https://cjournois.com/fr",
   "contact": {
@@ -88,9 +88,9 @@
       "end": null,
       "description": "Référent technique principal d'une équipe de 10 personnes sur 3 à 4 clients grands comptes simultanés (pharmaceutique, verrerie, industrie portuaire).",
       "achievements": [
-        "Industrialisé la plateforme d'IA générative de l'entreprise (LLM, RAG), initiative R&D interne devenue service en production, pour réduire la perte de connaissance et accélérer l'accès à l'information : mémoire à long et court terme sur PostgreSQL/pgvector et serveur MCP personnalisé branché sur les sources de connaissance internes.",
+        "Co-architecte et référent technique de la plateforme d'IA générative et d'agents de l'entreprise, qui fait d'un prototype R&D interne un service de production, en phase de construction, pour réduire la perte de connaissance et accélérer l'accès à l'information : RAG sur PostgreSQL/pgvector alimenté par Docling, mémoire de fil et long terme, délégation entre agents, connecteurs MCP avec OAuth, lab d'évaluation et accès aux modèles par organisation.",
         "Défini les standards d'architecture, les templates réutilisables et les pipelines CI/CD, adoptés par toute l'équipe de 10 personnes.",
-        "Conçu et chiffré la migration de l'infrastructure interne, d'un serveur bare metal OVHcloud unique vers un cluster k3s hautement disponible sur OVHcloud Public Cloud, dont OpenTofu crée les nœuds à la demande.",
+        "Conçu et chiffré la migration de l'infrastructure interne, d'un serveur bare metal OVHcloud unique vers un cluster k3s hautement disponible sur deux serveurs bare metal, avec des nœuds Public Cloud à la demande pour les pics (Cilium, Longhorn, CloudNativePG, GitOps chiffré par SOPS, sauvegardes hors site testées en restauration), en cours de construction par phases.",
         "Arbitré les choix techniques sur 3 à 4 clients simultanés et traduit ces choix en enjeux métier auprès des clients, y compris sur une mission SAP ABAP de 3 mois pour un client pharmaceutique, comme développeur principal (premier projet SAP).",
         "Fixé les critères d'évaluation des entretiens techniques et professionnels et mené ces entretiens ; repensé les workflows de livraison de l'équipe face à l'évolution du rôle de développeur.",
         "Engagé le renforcement de la sécurité réseau de l'entreprise : accès distant par VPN et filtrage DNS (en cours)."
@@ -109,8 +109,11 @@
         "RAG",
         "Ollama",
         "MCP",
+        "Multi-agent Orchestration",
         "OIDC",
         "Kubernetes",
+        "Longhorn",
+        "Cilium",
         "OVHcloud",
         "OpenTofu",
         "VPN",
@@ -312,7 +315,7 @@
   "sideProjects": [
     {
       "id": "ai-agents",
-      "title": "Agents IA",
+      "title": "Environnement agentique",
       "badges": ["Privé", "Auto-hébergé"],
       "skills": [
         "TypeScript",
@@ -322,20 +325,40 @@
         "PostgreSQL",
         "pgvector",
         "Rust",
-        "Ollama",
         "MCP",
         "Claude Code",
-        "Orchestration multi-agents",
-        "LLM-as-judge",
+        "Ollama",
         "Docker",
         "k3s",
         "Helm",
-        "Orchestration de workflows agentiques",
-        "LLM locaux",
-        "IA générative",
-        "Ingénierie de prompts"
+        "Agentic workflow orchestration",
+        "Local LLMs",
+        "GenAI",
+        "Prompt engineering"
       ],
-      "description": "Plateforme auto-hébergée d'agents LLM autonomes sur des modèles Ollama locaux. Les agents poursuivent des objectifs en texte libre dans des sandboxes isolés, et un juge LLM teste chaque résultat avant de promouvoir la compétence dans une bibliothèque partagée. Un proxy de sortie Rust injecte les identifiants en transit et garde les secrets hors des agents. Une mémoire à récupération hybride est partagée entre toutes les sessions Claude Code. Un poste Claude Code permanent dans le cluster, piloté depuis sa propre console mobile, exécute des routines planifiées qui relisent, corrigent et ouvrent des pull requests.",
+      "description": "Environnement de développement agentique auto-hébergé sur mon homelab k3s : des routines Claude Code planifiées ouvrent des pull requests sur 20 dépôts, dont ce CV, soumises aux gates CI et à ma revue (995 fusionnées sur 1 070 depuis septembre 2026). La configuration des agents (skills, hooks, permissions) est versionnée et appliquée comme du code, et toute modification de prompt ou de skill est rejouée en A/B sur des exécutions passées avant adoption. Un proxy de sortie unique en Rust injecte les identifiants et plafonne le budget des modèles : les agents ne détiennent aucun secret. Les agents partagent une mémoire à recherche hybride via MCP et pilotent un vrai navigateur que je peux reprendre à la main, le tout depuis la console mobile du poste.",
+      "url": null,
+      "start": "2026",
+      "end": null
+    },
+    {
+      "id": "telos",
+      "title": "Telos",
+      "badges": ["Private", "Self-hosted"],
+      "skills": [
+        "TypeScript",
+        "Bun",
+        "Hono",
+        "PostgreSQL",
+        "x402",
+        "USDC",
+        "Base",
+        "Claude API",
+        "Prometheus",
+        "Helm",
+        "k3s"
+      ],
+      "description": "API payantes à l'appel (x402), réglées en USDC uniquement en cas de succès, directement sur l'adresse de chaque worker. Les workers transforment du HTML en markdown ou en JSON structuré, et lisent les probabilités de hausse des cryptos dans les prix de marché, avec une source par chiffre, de façon déterministe. Un agent de prévision LLM calibré sur Metaculus recherche sur le web avec un classement hybride et des filtres anti-fuite, agrège et calibre (Platt) ses échantillons dans le code, et chaque changement est backtesté avant sa mise en production.",
       "url": null,
       "start": "2026",
       "end": null
@@ -356,7 +379,7 @@
         "Excel",
         "Power Query"
       ],
-      "description": "Application de finances du foyer pour deux : transactions, épargne par enveloppes, répartition du budget besoins/épargne/loisirs, planification annuelle avec coûts partagés et estimation de l'impôt sur le revenu. Remplace un classeur Excel / Power Query qui avait grandi jusqu'à 12 feuilles et 30 tableaux croisés dynamiques. PWA utilisable hors ligne ; les familles d'un même déploiement sont isolées par la sécurité au niveau des lignes (RLS) de PostgreSQL.",
+      "description": "PWA de finances du foyer pour deux qui remplace un classeur Excel / Power Query de 12 feuilles et 30 tableaux croisés dynamiques ; les familles d'un même déploiement sont isolées par la sécurité au niveau des lignes (RLS) de PostgreSQL. Transactions, épargne par enveloppes, répartition du budget besoins/épargne/loisirs, planification annuelle avec coûts partagés et estimation de l'impôt sur le revenu, utilisable hors ligne.",
       "url": null,
       "start": "2026",
       "end": null
@@ -398,7 +421,7 @@
         "Vaultwarden",
         "Lens"
       ],
-      "description": "Homelab sur un rack Raspberry Pi imprimé en 3D avec NAS ZFS/NFS, plus un nœud x86 Strix Halo qui sert des LLM locaux. Les nœuds démarrent sur des images OS personnalisées ; le cluster est géré en GitOps sur 12 stacks — stockage, réseau, authority, forge, platform, monitoring, genai, home, media-center, media-pipeline, public et tunnel — via un script dramble.sh personnalisé. Première version sous Kubernetes kubeadm (2019–2024), avec GitLab CE, Vaultwarden et Traefik, migrée vers k3s. Il héberge aussi ma propre forge Forgejo, avec ses runners CI et ses registres de paquets, où vit tout mon code ; GitHub ne garde que quelques dépôts publics.",
+      "description": "Plateforme k3s auto-hébergée sur un rack Raspberry Pi imprimé en 3D et un nœud Strix Halo pour les LLM locaux, gérée en GitOps depuis 2019, qui héberge ma forge, ma CI et mes projets personnels. Les nœuds démarrent sur des images OS personnalisées, avec un NAS ZFS/NFS ; 12 stacks — stockage, réseau, authority, forge, platform, monitoring, genai, home, media-center, media-pipeline, public et tunnel — sont appliquées par un script dramble.sh personnalisé. Première version sous Kubernetes kubeadm (2019–2024), avec GitLab CE, Vaultwarden et Traefik, migrée vers k3s. Ma forge Forgejo, avec ses runners CI et ses registres de paquets, héberge tout mon code ; GitHub ne garde que quelques dépôts publics.",
       "url": null,
       "start": "2019",
       "end": null,
@@ -411,7 +434,7 @@
       "title": "C. Journois",
       "badges": ["GNU AGPL-3.0", "Auto-hébergé"],
       "skills": ["PHP", "React", "Tailwind CSS"],
-      "description": "Portfolio personnel — codé à la main en HTML/CSS/PHP, progressivement reconstruit en application React + Tailwind sur 8 ans.",
+      "description": "Portfolio et CV personnels, codés à la main en HTML/CSS/PHP en 2017 et reconstruits progressivement sur 8 ans en application React + Tailwind prérendue.",
       "url": "https://github.com/cjournois/resume",
       "start": "2017",
       "end": null

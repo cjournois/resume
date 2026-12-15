@@ -1,7 +1,7 @@
 {
   "label": "AI architect",
   "about": "AI & Solutions Architect — LLM, RAG and agents",
-  "summary": "Building LLM, RAG and agent systems since 2025, technical architect since 2023. Industrialized the company's internal generative AI platform (pgvector memory, custom MCP server on internal knowledge) and runs a self-hosted multi-agent platform on local Ollama models with LLM-as-judge evaluation. 7 years in industry (pharma, glass, ports) connecting existing systems to modern platforms. Technical lead for a team of 10. Based in Rouen, open to remote or hybrid in Paris.",
+  "summary": "Building LLM, RAG and agent systems since 2025, technical architect since 2023. Co-leads the company's agent platform (pgvector RAG, agent memory, MCP connectors, evaluation lab), now in its build phases, and runs a self-hosted agentic development environment whose Claude Code routines open pull requests across 20 repositories behind CI gates. 7 years in industry (pharma, glass, ports). Technical lead for a team of 10. Based in Rouen, open to remote or hybrid in Paris.",
   "workOrder": ["assist-evolution-technical-architect"],
   "hide": ["tabula"],
   "skillSectionsFirst": ["AI & Emerging Tech"]

@@ -34,7 +34,7 @@ test('/en carries the resume body and one ProfilePage for crawlers that skip Jav
 	);
 
 	expect(html).toContain('id="resume-name">Corentin Journois</h1>');
-	expect(html).toContain('where all my code lives');
+	expect(html).toContain('package registries hold all my code');
 	expect(jsonLd).toHaveLength(1);
 	expect(jsonLd[0]['@type']).toBe('ProfilePage');
 	expect(jsonLd[0].mainEntity.sameAs).toContain('https://github.com/cjournois');

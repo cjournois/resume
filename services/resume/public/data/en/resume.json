@@ -4,7 +4,7 @@
   "location": "Rouen, France",
   "locationLink": "https://www.google.com/maps/place/rouen",
   "about": "AI & Solutions Architect",
-  "summary": "Technical architect since 2023, building LLM, RAG and agent systems since 2025, with 7 years in industry (pharma, glass manufacturing, port operations). Industrialized the company's internal generative AI platform (RAG, long- and short-term memory, custom MCP server) and runs a self-hosted multi-agent platform with LLM-as-judge evaluation. Designs architectures that connect existing systems (legacy machines, OPC UA, MES) to modern platforms, and gets teams to adopt them through standards, templates and CI/CD. Technical lead for a team of 10 across 3 to 4 enterprise clients, in direct contact with clients on roughly half of engagements. Based in Rouen, open to fully remote or hybrid in Paris.",
+  "summary": "Technical architect since 2023, building LLM, RAG and agent systems since 2025, with 7 years in industry (pharma, glass manufacturing, port operations). Co-leads the company's generative AI and agent platform (RAG, agent memory, MCP connectors), now in its build phases, and runs a self-hosted agentic development environment that maintains 20 repositories behind CI gates. Designs architectures that connect existing systems (legacy machines, OPC UA, MES) to modern platforms, and gets teams to adopt them through standards, templates and CI/CD. Technical lead for a team of 10 across 3 to 4 enterprise clients, in direct contact with clients on roughly half of engagements. Based in Rouen, open to fully remote or hybrid in Paris.",
   "avatarUrl": "https://avatars.githubusercontent.com/u/44445341?v=4",
   "personalWebsiteUrl": "https://cjournois.com/en",
   "contact": {
@@ -88,9 +88,9 @@
       "end": null,
       "description": "Primary technical reference for a 10-person team across 3–4 concurrent enterprise clients (pharma, glass manufacturing, port industry).",
       "achievements": [
-        "Industrialized the company's generative AI platform (LLM, RAG), an internal R&D initiative turned production service, to reduce knowledge loss and speed up access to information: long- and short-term memory on PostgreSQL/pgvector and a custom MCP server over internal knowledge sources.",
+        "Co-architect and technical lead of the company's generative AI and agent platform, turning an internal R&D prototype into a production service, now in its build phases, to reduce knowledge loss and speed up access to information: RAG over Docling ingestion on PostgreSQL/pgvector, thread and long-term memory, agent delegation, MCP connectors with OAuth, an evaluation lab and per-organization model access.",
         "Defined the architecture standards, reusable templates and CI/CD pipelines, adopted by the whole 10-person team.",
-        "Designed and costed the migration of internal infrastructure from a single OVHcloud bare-metal server to a highly available k3s cluster on OVHcloud Public Cloud, whose nodes OpenTofu creates on demand.",
+        "Designed and costed the migration of internal infrastructure from a single OVHcloud bare-metal server to a highly available k3s cluster on two bare-metal servers with on-demand Public Cloud burst nodes (Cilium, Longhorn, CloudNativePG, SOPS-encrypted GitOps, restore-tested offsite backups), now being built in phases.",
         "Made technical trade-offs for 3 to 4 concurrent clients and explained them to client stakeholders in business terms, including on a 3-month SAP ABAP project for a pharma client as main developer (first SAP project).",
         "Set the evaluation criteria for technical and professional interviews and ran them; redesigned the team's delivery workflows for the developer's evolving role.",
         "Started hardening the company's network security: VPN remote access and DNS filtering (in progress)."
@@ -109,8 +109,11 @@
         "RAG",
         "Ollama",
         "MCP",
+        "Multi-agent Orchestration",
         "OIDC",
         "Kubernetes",
+        "Longhorn",
+        "Cilium",
         "OVHcloud",
         "OpenTofu",
         "VPN",
@@ -312,7 +315,7 @@
   "sideProjects": [
     {
       "id": "ai-agents",
-      "title": "AI Agents",
+      "title": "Agentic dev environment",
       "badges": ["Private", "Self-hosted"],
       "skills": [
         "TypeScript",
@@ -322,11 +325,9 @@
         "PostgreSQL",
         "pgvector",
         "Rust",
-        "Ollama",
         "MCP",
         "Claude Code",
-        "Multi-agent Orchestration",
-        "LLM-as-judge",
+        "Ollama",
         "Docker",
         "k3s",
         "Helm",
@@ -335,7 +336,29 @@
         "GenAI",
         "Prompt engineering"
       ],
-      "description": "Self-hosted platform for autonomous LLM agents on local Ollama models. Agents pursue plain-text goals in isolated sandboxes, and an LLM-as-judge gate tests each result before promoting the skill into a shared library. A credential-injecting Rust egress proxy keeps secrets out of agents. Shared hybrid-retrieval memory spans every Claude Code session. An always-on in-cluster Claude Code workstation, driven from its own mobile console, runs scheduled routines that review, fix and open pull requests.",
+      "description": "Self-hosted agentic development environment on my k3s homelab: scheduled Claude Code routines open pull requests across 20 repositories, this résumé included, behind CI gates and my review (995 of 1,070 merged since September 2026). Agent configuration (skills, hooks, permissions) is versioned and applied as code, and prompt and skill changes are A/B-replayed against past runs before adoption. A single Rust egress proxy injects credentials and caps model budgets, so agents hold no secret. Agents share a hybrid-retrieval memory over MCP and drive a real browser with human takeover, all from the workstation's own mobile console.",
+      "url": null,
+      "start": "2026",
+      "end": null
+    },
+    {
+      "id": "telos",
+      "title": "Telos",
+      "badges": ["Private", "Self-hosted"],
+      "skills": [
+        "TypeScript",
+        "Bun",
+        "Hono",
+        "PostgreSQL",
+        "x402",
+        "USDC",
+        "Base",
+        "Claude API",
+        "Prometheus",
+        "Helm",
+        "k3s"
+      ],
+      "description": "Pay-per-call APIs (x402) that settle in USDC only when the call succeeds, paid straight to each worker's own address. Workers turn HTML into markdown or structured JSON, and read crypto up/down odds from market prices with a source per number, deterministically. A calibrated LLM forecasting agent on Metaculus researches the web with hybrid ranking and leak filters, aggregates and Platt-calibrates its samples in code, and every change is backtested before it ships.",
       "url": null,
       "start": "2026",
       "end": null
@@ -356,7 +379,7 @@
         "Excel",
         "Power Query"
       ],
-      "description": "Household finance app for two: transactions, envelope savings, needs/savings/leisure budget split, yearly planning with shared costs, and a French income-tax estimate. Replaces an Excel / Power Query workbook that had grown to 12 sheets and 30 pivot tables. Offline-first PWA; families sharing one deployment are isolated by PostgreSQL row-level security.",
+      "description": "Household finance PWA for two that replaced a 12-sheet, 30-pivot-table Excel / Power Query workbook, with families sharing one deployment isolated by PostgreSQL row-level security. Covers transactions, envelope savings, a needs/savings/leisure budget split, yearly planning with shared costs and a French income-tax estimate, offline-first.",
       "url": null,
       "start": "2026",
       "end": null
@@ -398,7 +421,7 @@
         "Vaultwarden",
         "Lens"
       ],
-      "description": "Homelab on a 3D-printed Raspberry Pi rack with a ZFS/NFS NAS, plus an x86 Strix Halo node serving local LLMs. Nodes boot from custom OS images; the cluster is GitOps-managed across 12 stacks — storage, network, authority, forge, platform, monitoring, genai, home, media-center, media-pipeline, public and tunnel — via a custom dramble.sh script. First version ran Kubernetes via kubeadm (2019–2024) with GitLab CE, Vaultwarden and Traefik, then moved to k3s. It also hosts my own Forgejo forge with its CI runners and package registries, where all my code lives; GitHub keeps only a few public repositories.",
+      "description": "Self-hosted k3s platform on a 3D-printed Raspberry Pi rack and a Strix Halo local-LLM node, GitOps-managed since 2019, hosting my own forge, CI and side projects. Nodes boot from custom OS images, with a ZFS/NFS NAS; 12 stacks — storage, network, authority, forge, platform, monitoring, genai, home, media-center, media-pipeline, public and tunnel — are applied by a custom dramble.sh script. First version ran Kubernetes via kubeadm (2019–2024) with GitLab CE, Vaultwarden and Traefik, then moved to k3s. My Forgejo forge, CI runners and package registries hold all my code; GitHub keeps only a few public repositories.",
       "url": null,
       "start": "2019",
       "end": null,
@@ -411,7 +434,7 @@
       "title": "C. Journois",
       "badges": ["GNU AGPL-3.0", "Self-hosted"],
       "skills": ["PHP", "React", "Tailwind CSS"],
-      "description": "Personal portfolio — hand-coded in HTML/CSS/PHP, progressively rebuilt as a React + Tailwind app over 8 years.",
+      "description": "Personal portfolio and résumé, hand-coded in HTML/CSS/PHP in 2017 and progressively rebuilt over 8 years into a prerendered React + Tailwind app.",
       "url": "https://github.com/cjournois/resume",
       "start": "2017",
       "end": null

@@ -1,7 +1,7 @@
 {
   "label": "Architecte IA",
   "about": "Architecte IA & Solutions — LLM, RAG et agents",
-  "summary": "Conçoit des systèmes LLM, RAG et agents depuis 2025, architecte technique depuis 2023. Co-pilote la plateforme d'agents de l'entreprise (RAG pgvector, mémoire d'agents, connecteurs MCP, lab d'évaluation), en phase de construction, et opère un environnement de développement agentique auto-hébergé dont les routines Claude Code ouvrent des PR sur 20 dépôts sous gates CI. 7 ans dans l'industrie. Référent technique d'une équipe de 10. Basé à Rouen, ouvert au remote ou à l'hybride à Paris.",
+  "summary": "Conçoit des systèmes LLM, RAG et agents depuis 2025, architecte technique depuis 2023. A industrialisé la plateforme d'IA générative interne (RAG pgvector, mémoire, serveur MCP), dont il construit la suite agentique, et opère un environnement de développement agentique auto-hébergé dont les routines Claude Code ouvrent des PR sur 20 dépôts sous gates CI. 7 ans dans l'industrie. Référent technique d'une équipe de 10. Basé à Rouen, ouvert au remote ou à l'hybride à Paris.",
   "workOrder": ["assist-evolution-technical-architect"],
   "hide": ["tabula"],
   "skillSectionsFirst": ["IA et technologies émergentes"]

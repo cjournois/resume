@@ -4,7 +4,7 @@
   "location": "Rouen, France",
   "locationLink": "https://www.google.com/maps/place/rouen",
   "about": "AI & Solutions Architect",
-  "summary": "Technical architect since 2023, building LLM, RAG and agent systems since 2025, with 7 years in industry (pharma, glass manufacturing, port operations). Co-leads the company's generative AI and agent platform (RAG, agent memory, MCP connectors), now in its build phases, and runs a self-hosted agentic development environment that maintains 20 repositories behind CI gates. Designs architectures that connect existing systems (legacy machines, OPC UA, MES) to modern platforms, and gets teams to adopt them through standards, templates and CI/CD. Technical lead for a team of 10 across 3 to 4 enterprise clients, in direct contact with clients on roughly half of engagements. Based in Rouen, open to fully remote or hybrid in Paris.",
+  "summary": "Technical architect since 2023, building LLM, RAG and agent systems since 2025, with 7 years in industry (pharma, glass manufacturing, port operations). Industrialized the company's internal generative AI platform (RAG, long- and short-term memory, custom MCP server), is building its agentic next stage, and runs a self-hosted agentic development environment that maintains 20 repositories behind CI gates. Designs architectures that connect existing systems (legacy machines, OPC UA, MES) to modern platforms, and gets teams to adopt them through standards, templates and CI/CD. Technical lead for a team of 10 across 3 to 4 enterprise clients, in direct contact with clients on roughly half of engagements. Based in Rouen, open to fully remote or hybrid in Paris.",
   "avatarUrl": "https://avatars.githubusercontent.com/u/44445341?v=4",
   "personalWebsiteUrl": "https://cjournois.com/en",
   "contact": {
@@ -88,7 +88,8 @@
       "end": null,
       "description": "Primary technical reference for a 10-person team across 3–4 concurrent enterprise clients (pharma, glass manufacturing, port industry).",
       "achievements": [
-        "Co-architect and technical lead of the company's generative AI and agent platform, turning an internal R&D prototype into a production service, now in its build phases, to reduce knowledge loss and speed up access to information: RAG over Docling ingestion on PostgreSQL/pgvector, thread and long-term memory, agent delegation, MCP connectors with OAuth, an evaluation lab and per-organization model access.",
+        "Industrialized the company's generative AI platform, an internal R&D initiative first designed with an AI engineer and turned production service, to reduce knowledge loss and speed up access to information: RAG on PostgreSQL/pgvector fed by Docling, long- and short-term memory, a custom MCP server over internal sources.",
+        "Building its next stage, an agentic framework: security, execution environments, agent delegation, MCP connectors with OAuth, an evaluation lab, per-client isolation.",
         "Defined the architecture standards, reusable templates and CI/CD pipelines, adopted by the whole 10-person team.",
         "Designed and costed the migration of internal infrastructure from a single OVHcloud bare-metal server to a highly available k3s cluster on two bare-metal servers with on-demand Public Cloud burst nodes (Cilium, Longhorn, CloudNativePG, SOPS-encrypted GitOps, restore-tested offsite backups), now being built in phases.",
         "Made technical trade-offs for 3 to 4 concurrent clients and explained them to client stakeholders in business terms, including on a 3-month SAP ABAP project for a pharma client as main developer (first SAP project).",

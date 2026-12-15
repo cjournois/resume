@@ -8,7 +8,7 @@ describe('prerender', () => {
 
 		expect(html).toContain('Corentin Journois');
 		expect(html).toContain('Assist Evolution');
-		expect(html).toContain('where all my code lives');
+		expect(html).toContain('package registries hold all my code');
 		expect(html).toContain('href="https://github.com/cjournois"');
 	});
 

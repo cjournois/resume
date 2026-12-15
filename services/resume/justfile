@@ -2,23 +2,23 @@ default:
 	@just --list
 
 install:
-	bun install
+	@bun install --frozen-lockfile --no-summary
 
 ci:
 	bun install --frozen-lockfile
 
-lint:
+lint: install
 	bun run lint
 
-lint-fix:
+lint-fix: install
 	bun run lint-fix
 
 # Every suite: the browser tier rides along, so `just test` stays the whole local gate.
-test: && e2e-ui
+test: install && e2e-ui
 	bun run test
 
 # The same non-browser suites with the per-file floor; CI runs `e2e-ui` as its own step.
-test-coverage:
+test-coverage: install
 	bun run test-coverage
 
 # The ui e2e tier, run by CI's "Run UI e2e" step.

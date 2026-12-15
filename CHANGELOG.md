@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.18.7](https://git.journois.com/cjournois/resume/compare/resume-0.18.6...resume-0.18.7) — 2026-12-15
+
+**Bug Fixes**
+* Translate the Telos badges on the French page ([ae99189](https://git.journois.com/cjournois/resume/commit/ae9918920d0435d6ce667d883513402f253ab418))
+* Lead with the industrialized AI platform ([e7f4859](https://git.journois.com/cjournois/resume/commit/e7f48595ae3db74be24ef6c32f102e3c8c5020c2))
+
 ## [resume-0.18.6](https://git.journois.com/cjournois/resume/compare/resume-0.18.5...resume-0.18.6) — 2026-12-15
 
 **Bug Fixes**

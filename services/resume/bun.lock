@@ -12,10 +12,10 @@
       },
       "devDependencies": {
         "@biomejs/biome": "2.6.11",
-        "@cjournois/biome-config-ts": "2.1.5",
-        "@cjournois/eslint-config-ts": "2.1.7",
-        "@cjournois/tsconfig": "0.1.10",
-        "@cjournois/vite-seo-ts": "0.2.0",
+        "@cjournois/biome-config-ts": "2.1.6",
+        "@cjournois/eslint-config-ts": "2.1.8",
+        "@cjournois/tsconfig": "0.1.11",
+        "@cjournois/vite-seo-ts": "0.2.1",
         "@eslint/js": "10.0.1",
         "@playwright/test": "1.66.0",
         "@tailwindcss/postcss": "4.3.5",
@@ -27,7 +27,7 @@
         "@vitejs/plugin-react": "6.3.1",
         "eslint": "10.17.0",
         "eslint-plugin-react-hooks": "7.1.1",
-        "jsdom": "31.2.0",
+        "jsdom": "31.3.0",
         "pdfjs-dist": "6.5.438",
         "postcss": "8.5.35",
         "tailwindcss": "4.3.5",
@@ -104,15 +104,15 @@
 
     "@cacheable/utils": ["@cacheable/utils@2.5.0", "", { "dependencies": { "hashery": "^1.5.1", "keyv": "^5.6.0" } }, "sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA=="],
 
-    "@cjournois/biome-config-ts": ["@cjournois/biome-config-ts@2.1.5", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fbiome-config-ts/-/2.1.5/biome-config-ts-2.1.5.tgz", { "peerDependencies": { "@biomejs/biome": "^2.6.0" } }, "sha512-Jo9daXA5CuNpsvUenaCLuvisNR0lGETI2l6/CNhzpEFjiGZNStXIUuhDUZBqmdrI0EUcfTuSNhjvfXVHjfhpPQ=="],
+    "@cjournois/biome-config-ts": ["@cjournois/biome-config-ts@2.1.6", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fbiome-config-ts/-/2.1.6/biome-config-ts-2.1.6.tgz", { "peerDependencies": { "@biomejs/biome": "^2.6.0" } }, "sha512-Ys3P+ETlaGDX3SVjs48RZ4qXNLkE7RveYb6htrAkZYbLXbzjCTjEfuISCo5Lm1TRMTQGuTw07oLwwsOCaPA9dg=="],
 
-    "@cjournois/eslint-config-ts": ["@cjournois/eslint-config-ts@2.1.7", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Feslint-config-ts/-/2.1.7/eslint-config-ts-2.1.7.tgz", { "peerDependencies": { "@eslint/js": "^9 || ^10", "eslint": "^9 || ^10", "eslint-plugin-react-hooks": "^7", "typescript-eslint": "^8" } }, "sha512-W0uh6iV2ioU8VBMJxVmNsjy2MegJ3UZ5E8kkkAfa+Zd1arrNqo1xAyy8XZhasDbfnKrr7/NY6EpGN/Qj+b2+iw=="],
+    "@cjournois/eslint-config-ts": ["@cjournois/eslint-config-ts@2.1.8", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Feslint-config-ts/-/2.1.8/eslint-config-ts-2.1.8.tgz", { "peerDependencies": { "@eslint/js": "^9 || ^10", "eslint": "^9 || ^10", "eslint-plugin-react-hooks": "^7", "typescript-eslint": "^8" } }, "sha512-Ep7VatKrl01wp5V+0RTXSHjE4li4jD65PNhLWm48TkAC5yCkUZKrzZMYj0s8dhWgF0MWFggWwxLpriVOYeRfDA=="],
 
-    "@cjournois/tsconfig": ["@cjournois/tsconfig@0.1.10", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Ftsconfig/-/0.1.10/tsconfig-0.1.10.tgz", { "peerDependencies": { "typescript": "^6.0.0" } }, "sha512-ToXYTcOuJwAp7fCu1X2NU/9sCWSleMEWdKjJQ4aVDAcOPnmdhEvfZ+7smXC0R7+LaS+eBalWBwt3agMMmwQPCg=="],
+    "@cjournois/tsconfig": ["@cjournois/tsconfig@0.1.11", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Ftsconfig/-/0.1.11/tsconfig-0.1.11.tgz", { "peerDependencies": { "typescript": "^6.0.0" } }, "sha512-6312C6oSaj9N9XOvE+XWFjR2G4/ZpvgWZ1QhGnMNNO8buzbepIsSMuxs9Zx3WhsP7O80HiqdiJ5xoJthKXldeA=="],
 
     "@cjournois/ui-components-ts": ["@cjournois/ui-components-ts@3.0.5", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fui-components-ts/-/3.0.5/ui-components-ts-3.0.5.tgz", { "dependencies": { "@base-ui/react": "1.9.0" }, "peerDependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" } }, "sha512-3cIIjw0wlTQAOhG32sH1LsXaLHRuGMOwicWuMQkCfpw2Ho9W/JWsrfBQTdKUzSqpu3wPvig00eIcUH4Iz7kJ/w=="],
 
-    "@cjournois/vite-seo-ts": ["@cjournois/vite-seo-ts@0.2.0", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fvite-seo-ts/-/0.2.0/vite-seo-ts-0.2.0.tgz", { "peerDependencies": { "vite": "^8.0.0" } }, "sha512-F/H1IBs/7KIsQndJNboq9hTWVndiRIJmwHnVEAyaSHmAJs0yYWFX54n+42IieyUB3QcKXcPvFwle0hHJ392hRA=="],
+    "@cjournois/vite-seo-ts": ["@cjournois/vite-seo-ts@0.2.1", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fvite-seo-ts/-/0.2.1/vite-seo-ts-0.2.1.tgz", { "peerDependencies": { "vite": "^8.0.0" } }, "sha512-YWpUZJgGrgxsMxbR0Hz3/TLONmeFWRkOR83jpmDqHps8TXCeeTRJXcg8v1dCAnsRX6b+cPFcnAQ4awhUx8VhUQ=="],
 
     "@eslint-community/eslint-utils": ["@eslint-community/eslint-utils@4.10.1", "", { "dependencies": { "eslint-visitor-keys": "^3.4.3" }, "peerDependencies": { "eslint": "^6.0.0 || ^7.0.0 || >=8.0.0" } }, "sha512-cuadcxVFE8sDK6iWJbs8Sn0av2Nrh2QSGQhVlBW9AaAHqHwjWsZHT8LJ4hFGPh7ASBV2deFdM7H/DPjulmh8rg=="],
 
@@ -332,6 +332,8 @@
 
     "caniuse-lite": ["caniuse-lite@1.0.30001833", "", {}, "sha512-XJcnnYFV24XmwtjzSWuL0kXxIzVT7o7V3FQevoF/jfMn4AYLhr3FGXAzUwyS82mXyVW6X9i9rb4SgB/jUPPYFA=="],
 
+    "character-entities": ["character-entities@2.0.2", "", {}, "sha512-shx7oQ0Awen/BRIdkjkvz54PnEEI/EjwXDSIZp86/KKdbafHh1Df/RYGBhn4hbe2+uKC9FnT5UCEdyPz3ai9hQ=="],
+
     "convert-source-map": ["convert-source-map@2.0.0", "", {}, "sha512-Kvp459HrV2FEJ1CAsi1Ku+MY3kasH19TFykTz2xWmMeq6bk2NU3XXvfJ+Q61m0xktWwt+1HSYf3JZsTms3aRJg=="],
 
     "cross-spawn": ["cross-spawn@7.1.2", "", { "dependencies": { "path-key": "^3.1.0", "shebang-command": "^2.0.0", "which": "^2.0.1" } }, "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg=="],
@@ -436,7 +438,7 @@
 
     "js-tokens": ["js-tokens@4.0.0", "", {}, "sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ=="],
 
-    "jsdom": ["jsdom@31.2.0", "", { "dependencies": { "@exodus/bytes": "^1.16.0", "bcp-47": "^3.0.1", "bcp-47-match": "^3.0.0", "data-urls": "^8.0.0", "decimal.js": "^10.6.0", "html-encoding-sniffer": "^7.0.0", "is-potential-custom-element-name": "^1.0.1", "lru-cache": "^11.6.0", "parse5": "^8.1.1", "parse5-parser-stream": "^8.1.1", "saxes": "^6.0.0", "tough-cookie": "^6.1.0", "undici": "^8.14.1", "w3c-xmlserializer": "^6.0.0", "webidl-conversions": "^8.0.1", "whatwg-mimetype": "^5.0.0", "whatwg-url": "^17.3.1", "xml-name-validator": "^5.0.0" }, "peerDependencies": { "@napi-rs/canvas": "^1.0.13" }, "optionalPeers": ["@napi-rs/canvas"] }, "sha512-caXr7Roz//+6iDEMOs+qZr0Fs9CPMx2AErFoDQmmGA14mM4iefbbcikeY5odc8OtlqLaObaB/5P1nlgNzkh9RA=="],
+    "jsdom": ["jsdom@31.3.0", "", { "dependencies": { "@exodus/bytes": "^1.16.0", "bcp-47": "^3.0.1", "bcp-47-match": "^3.0.0", "character-entities": "^2.0.2", "data-urls": "^8.0.0", "decimal.js": "^10.6.0", "html-encoding-sniffer": "^7.0.0", "is-potential-custom-element-name": "^1.0.1", "lru-cache": "^11.6.0", "parse5": "^8.1.1", "parse5-parser-stream": "^8.1.1", "saxes": "^6.0.0", "tough-cookie": "^6.1.1", "undici": "^8.14.1", "w3c-xmlserializer": "^6.0.0", "webidl-conversions": "^8.0.1", "whatwg-mimetype": "^5.0.0", "whatwg-url": "^17.3.2", "xml-name-validator": "^5.0.0" }, "peerDependencies": { "@napi-rs/canvas": "^1.0.13" }, "optionalPeers": ["@napi-rs/canvas"] }, "sha512-hyf2HAV7ephSEDFJmJDEgNqPb303dTULcAgSJWnbNMzSd1Rcaj/CNZ6NUKnA3b59WvlMnq4jufTJ1x9TNY1fmQ=="],
 
     "jsesc": ["jsesc@3.1.0", "", { "bin": { "jsesc": "bin/jsesc" } }, "sha512-/sM3dO2FOzXjKQhJuo0Q173wf2KOo8t4I8vHy6lF9poUp7bKT0/NHE8fPX23PwfhnykfqnC2xRxOnVw5XuGIaA=="],
 

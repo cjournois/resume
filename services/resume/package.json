@@ -20,17 +20,17 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
-    "@cjournois/biome-config-ts": "2.1.6",
-    "@cjournois/eslint-config-ts": "2.1.8",
-    "@cjournois/tsconfig": "0.1.11",
-    "@cjournois/vite-seo-ts": "0.2.1",
+    "@cjournois/biome-config-ts": "2.1.7",
+    "@cjournois/eslint-config-ts": "2.1.9",
+    "@cjournois/tsconfig": "0.1.12",
+    "@cjournois/vite-seo-ts": "0.2.2",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.66.0",
     "@tailwindcss/postcss": "4.3.5",
     "@testing-library/react": "16.3.3",
     "@types/bun": "1.4.5",
     "@types/jsdom": "30.0.0",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
     "eslint": "10.17.0",
@@ -40,7 +40,7 @@
     "postcss": "8.5.35",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.75.0",
-    "vite": "8.4.2"
+    "typescript-eslint": "8.76.0",
+    "vite": "8.4.4"
   }
 }

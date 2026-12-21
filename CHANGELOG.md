@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-helm-0.4.3](https://git.journois.com/cjournois/resume/compare/resume-helm-0.4.2...resume-helm-0.4.3) — 2026-12-21
+
+**Refactors**
+* Apply comment policy ([1f20a09](https://git.journois.com/cjournois/resume/commit/1f20a09b657d84b6f73523f8f5825f076392612f))
+
+## [resume-0.18.9](https://git.journois.com/cjournois/resume/compare/resume-0.18.8...resume-0.18.9) — 2026-12-21
+
+**Bug Fixes**
+* Lock file maintenance ([a21a195](https://git.journois.com/cjournois/resume/commit/a21a1957332d7eb8744ba4cd3b8c7a117886c288))
+
+**Maintenance**
+* Update dev toolchain ([ee8d185](https://git.journois.com/cjournois/resume/commit/ee8d1858185ce0a2a793a1022dce2d6d86792988))
+
+**Refactors**
+* Apply comment policy ([1f20a09](https://git.journois.com/cjournois/resume/commit/1f20a09b657d84b6f73523f8f5825f076392612f))
+
 ## [resume-0.18.8](https://git.journois.com/cjournois/resume/compare/resume-0.18.7...resume-0.18.8) — 2026-12-17
 
 **Bug Fixes**

@@ -5,7 +5,7 @@
     "": {
       "name": "@cjournois/resume",
       "dependencies": {
-        "@cjournois/ui-components-ts": "^3.0.6",
+        "@cjournois/ui-components-ts": "^3.0.7",
         "iconoir-react": "^7.12.2",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
@@ -110,7 +110,7 @@
 
     "@cjournois/tsconfig": ["@cjournois/tsconfig@0.1.12", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Ftsconfig/-/0.1.12/tsconfig-0.1.12.tgz", { "peerDependencies": { "typescript": "^6.0.0" } }, "sha512-uw9UIvIGWWTtFt9yYWi5UaH646gusN14f8Yfav5c/yh8Q39emjMyGuUKcB7bGMhb08r0yfgXU5yiM2Umsk5Jtg=="],
 
-    "@cjournois/ui-components-ts": ["@cjournois/ui-components-ts@3.0.6", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fui-components-ts/-/3.0.6/ui-components-ts-3.0.6.tgz", { "dependencies": { "@base-ui/react": "1.9.0" }, "peerDependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" } }, "sha512-zLmMNwvbNLbGIYPcs8+8LSoivdSzER3VFi9ZlxMrHKqAnJWBh6WQQGSjnlR3a+8yP3JmLNzUgREfztMQn4KNJA=="],
+    "@cjournois/ui-components-ts": ["@cjournois/ui-components-ts@3.0.7", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fui-components-ts/-/3.0.7/ui-components-ts-3.0.7.tgz", { "dependencies": { "@base-ui/react": "1.9.0" }, "peerDependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" } }, "sha512-QbG+Tt2L1QejYka8OUyygniKJPAdXj7A20lihAcZsbDD7SkhRPj2gIDQg/hq9KoTsX1P93i8wBjvOd1Ae6k+1w=="],
 
     "@cjournois/vite-seo-ts": ["@cjournois/vite-seo-ts@0.2.2", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fvite-seo-ts/-/0.2.2/vite-seo-ts-0.2.2.tgz", { "peerDependencies": { "vite": "^8.0.0" } }, "sha512-yALjp5rWwvIRo50NRv5kWu92+z3GJVWUG4r6w5lF3mHWn5LlNfZ7r7ygM+txgO3VkbvPRN8rHNyxwnl2SocRJw=="],
 

@@ -1,5 +1,5 @@
 [tools]
-bun = "1.4.5"
+bun = "1.5.0"
 just = "1.59.0"
 kind = "0.33.0"
 kubectl = "1.38.0"

@@ -32,3 +32,6 @@ build:
 bench:
 	VITE_SITE_URL=https://cjournois.com bun run build
 	bun bench/first-load.ts
+
+mutation *args: install
+	bun run mutation {{args}}

@@ -35,7 +35,17 @@ describe('resume-skills-validate', () => {
 	});
 
 	it.each([
+		['a name', { about: 'a' }],
+		['an about', { name: 'n' }],
+	])('should have assertResumeDataShape reject a payload without %s', (_label, fields) => {
+		expect(() => {
+			assertResumeDataShape({ ...fields, contact: {}, work: [], sideProjects: [] });
+		}).toThrow('missing required top-level');
+	});
+
+	it.each([
 		['a work entry without an id', [{}], [], 'without a kebab-case id: undefined'],
+		['a work entry id with an underscore', [{ id: 'acme_2' }], [], 'without a kebab-case id: "acme_2"'],
 		['a side project with a non kebab-case id', [], [{ id: 'My Project' }], 'without a kebab-case id: "My Project"'],
 		['an id shared by a work entry and a side project', [{ id: 'acme' }], [{ id: 'acme' }], 'duplicate entry id: acme'],
 	])('should have assertResumeDataShape reject %s', (_label, work, sideProjects, message) => {
@@ -80,13 +90,26 @@ describe('resume-skills-validate', () => {
 		}).not.toThrow();
 	});
 
+	it.each([
+		['without a follow list', { skills: ['A'], topSkills: [] }],
+		['with exactly 100 skills', { skills: Array.from({ length: 100 }, (_, index) => `S${index}`), topSkills: [] }],
+	])('should have assertResumeDataShape accept LinkedIn skills %s', (_label, linkedin) => {
+		expect(() => {
+			assertResumeDataShape({ name: 'n', about: 'a', contact: {}, work: [], sideProjects: [], linkedin });
+		}).not.toThrow();
+	});
+
 	const page = (linkedin: unknown) => ({ work: [{ id: 'acme', linkedin }] });
 	const skills = (linkedin: unknown) => ({ work: [], linkedin });
 	it.each([
 		['a page outside /company/ and /school/', page({ page: '/in/acme/', name: 'A' }), 'linkedin.page that is not'],
 		['a page without its trailing slash', page({ page: '/company/acme', name: 'A' }), 'linkedin.page that is not'],
 		['a linkedin that is not an object', page('acme'), 'linkedin.page that is not'],
+		['a linkedin that is null', page(null), 'linkedin.page that is not'],
+		['a page given as a list', page({ page: ['/company/acme/'], name: 'A' }), 'linkedin.page that is not'],
+		['a page nested under another path', page({ page: '/in/company/acme/', name: 'A' }), 'linkedin.page that is not'],
 		['a page with a blank name', page({ page: '/company/acme/', name: ' ' }), 'without a name: /company/acme/'],
+		['a page without a name', page({ page: '/company/acme/' }), 'without a name: /company/acme/'],
 		[
 			'an education page on another path',
 			{ work: [], education: [{ linkedin: { page: '/school/a/b/', name: 'S' } }] },
@@ -102,7 +125,18 @@ describe('resume-skills-validate', () => {
 			{ work: [], sideProjects: [{ id: 'lib', linkedin: { image: '/assets/projects/other.png' } }] },
 			'lib has a linkedin.image outside /assets/projects/lib.<ext>',
 		],
+		[
+			'a side project image given as a list',
+			{ work: [], sideProjects: [{ id: 'lib', linkedin: { image: ['/assets/projects/lib.png'] } }] },
+			'lib has a linkedin.image outside /assets/projects/lib.<ext>',
+		],
 		['skills that are not a list', skills({ skills: 'A', topSkills: [] }), 'skills and topSkills string lists'],
+		[
+			'a skill that is not a string',
+			skills({ skills: ['A', ['B']], topSkills: [] }),
+			'skills and topSkills string lists',
+		],
+		['an empty skill', skills({ skills: ['A', ''], topSkills: [] }), 'skills and topSkills string lists'],
 		['no skills', skills({ skills: [], topSkills: [] }), 'must hold 1 to 100 skills, got 0'],
 		[
 			'more than 100 skills',
@@ -127,8 +161,38 @@ describe('resume-skills-validate', () => {
 			'follow has a page that is not',
 		],
 		[
-			'a follow entry without a name',
+			'a follow entry that is null',
+			skills({ skills: ['A'], topSkills: [], follow: [null] }),
+			'follow has a page that is not',
+		],
+		[
+			'a follow page given as a list',
+			skills({ skills: ['A'], topSkills: [], follow: [{ page: ['/company/acme/'], name: 'A' }] }),
+			'follow has a page that is not',
+		],
+		[
+			'a follow page nested under another path',
+			skills({ skills: ['A'], topSkills: [], follow: [{ page: '/in/company/acme/', name: 'A' }] }),
+			'follow has a page that is not',
+		],
+		[
+			'a follow page with a subpath',
+			skills({ skills: ['A'], topSkills: [], follow: [{ page: '/company/acme/about', name: 'A' }] }),
+			'follow has a page that is not',
+		],
+		[
+			'a follow entry with an empty name',
 			skills({ skills: ['A'], topSkills: [], follow: [{ page: '/company/acme/', name: '' }] }),
+			'without a name: /company/acme/',
+		],
+		[
+			'a follow entry with a blank name',
+			skills({ skills: ['A'], topSkills: [], follow: [{ page: '/company/acme/', name: ' ' }] }),
+			'without a name: /company/acme/',
+		],
+		[
+			'a follow entry without a name',
+			skills({ skills: ['A'], topSkills: [], follow: [{ page: '/company/acme/' }] }),
 			'without a name: /company/acme/',
 		],
 		[
@@ -163,6 +227,12 @@ describe('resume-skills-validate', () => {
 			assertMasterdataShape({});
 		}).toThrow('missing required sections');
 		expect(() => {
+			assertMasterdataShape({ options: validMasterdata.options });
+		}).toThrow('missing required sections');
+		expect(() => {
+			assertMasterdataShape({ ...validMasterdata, default: { theme: 'system', showSkillsDetails: false } });
+		}).toThrow('default.locale is invalid');
+		expect(() => {
 			assertMasterdataShape({
 				default: { locale: '', theme: 'system', showSkillsDetails: false },
 				options: { skills: { minScore: 0, maxItemsPerCategory: 1 } },
@@ -186,11 +256,17 @@ describe('resume-skills-validate', () => {
 				options: { skills: { minScore: '1', maxItemsPerCategory: 1 } },
 			} as unknown as ResumeMasterData);
 		}).toThrow('options.skills config is invalid');
+		expect(() => {
+			assertMasterdataShape({
+				...validMasterdata,
+				options: { skills: { minScore: 0, maxItemsPerCategory: '1' } },
+			} as unknown as ResumeMasterData);
+		}).toThrow('options.skills config is invalid');
 	});
 
-	it('should have assertMasterdataShape accept well-formed masterdata', () => {
+	it.each(['light', 'system'] as const)('should have assertMasterdataShape accept the %s theme', (theme) => {
 		expect(() => {
-			assertMasterdataShape(validMasterdata);
+			assertMasterdataShape({ ...validMasterdata, default: { ...validMasterdata.default, theme } });
 		}).not.toThrow();
 	});
 

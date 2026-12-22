@@ -3,11 +3,11 @@ import { defineConfig } from 'eslint/config';
 
 export default defineConfig(
 	{
-		ignores: ['dist', 'node_modules'],
+		ignores: ['dist', 'node_modules', '.stryker-tmp', 'reports'],
 	},
 	...config,
 	{
-		files: ['*.js', 'public/*.js'],
+		files: ['*.js', '*.mjs', 'public/*.js'],
 		languageOptions: {
 			parserOptions: { projectService: false, project: false, program: null },
 		},

@@ -18,3 +18,7 @@ dist/
 node_modules/
 playwright-report/
 test-results/
+
+# Mutation testing
+.stryker-tmp/
+reports/

@@ -52,6 +52,7 @@ packages/
 - `just lint-fix` — Biome + ESLint with automatic fixes
 - `just test` — `bun test`, the Playwright UI tier, chart render guards
 - `just test-coverage` — Bun tests with coverage
+- `cd services/resume && just mutation --mutate <file>` — Stryker mutation testing on one file
 - `just e2e-install`, then `just e2e-full` — full stack on an ephemeral kind cluster
 - `cd services/resume && bun start` — Vite dev server
 - `just build` — Typecheck and production build

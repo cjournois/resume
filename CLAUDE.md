@@ -39,6 +39,7 @@ All commands use `just` from project root. Each unit has its own justfile; the r
 | `lint`, `lint-fix` | Biome + ESLint (resume), `helm lint` + shellcheck (resume-helm) |
 | `test` | `bun test` + the `e2e-ui` Playwright tier (resume), `test/render.sh` (resume-helm) |
 | `test-coverage` | `bun test --coverage` (resume) |
+| `mutation` (services/resume only) | Stryker on the per-test bun runner; scope with `--mutate <file>`. Runs `bun test --isolate`: the suites share DOM state and fail in one process |
 | `build` | Typecheck + Vite build (resume), `helm package` (resume-helm) |
 | `e2e-install`, `e2e-full` | Install the kind harness; run the full stack on an ephemeral kind cluster |
 | `test-e2e` | Playwright smoke against a site already on port 8080 |

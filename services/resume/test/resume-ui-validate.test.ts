@@ -59,3 +59,44 @@ describe('assertResumeUiPayload', () => {
 		}).toThrow('ui.json: expected string[] at "print"');
 	});
 });
+
+describe('assertResumeUiPayload per-key validation', () => {
+	const cases = Object.entries(mockResumeUi).flatMap(([section, strings]) =>
+		Object.entries(strings as Record<string, unknown>).map(([key, value]) => {
+			const expected = Array.isArray(value) ? 'string[]' : typeof value;
+			return [`${section}.${key}`, section, key, expected] as const;
+		}),
+	);
+
+	it.each(cases)('should reject ui.json missing %s', (_label, section, key, expected) => {
+		const sectionStrings = { ...(mockResumeUi as unknown as Record<string, Record<string, unknown>>)[section] };
+		delete sectionStrings[key];
+		expect(() => {
+			assertResumeUiPayload({ ...mockResumeUi, [section]: sectionStrings });
+		}).toThrow(`ui.json: expected ${expected} at "${key}"`);
+	});
+
+	it('should report the first invalid section in declaration order', () => {
+		expect(() => {
+			assertResumeUiPayload({ ...mockResumeUi, aria: undefined, commandKeywords: undefined });
+		}).toThrow('ui.json: aria must be an object');
+	});
+
+	it('should report the first invalid key in declaration order', () => {
+		expect(() => {
+			assertResumeUiPayload({ ...mockResumeUi, page: { loadError: 'x' } });
+		}).toThrow('ui.json: expected string at "loading"');
+	});
+
+	it('should reject a string value where a boolean is expected', () => {
+		expect(() => {
+			assertResumeUiPayload({ ...mockResumeUi, page: { ...mockResumeUi.page, printAvatar: 'yes' } });
+		}).toThrow('ui.json: expected boolean at "printAvatar"');
+	});
+
+	it('should reject a non-array value where a string list is expected', () => {
+		expect(() => {
+			assertResumeUiPayload({ ...mockResumeUi, commandKeywords: { ...mockResumeUi.commandKeywords, theme: 'dark' } });
+		}).toThrow('ui.json: expected string[] at "theme"');
+	});
+});

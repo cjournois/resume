@@ -14,7 +14,7 @@ on:
 jobs:
   pipeline:
     name: CI Pipeline
-    uses: cjournois/reusable-pipeline/.github/workflows/unit.yml@9.2.1
+    uses: cjournois/reusable-pipeline/.github/workflows/unit.yml@9.3.0
     with:
       working_directory: "."
       min_coverage: 0 # the root's own checks; each unit gates its coverage in its own caller

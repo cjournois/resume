@@ -13,10 +13,10 @@
       "devDependencies": {
         "@biomejs/biome": "2.6.11",
         "@cjournois/biome-config-ts": "2.1.7",
-        "@cjournois/eslint-config-ts": "2.1.9",
+        "@cjournois/eslint-config-ts": "2.1.10",
         "@cjournois/stryker-config-ts": "1.0.6",
-        "@cjournois/tsconfig": "0.1.12",
-        "@cjournois/vite-seo-ts": "0.2.2",
+        "@cjournois/tsconfig": "0.1.13",
+        "@cjournois/vite-seo-ts": "0.2.3",
         "@eslint/js": "10.0.1",
         "@hughescr/stryker-bun-runner": "1.9.0",
         "@playwright/test": "1.66.1",
@@ -117,15 +117,15 @@
 
     "@cjournois/biome-config-ts": ["@cjournois/biome-config-ts@2.1.7", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fbiome-config-ts/-/2.1.7/biome-config-ts-2.1.7.tgz", { "peerDependencies": { "@biomejs/biome": "^2.6.0" } }, "sha512-PVT7+CgH85Hq8AMt7NlTsoahPu1+8Fo+S4zbO4FHxpX9QTMGARHnNNdVDthmwCxf5CXiwESaWj+8CeH+btW/DQ=="],
 
-    "@cjournois/eslint-config-ts": ["@cjournois/eslint-config-ts@2.1.9", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Feslint-config-ts/-/2.1.9/eslint-config-ts-2.1.9.tgz", { "peerDependencies": { "@eslint/js": "^9 || ^10", "eslint": "^9 || ^10", "eslint-plugin-react-hooks": "^7", "typescript-eslint": "^8" } }, "sha512-2OsqjTrKTwN0GVWWzhOv+YGqL6IdQzQmPfsQZvXpdSeLAbBCSlgBwvvdlctlu/kPBdKiGoNjIHgCT8LALGqMZQ=="],
+    "@cjournois/eslint-config-ts": ["@cjournois/eslint-config-ts@2.1.10", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Feslint-config-ts/-/2.1.10/eslint-config-ts-2.1.10.tgz", { "peerDependencies": { "@eslint/js": "^9 || ^10", "eslint": "^9 || ^10", "eslint-plugin-react-hooks": "^7", "typescript-eslint": "^8" } }, "sha512-2O6/4GLYuE4TODQeDzsuZPI+6FoE07hG6/FHpfYVjfbfbDjrUsCByH4a9za1t4IsfDCzguIccu7o98GFMYiB4g=="],
 
     "@cjournois/stryker-config-ts": ["@cjournois/stryker-config-ts@1.0.6", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fstryker-config-ts/-/1.0.6/stryker-config-ts-1.0.6.tgz", { "peerDependencies": { "@hughescr/stryker-bun-runner": "^1.6.0", "@stryker-mutator/core": "^10.0.0" } }, "sha512-gSIEhUgPzw3FC7xVIvLXWFgtxpSe/Yf2wfLjQUbGyNU1uhGQXTb+WcDW9azw2pd10kNmWcbh8kCMYtXxdudeqw=="],
 
-    "@cjournois/tsconfig": ["@cjournois/tsconfig@0.1.12", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Ftsconfig/-/0.1.12/tsconfig-0.1.12.tgz", { "peerDependencies": { "typescript": "^6.0.0" } }, "sha512-uw9UIvIGWWTtFt9yYWi5UaH646gusN14f8Yfav5c/yh8Q39emjMyGuUKcB7bGMhb08r0yfgXU5yiM2Umsk5Jtg=="],
+    "@cjournois/tsconfig": ["@cjournois/tsconfig@0.1.13", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Ftsconfig/-/0.1.13/tsconfig-0.1.13.tgz", { "peerDependencies": { "typescript": "^6.0.0" } }, "sha512-V68GaQeDzuImY7LGmSxecm6cff6XoMN9el34po8T9qWUFhJnjRMA+T5F3RVmx7fuxnPUNiNkip/uqo9x5I2OAw=="],
 
     "@cjournois/ui-components-ts": ["@cjournois/ui-components-ts@3.0.8", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fui-components-ts/-/3.0.8/ui-components-ts-3.0.8.tgz", { "dependencies": { "@base-ui/react": "1.10.0" }, "peerDependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" } }, "sha512-S/VwSEqURGu+i+0BB4PrUbxwSQG4bO9MXLEjTTHPxHtEfDENqeT7IYBm+Q6GvdDPBiz/owUrPQlreMKzy6KoCg=="],
 
-    "@cjournois/vite-seo-ts": ["@cjournois/vite-seo-ts@0.2.2", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fvite-seo-ts/-/0.2.2/vite-seo-ts-0.2.2.tgz", { "peerDependencies": { "vite": "^8.0.0" } }, "sha512-yALjp5rWwvIRo50NRv5kWu92+z3GJVWUG4r6w5lF3mHWn5LlNfZ7r7ygM+txgO3VkbvPRN8rHNyxwnl2SocRJw=="],
+    "@cjournois/vite-seo-ts": ["@cjournois/vite-seo-ts@0.2.3", "https://git.journois.com/api/packages/cjournois/npm/%40cjournois%2Fvite-seo-ts/-/0.2.3/vite-seo-ts-0.2.3.tgz", { "peerDependencies": { "vite": "^8.0.0" } }, "sha512-jQXbetdno8UcFjofC2x8/uT4Ua3ZBv9G1cYFporbE1j4OK9iLApvLHlqUAKRmZngjU910Gx1YMP/aFGPuvDu6g=="],
 
     "@eslint-community/eslint-utils": ["@eslint-community/eslint-utils@4.10.1", "", { "dependencies": { "eslint-visitor-keys": "^3.4.3" }, "peerDependencies": { "eslint": "^6.0.0 || ^7.0.0 || >=8.0.0" } }, "sha512-cuadcxVFE8sDK6iWJbs8Sn0av2Nrh2QSGQhVlBW9AaAHqHwjWsZHT8LJ4hFGPh7ASBV2deFdM7H/DPjulmh8rg=="],
 

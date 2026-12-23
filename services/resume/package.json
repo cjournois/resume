@@ -22,10 +22,10 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
     "@cjournois/biome-config-ts": "2.1.7",
-    "@cjournois/eslint-config-ts": "2.1.9",
+    "@cjournois/eslint-config-ts": "2.1.10",
     "@cjournois/stryker-config-ts": "1.0.6",
-    "@cjournois/tsconfig": "0.1.12",
-    "@cjournois/vite-seo-ts": "0.2.2",
+    "@cjournois/tsconfig": "0.1.13",
+    "@cjournois/vite-seo-ts": "0.2.3",
     "@eslint/js": "10.0.1",
     "@hughescr/stryker-bun-runner": "1.9.0",
     "@playwright/test": "1.66.1",

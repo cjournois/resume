@@ -22,6 +22,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
     "@cjournois/biome-config-ts": "2.1.7",
+    "@cjournois/bun-test-setup": "0.1.17",
     "@cjournois/eslint-config-ts": "2.1.10",
     "@cjournois/stryker-config-ts": "1.0.6",
     "@cjournois/tsconfig": "0.1.13",

@@ -1,6 +1,6 @@
 import { mock } from 'bun:test';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { importAllSources } from '@cjournois/bun-test-setup';
 // @ts-expect-error -- plain JS build config, no declaration file
 import { collectResumeViews } from '../vite.plugins.js';
 
@@ -28,20 +28,4 @@ globalThis.Element = w.Element;
 globalThis.HTMLElement = w.HTMLElement;
 globalThis.Node = w.Node;
 
-await (async (): Promise<void> => {
-	const src = path.join(import.meta.dirname, '../src');
-	for (const f of new Bun.Glob('**/*.{ts,tsx}').scanSync(src)) {
-		const n = f.replaceAll('\\', '/');
-		if (n.endsWith('.d.ts')) {
-			continue;
-		}
-		try {
-			await import(pathToFileURL(path.join(src, f)).href);
-		} catch (err) {
-			if (n === 'main.tsx' && err instanceof Error && err.message === 'Missing #root element') {
-				continue;
-			}
-			throw new Error(`[bun-preload] cannot import src/${n}`, { cause: err });
-		}
-	}
-})();
+await importAllSources(path.join(import.meta.dirname, '../src'), { exclude: ['main.tsx'] });

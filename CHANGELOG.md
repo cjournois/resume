@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.18.10](https://git.journois.com/cjournois/resume/compare/resume-0.18.9...resume-0.18.10) — 2026-12-24
+
+**Bug Fixes**
+* Update dependency @cjournois/ui-components-ts to ^3.0.7 ([fddf038](https://git.journois.com/cjournois/resume/commit/fddf038fc6d49c524d9e5e88b7a364f0686842fe))
+* Update dependency @playwright/test to v1.66.1 ([5e71855](https://git.journois.com/cjournois/resume/commit/5e718551cb4a11220ee97d15460d1854948284da))
+* Update dependency @cjournois/ui-components-ts to ^3.0.8 ([a4af0f4](https://git.journois.com/cjournois/resume/commit/a4af0f4241bc8f10ef34d46c12c5a7f1e10f7bd4))
+* Update bun to v1.5.0 ([b4fcff8](https://git.journois.com/cjournois/resume/commit/b4fcff8e81ca87f187917979ff6cbfcd80417729))
+* Update dependency @cjournois/ui-components-ts to ^3.0.9 ([aab137e](https://git.journois.com/cjournois/resume/commit/aab137e5397c20cc8e76b4d83c6cb862bcfa956c))
+
+**Maintenance**
+* Drop unused env types, shadcn config and orphan logos ([0c10b33](https://git.journois.com/cjournois/resume/commit/0c10b339c2e8d5e24c6180eb00260d5cf02fb0a0))
+* Update dev toolchain ([9ec102b](https://git.journois.com/cjournois/resume/commit/9ec102b3b1b0777f9011e71111f58560ae1407ab))
+
+**Refactors**
+* Drop barrel re-exports nothing imports ([a82b8c3](https://git.journois.com/cjournois/resume/commit/a82b8c323b64ff28e5042af7b4fcb3a5c74a38c5))
+* Validate ui.json from one typed spec table ([b95a376](https://git.journois.com/cjournois/resume/commit/b95a376ce9f9d31deb23011e8b76a2aa12647cc0))
+
 ## [resume-helm-0.4.3](https://git.journois.com/cjournois/resume/compare/resume-helm-0.4.2...resume-helm-0.4.3) — 2026-12-21
 
 **Refactors**

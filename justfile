@@ -1,9 +1,9 @@
 default:
     @just --list
 
-# Runs a recipe in every unit that defines it; fails on a justfile that does not parse or a failing recipe.
+# Runs a recipe in each unit the uncommitted changes affect that defines it (every unit with FULL=1).
 _forall recipe *args:
-    for d in packages/*/ services/*/; do [ -f "$d/justfile" ] || continue; summary=$(just -f "$d/justfile" --summary) || { echo "$d/justfile does not parse" >&2; exit 1; }; if printf '%s\n' $summary | grep -qx -- '{{recipe}}'; then just -f "$d/justfile" -d "$d" {{recipe}} {{args}} || exit 1; fi; done
+    units=$(scripts/affected-units.sh packages/*/ services/*/) || exit 1; for d in $units; do summary=$(just -f "$d/justfile" --summary) || { echo "$d/justfile does not parse" >&2; exit 1; }; if printf '%s\n' $summary | grep -qx -- '{{recipe}}'; then just -f "$d/justfile" -d "$d" {{recipe}} {{args}} || exit 1; fi; done
 
 install: (_forall "install")
 

@@ -30,7 +30,7 @@ docs/
 
 ## Commands
 
-All commands use `just` from project root. Each unit has its own justfile; the root one runs a recipe in every `services/*/justfile` and `packages/*/justfile` that defines it.
+All commands use `just` from project root. Each unit has its own justfile; the root one runs a recipe in every `services/*/justfile` and `packages/*/justfile` the uncommitted changes affect that defines it (a clean tree or `FULL=1` runs all).
 
 | Recipe | What |
 |---|---|

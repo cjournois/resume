@@ -1,23 +1,26 @@
 default:
     @just --list
 
-# Runs a recipe in every unit that defines it; fails on a justfile that does not parse or a failing recipe.
-_forall recipe *args:
-    for d in packages/*/ services/*/; do [ -f "$d/justfile" ] || continue; summary=$(just -f "$d/justfile" --summary) || { echo "$d/justfile does not parse" >&2; exit 1; }; if printf '%s\n' $summary | grep -qx -- '{{recipe}}'; then just -f "$d/justfile" -d "$d" {{recipe}} {{args}} || exit 1; fi; done
+install:
+    ws run install
 
-install: (_forall "install")
+ci:
+    ws run ci
 
-ci: (_forall "ci")
+lint:
+    ws run lint
 
-lint: (_forall "lint")
+lint-fix:
+    ws run lint-fix
 
-lint-fix: (_forall "lint-fix")
+test:
+    ws run test
 
-test: (_forall "test")
+test-coverage:
+    ws run test-coverage
 
-test-coverage: (_forall "test-coverage")
-
-build: (_forall "build")
+build:
+    ws run build
 
 # Build the production image and serve it on http://localhost:8080.
 up:

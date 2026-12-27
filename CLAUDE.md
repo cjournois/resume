@@ -30,7 +30,7 @@ docs/
 
 ## Commands
 
-All commands use `just` from project root. Each unit has its own justfile; the root one runs a recipe in every `services/*/justfile` and `packages/*/justfile` that defines it.
+All commands use `just` from project root. Each unit has its own justfile; the root one runs a recipe through cc-setup's `ws run`: only the `services/*` and `packages/*` units the uncommitted changes affect (a clean tree or `FULL=1` runs every unit), in parallel.
 
 | Recipe | What |
 |---|---|

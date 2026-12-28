@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.18.11](https://git.journois.com/cjournois/resume/compare/resume-0.18.10...resume-0.18.11) — 2026-12-28
+
+**Bug Fixes**
+* Lock file maintenance ([fa26659](https://git.journois.com/cjournois/resume/commit/fa2665988d95214f1d7bb40996a6855c5c5ebd53))
+
+**Maintenance**
+* Update dev toolchain ([fe64685](https://git.journois.com/cjournois/resume/commit/fe6468512d362b5ede415cc1c1452c80d8a61862))
+
+**Refactors**
+* Import sources through bun-test-setup ([316e999](https://git.journois.com/cjournois/resume/commit/316e999eee9bc4e48cf0c421f60324030827fd7d))
+
 ## [resume-0.18.10](https://git.journois.com/cjournois/resume/compare/resume-0.18.9...resume-0.18.10) — 2026-12-24
 
 **Bug Fixes**

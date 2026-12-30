@@ -15,7 +15,7 @@ FROM nginx:stable-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c0
 
 WORKDIR /usr/
 
-RUN apk upgrade --no-cache && apk add --no-cache wget \
+RUN apk upgrade --no-cache \
 	&& sed -i '/^user /d' /etc/nginx/nginx.conf \
 	&& sed -i 's|^pid[[:space:]].*|pid /tmp/nginx.pid;|' /etc/nginx/nginx.conf
 
@@ -29,6 +29,6 @@ USER nginx
 EXPOSE 8080
 
 HEALTHCHECK --start-period=5s --interval=30s --timeout=5s --retries=3 \
-	CMD wget -q --spider http://127.0.0.1:8080/-/healthcheck
+	CMD wget -q -Y off --spider http://127.0.0.1:8080/-/healthcheck
 
 CMD ["nginx", "-g", "daemon off;"]

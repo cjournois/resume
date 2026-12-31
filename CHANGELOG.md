@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [resume-0.18.12](https://git.journois.com/cjournois/resume/compare/resume-0.18.11...resume-0.18.12) — 2026-12-31
+
+**Bug Fixes**
+* Update dependency @cjournois/ui-components-ts to ^3.1.0 ([9eba00f](https://git.journois.com/cjournois/resume/commit/9eba00fc8a45a25735796695ea7ef7abe00ca007))
+* Update dependency @cjournois/ui-components-ts to ^3.2.0 ([09b7041](https://git.journois.com/cjournois/resume/commit/09b7041449aac8e925dd91a487f42b097158f54e))
+
+**Maintenance**
+* Update dev toolchain ([605a989](https://git.journois.com/cjournois/resume/commit/605a989cc209b15bc85a79822704163f13ca7eea))
+* Use the base image's busybox wget for the healthcheck ([d20871a](https://git.journois.com/cjournois/resume/commit/d20871a1598ac9a1d2857c987a68c4f5b76978f3))
+
 ## [resume-0.18.11](https://git.journois.com/cjournois/resume/compare/resume-0.18.10...resume-0.18.11) — 2026-12-28
 
 **Bug Fixes**
